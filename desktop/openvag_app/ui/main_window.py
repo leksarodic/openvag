@@ -142,6 +142,7 @@ class MainWindow(QMainWindow):
         self.tabs.addTab(self._build_overview(), "Overview")
         self.tabs.addTab(self._build_dtc_tab(), "Fault codes")
         self.tabs.addTab(self._build_live_tab(), "Live data")
+        self.tabs.addTab(self._build_can_tab(), "CAN monitor")
         self.tabs.addTab(self._build_log_tab(), "Session log")
         self.tabs.addTab(self._build_coding_tab(), "Coding / adaptations")
         self.setCentralWidget(self.tabs)
@@ -296,6 +297,36 @@ class MainWindow(QMainWindow):
         self.btn_live_start.clicked.connect(self.start_live)
         self.btn_live_stop.clicked.connect(self.stop_live)
         self.live_module.currentIndexChanged.connect(self._populate_groups)
+        return page
+
+    def _build_can_tab(self) -> QWidget:
+        page = QWidget()
+        layout = QVBoxLayout(page)
+        row = QHBoxLayout()
+        note = QLabel(
+            "Passive CAN monitor. Frames are received only; the adapter does not ACK or transmit "
+            "unless active diagnostics are explicitly enabled. The table keeps the last 1000 frames."
+        )
+        note.setWordWrap(True)
+        row.addWidget(note, 1)
+        self.chk_can_pause = QCheckBox("Pause")
+        self.chk_can_pause.toggled.connect(lambda on: setattr(self, "can_paused", on))
+        btn_clear = QPushButton("Clear")
+        btn_clear.clicked.connect(self.clear_can)
+        btn_export = QPushButton("Export CSV")
+        btn_export.clicked.connect(self.export_can_csv)
+        row.addWidget(self.chk_can_pause)
+        row.addWidget(btn_clear)
+        row.addWidget(btn_export)
+        layout.addLayout(row)
+        self.can_table = QTableWidget(0, 6)
+        self.can_table.setHorizontalHeaderLabels(["Time (ms)", "ID", "Ext", "DLC", "Data", "Dir"])
+        self.can_table.setEditTriggers(QAbstractItemView.NoEditTriggers)
+        self.can_table.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeToContents)
+        self.can_table.horizontalHeader().setSectionResizeMode(4, QHeaderView.Stretch)
+        layout.addWidget(self.can_table, 1)
+        self.can_paused = False
+        self.can_rows: list[list[str]] = []
         return page
 
     def _build_log_tab(self) -> QWidget:
@@ -508,15 +539,61 @@ class MainWindow(QMainWindow):
         if body[0] == 1 and len(body) >= 2:
             count = body[1]
             self.can_frame_count = getattr(self, "can_frame_count", 0) + count
+            pos = 2
+            for _ in range(count):
+                if pos + 18 > len(body):
+                    break
+                ts = int.from_bytes(body[pos:pos + 4], "little")
+                can_id = int.from_bytes(body[pos + 4:pos + 8], "little")
+                flags = body[pos + 8]
+                dlc = body[pos + 9]
+                data = body[pos + 10:pos + 18][:dlc]
+                self._add_can_row(ts, can_id, bool(flags & 1), bool(flags & 2), data)
+                pos += 18
             self.status_mode.setText(
                 f"CAN: listen-only · {self.can_frame_count} frames"
-                if self.client and not self._active else f"CAN: active · {self.can_frame_count} frames"
+                if not self._active else f"CAN: active · {self.can_frame_count} frames"
             )
         elif body[0] == 2 and len(body) >= 5:
             state = int.from_bytes(body[1:5], "little")
             names = {0: "stopped", 1: "running", 2: "bus-off", 3: "recovering"}
             self.log_event.emit("event", f"CAN bus state: {names.get(state, state)}")
             self.status_mode.setText(f"CAN: {names.get(state, state)}")
+
+    def _add_can_row(self, ts: int, can_id: int, ext: bool, rtr: bool, data: bytes) -> None:
+        if self.can_paused:
+            return
+        id_text = f"0x{can_id:08X}" if ext else f"0x{can_id:03X}"
+        row = [f"{ts}", id_text, "yes" if ext else "no", str(len(data)),
+               " ".join(f"{b:02X}" for b in data) + (" [RTR]" if rtr else ""),
+               "RX"]
+        self.can_rows.append(row)
+        self.can_rows = self.can_rows[-1000:]
+        self.can_table.insertRow(0)
+        for col, text in enumerate(row):
+            self.can_table.setItem(0, col, QTableWidgetItem(text))
+        while self.can_table.rowCount() > 1000:
+            self.can_table.removeRow(self.can_table.rowCount() - 1)
+
+    def clear_can(self) -> None:
+        self.can_rows.clear()
+        self.can_table.setRowCount(0)
+
+    def export_can_csv(self) -> None:
+        if not self.can_rows:
+            QMessageBox.information(self, "Export", "No CAN frames recorded yet.")
+            return
+        path, _ = QFileDialog.getSaveFileName(self, "Export CAN log", "openvag-can.csv",
+                                              "CSV files (*.csv)")
+        if not path:
+            return
+        import csv
+        with open(path, "w", newline="", encoding="utf-8") as fh:
+            writer = csv.writer(fh)
+            writer.writerow(["time_ms", "id", "extended", "dlc", "data", "direction"])
+            writer.writerows(self.can_rows)
+        self.log_message(f"CAN log exported: {path}")
+        self.statusBar().showMessage(f"Exported {len(self.can_rows)} CAN frames", 4000)
 
     @property
     def _active(self) -> bool:

@@ -7,7 +7,7 @@ PySide6 diagnostic application for the OpenVAG adapter and simulator.
 ```
 openvag_app/
   __main__.py          CLI entry point (--simulate, --tcp, --serial)
-  ui/                  main window, dialogs
+  ui/                  main window (overview, DTC, live data, CAN monitor, log), dialogs
   core/                frame codec, adapter client, models
   adapters/            serial and TCP transports
   protocols/           KWP2000 builders/parsers

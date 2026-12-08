@@ -57,6 +57,8 @@ python -m openvag_app --tcp 127.0.0.1:5555
 
 ![OpenVAG live data](docs/images/openvag-ui-live.png)
 
+![OpenVAG passive CAN monitor](docs/images/openvag-ui-can.png)
+
 ## Hardware in one paragraph
 
 The adapter uses an **ESP32-S3-WROOM-1-N8R2** (8 MB flash, 2 MB PSRAM), native USB-C, the
