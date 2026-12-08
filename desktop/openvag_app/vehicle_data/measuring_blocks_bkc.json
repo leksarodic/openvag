@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "engine": "BKC",
+  "vehicle": "Volkswagen Golf V 1.9 TDI BKC",
+  "verification": "community",
+  "note": "Field names are the community consensus for 1.9 TDI PD EDC16. The ECU's formula byte is authoritative. Values are not marked verified-vehicle until a real log is attached.",
+  "groups": [
+    {
+      "group": 1,
+      "name": "Idle / injection",
+      "fields": [
+        {"index": 0, "name": "Engine speed", "unit": "rpm", "verification": "community"},
+        {"index": 1, "name": "Injection quantity", "unit": "mg/stk", "verification": "community"},
+        {"index": 2, "name": "Injection duration / specified", "unit": "raw", "verification": "hypothesis"},
+        {"index": 3, "name": "Coolant temperature", "unit": "degC", "verification": "community"}
+      ]
+    },
+    {
+      "group": 3,
+      "name": "Air mass / EGR",
+      "fields": [
+        {"index": 0, "name": "Engine speed", "unit": "rpm", "verification": "community"},
+        {"index": 1, "name": "Air mass specified", "unit": "mg/stk", "verification": "community"},
+        {"index": 2, "name": "Air mass actual", "unit": "mg/stk", "verification": "community"},
+        {"index": 3, "name": "EGR duty", "unit": "%", "verification": "community"}
+      ]
+    },
+    {
+      "group": 4,
+      "name": "Injection timing / synchronisation",
+      "fields": [
+        {"index": 0, "name": "Engine speed", "unit": "rpm", "verification": "community"},
+        {"index": 1, "name": "Start of injection (specified)", "unit": "raw", "verification": "community"},
+        {"index": 2, "name": "Injection duration (actual)", "unit": "raw", "verification": "community"},
+        {"index": 3, "name": "Synchronisation angle", "unit": "raw", "verification": "community"}
+      ]
+    },
+    {
+      "group": 7,
+      "name": "Temperatures",
+      "fields": [
+        {"index": 0, "name": "Fuel temperature", "unit": "degC", "verification": "community"},
+        {"index": 1, "name": "Intake air temperature", "unit": "degC", "verification": "community"},
+        {"index": 2, "name": "Coolant temperature", "unit": "degC", "verification": "community"},
+        {"index": 3, "name": "Coolant temperature (second)", "unit": "degC", "verification": "hypothesis"}
+      ]
+    },
+    {
+      "group": 10,
+      "name": "Air / pressures",
+      "fields": [
+        {"index": 0, "name": "Air mass", "unit": "mg/stk", "verification": "community"},
+        {"index": 1, "name": "Ambient pressure", "unit": "mbar", "verification": "community"},
+        {"index": 2, "name": "Boost pressure (absolute)", "unit": "mbar", "verification": "community"},
+        {"index": 3, "name": "Accelerator pedal", "unit": "%", "verification": "community"}
+      ]
+    },
+    {
+      "group": 11,
+      "name": "Turbo",
+      "fields": [
+        {"index": 0, "name": "Engine speed", "unit": "rpm", "verification": "community"},
+        {"index": 1, "name": "Boost pressure specified", "unit": "mbar", "verification": "community"},
+        {"index": 2, "name": "Boost pressure actual", "unit": "mbar", "verification": "community"},
+        {"index": 3, "name": "N75 duty", "unit": "%", "verification": "community"}
+      ]
+    },
+    {
+      "group": 13,
+      "name": "Smooth running",
+      "fields": [
+        {"index": 0, "name": "Cylinder 1 quantity deviation", "unit": "mg/stk", "verification": "community"},
+        {"index": 1, "name": "Cylinder 2 quantity deviation", "unit": "mg/stk", "verification": "community"},
+        {"index": 2, "name": "Cylinder 3 quantity deviation", "unit": "mg/stk", "verification": "community"},
+        {"index": 3, "name": "Cylinder 4 quantity deviation", "unit": "mg/stk", "verification": "community"}
+      ]
+    }
+  ]
+}

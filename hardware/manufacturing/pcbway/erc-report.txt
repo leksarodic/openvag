@@ -1,0 +1,20 @@
+ERC report (2026-12-08T12:48:22, Encoding UTF8)
+Report includes: Errors, Warnings, Exclusions
+
+***** Sheet /
+[pin_to_pin]: Pins of type Bidirectional and Power output are connected
+    ; warning
+    @(760.73 mm, 560.07 mm): Symbol U7 Pin 4 [B, Bidirectional, Line]
+    @(769.62 mm, 64.77 mm): Symbol U4 Pin 8 [OUT, Power output, Line]
+[pin_to_pin]: Pins of type Bidirectional and Power output are connected
+    ; warning
+    @(820.42 mm, 560.07 mm): Symbol U8 Pin 4 [B, Bidirectional, Line]
+    @(759.46 mm, 810.26 mm): Symbol #FLG02 Pin 1 [Power output, Line]
+
+ ** ERC messages: 2  Errors 0  Warnings 2
+
+ ** Ignored checks:
+    - Global label only appears once in the schematic
+    - Four connection points are joined together
+    - SPICE model issue
+    - Assigned footprint doesn't match footprint filters

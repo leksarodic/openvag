@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "note": "Only entries with a public source are included. Unknown codes are shown raw; no AI-generated descriptions.",
+  "codes": {
+    "0x4623": {"description": "VAG 17955 - community code, description not confirmed", "verification": "hypothesis", "source": "community log"},
+    "0x4624": {"description": "Boost pressure regulation valve (N75) - open circuit / intermittent", "verification": "community", "source": "public VAG DTC table (17956/P1548)"},
+    "0x4613": {"description": "Camshaft timing adjustment - open circuit / intermittent", "verification": "community", "source": "public VAG DTC table (17939/P1531)"},
+    "0x4672": {"description": "Powertrain data bus - missing message from TCU", "verification": "community", "source": "public VAG DTC table (18034/P1626)"},
+    "0x4689": {"description": "Powertrain data bus - missing message from ABS controller", "verification": "community", "source": "public VAG DTC table (18057/P1649)"},
+    "0x468a": {"description": "Powertrain data bus - missing message from instrument cluster", "verification": "community", "source": "public VAG DTC table (18058/P1650)"},
+    "0x4066": {"description": "Mass air flow sensor (G70) - signal too low", "verification": "community", "source": "public VAG DTC table (16486/P0102)"},
+    "0x40ee": {"description": "Manifold pressure / boost sensor (G31) - signal too high", "verification": "community", "source": "public VAG DTC table (16622/P0238)"},
+    "0x42af": {"description": "ECM power relay control circuit - short to plus", "verification": "community", "source": "public VAG DTC table (17071/P0687)"},
+    "0x4071": {"description": "Intake air temperature sensor (G42) - signal too high", "verification": "community", "source": "public VAG DTC table (16497/P0113)"},
+    "0x4076": {"description": "Engine coolant temperature sensor (G62) - signal too high", "verification": "community", "source": "public VAG DTC table (16502/P0118)"},
+    "0x460b": {"description": "Crash signal from airbag controller - implausible signal", "verification": "community", "source": "public VAG DTC table (17931/P1523)"},
+    "0x0200": {"description": "Central electronics fault - see module data", "verification": "hypothesis", "source": "simulator only"}
+  }
+}

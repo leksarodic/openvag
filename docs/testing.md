@@ -1,0 +1,166 @@
+# Testing
+
+## 1. Test levels
+
+| Level | What it proves | What it does not prove |
+|---|---|---|
+| Unit | C/Python code behaves as specified | Hardware, timing on a real bus |
+| Simulator | Desktop ↔ simulator protocol and scan flow | Firmware on silicon, vehicle behaviour |
+| Bench | Board powers up, CAN/K-line/USB work | Vehicle-specific module behaviour |
+| Vehicle | The named car answers the requests | Other model years, other modules |
+| Environmental | EMC/transient/thermal robustness | — (not performed) |
+
+Do not promote a feature to "supported" on the vehicle list until it has a vehicle result.
+
+## 2. Firmware host unit tests
+
+These compile the portable protocol layers without ESP-IDF:
+
+```bash
+cd firmware
+clang -std=c11 -Wall -Wextra -Werror \
+  -Icomponents/usb_protocol/include -Icomponents/tp20/include \
+  -Icomponents/isotp/include -Icomponents/kwp/include \
+  -Icomponents/uds/include -Icomponents/kline/include \
+  test/test_main.c components/usb_protocol/ov_frame.c \
+  components/usb_protocol/ov_sha256.c components/tp20/ov_tp20.c \
+  components/isotp/ov_isotp.c components/kwp/ov_kwp.c \
+  components/uds/ov_uds.c components/kline/ov_kline.c \
+  -o /tmp/openvag_host_tests -lm
+/tmp/openvag_host_tests
+```
+
+Coverage:
+
+- COBS round-trip and overflow handling;
+- CRC-32 IEEE vector;
+- SHA-256 "abc" vector;
+- frame encode/decode, bad CRC, max body;
+- KWP builders, DTC parse, measuring-block formula decode, negative response;
+- ISO-TP single-frame, multi-frame reassembly and flow control;
+- UDS builders/parsers;
+- K-line checksum/frame verify;
+- TP 2.0 open, two requests with continuing sequence numbers, keep-alive, close, replaying the
+  published 26-byte measuring-block exchange.
+
+## 3. Firmware build
+
+```bash
+cd firmware
+. $IDF_PATH/export.sh
+idf.py set-target esp32s3
+idf.py build
+```
+
+Expected: `openvag.bin` generated, fits the 1 MiB factory partition. The current build is
+~234 KiB (78% free).
+
+## 4. Desktop tests
+
+```bash
+cd desktop
+python -m pytest -q
+```
+
+Coverage:
+
+- frame codec (CRC, COBS, round-trip, bad CRC, 2 KiB body);
+- KWP builders/parsers/formulas;
+- TP 2.0 and ISO-TP segmentation helpers;
+- simulator end-to-end: HELLO, INFO, scan, VIN, module identification, DTC read, DTC clear,
+  live-data polling, timeout injection;
+- report exporters.
+
+## 5. Simulator scenarios
+
+Start the simulator and connect the desktop:
+
+```bash
+python -m simulator.vag_sim --tcp 127.0.0.1:5555 --mode drive
+python -m openvag_app --tcp 127.0.0.1:5555
+```
+
+Fault injection:
+
+```bash
+python -m simulator.vag_sim --tcp 127.0.0.1:5555 --timeout-module 0x01
+python -m simulator.vag_sim --tcp 127.0.0.1:5555 --malformed-module 0x03
+python -m simulator.vag_sim --tcp 127.0.0.1:5555 --disconnect-after 20
+```
+
+Expected: the scan continues on a module timeout, shows a parse warning on malformed data, and
+the client reports the disconnect. No automatic retransmission storms.
+
+## 6. Hardware bench checklist
+
+Complete every item before connecting to a vehicle. Record the results in
+`docs/test-results.md`.
+
+### Power
+
+- [ ] USB-only: 5V_SYS 4.6–4.9 V, 3V3 3.25–3.35 V, current <100 mA.
+- [ ] 12 V OBD: VBAT_PROT ≈12 V, 5V_SYS 4.8–4.95 V, 3V3 3.25–3.35 V, current <150 mA.
+- [ ] Reverse polarity: no current, no damage.
+- [ ] 24 V input for 10 s: no damage, rails within limits (bench only).
+- [ ] PGOOD high after startup.
+- [ ] No excessive temperature on U3/U4 after 10 minutes.
+
+### CAN
+
+- [ ] Listen-only: adapter does not ACK or transmit.
+- [ ] Active: transmits a frame, analyzer sees correct ID/data.
+- [ ] 500 kbit/s, 11-bit and 29-bit IDs.
+- [ ] Bus-off (disconnect CANL) reported; recovery works; no infinite loop.
+- [ ] No 120 Ω resistance across CANH/CANL with the board unpowered (measure with a meter).
+- [ ] CANH/CANL ESD diodes not shorted.
+
+### K-line
+
+- [ ] 5-baud init waveform on a scope.
+- [ ] TX/RX level translation 3.3 V ↔ 5 V.
+- [ ] 510 Ω pull-up to VS, no short to GND.
+- [ ] J4 removal disables the pull-up.
+
+### USB and firmware
+
+- [ ] Enumerates on macOS, Windows and Linux.
+- [ ] HELLO/INFO returns hardware A, firmware version, serial.
+- [ ] OTA update succeeds; power-cut at 50% leaves the previous image bootable.
+- [ ] BOOT + RESET recovery with esptool.
+- [ ] Emergency stop returns to listen-only.
+
+### Mechanical
+
+- [ ] USB-C and JST align with enclosure openings.
+- [ ] Buttons accessible, LEDs visible.
+- [ ] Antenna keepout free of copper/metal.
+- [ ] Mounting screws do not short the PCB.
+
+## 7. Real-vehicle checklist (Golf V BKC)
+
+Do this only after the bench checklist passes and with the owner's consent.
+
+- [ ] Connect with ignition off; adapter powers from OBD.
+- [ ] Listen-only CAN monitor shows traffic; no ACK.
+- [ ] Enable active diagnostics explicitly.
+- [ ] Gateway installation list (`1A 9F`) — record raw response.
+- [ ] VIN from cluster (`1A 90`) — compare with the registration document.
+- [ ] Engine identification (`1A 9B`, `1A 91`, `1A 9A`).
+- [ ] Engine DTC read (`18 02 FF 00`).
+- [ ] Measuring blocks 001, 003, 004, 010, 011, 013 at idle; record raw and decoded values.
+- [ ] Clear a known, safe DTC only with explicit confirmation (e.g., after fixing a fault).
+- [ ] Emergency stop, disconnect, reconnect; ensure listen-only on reconnect.
+- [ ] Record the session JSON and export a report.
+
+If a module refuses a request, record the NRC and do not guess. If TP 2.0 timing fails, capture
+the CAN trace before changing constants.
+
+## 8. Environmental tests (not performed)
+
+- ISO 7637-2 pulses 1, 2a, 2b, 3a, 3b, 4, 5.
+- ISO 16750-2 load dump, jump start, reverse polarity, superimposed AC.
+- ISO 10605 ESD.
+- CISPR 25 conducted/radiated emissions.
+- Thermal soak at −40 °C and +85 °C.
+
+Do not claim any of these without a test report.

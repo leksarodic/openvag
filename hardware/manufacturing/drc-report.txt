@@ -1,0 +1,82 @@
+** Drc report for openvag.kicad_pcb **
+** Created on 2026-12-08T12:48:23 **
+** Report includes: Errors, Warnings, Exclusions **
+
+** Found 16 DRC violations **
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(120.0000 mm, 0.0000 mm): Segment on Edge.Cuts
+    @(119.6450 mm, 38.0000 mm): Reference field of J2
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(0.0000 mm, 0.0000 mm): Segment on Edge.Cuts
+    @(3.0000 mm, -0.1500 mm): Reference field of H1
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(0.0000 mm, 0.0000 mm): Segment on Edge.Cuts
+    @(117.0000 mm, -0.1500 mm): Reference field of H2
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(70.4900 mm, 73.3500 mm): Segment of D8 on F.Silkscreen
+    @(55.0000 mm, 75.0000 mm): PCB text 'NO 120R TERMINATION' on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(49.6200 mm, 44.9200 mm): Segment of J4 on F.Silkscreen
+    @(52.0000 mm, 45.5700 mm): Reference field of R20
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(32.0000 mm, 57.9360 mm): Reference field of SW2
+    @(32.0000 mm, 57.9360 mm): Footprint text of SW2 (REF**)
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(32.0000 mm, 57.9360 mm): Reference field of SW2
+    @(30.0000 mm, 58.1500 mm): Segment of SW1 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(30.0000 mm, 58.1500 mm): Segment of SW1 on F.Silkscreen
+    @(32.0000 mm, 57.9360 mm): Footprint text of SW2 (REF**)
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(32.0000 mm, 57.9360 mm): Footprint text of SW2 (REF**)
+    @(28.8500 mm, 57.0000 mm): Segment of SW1 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(32.0000 mm, 50.9360 mm): Reference field of SW1
+    @(32.0000 mm, 50.9360 mm): Footprint text of SW1 (REF**)
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(77.2887 mm, 33.3600 mm): Segment of C24 on F.Silkscreen
+    @(78.0000 mm, 33.5700 mm): Reference field of R40
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(55.0000 mm, 75.0000 mm): PCB text 'NO 120R TERMINATION' on F.Silkscreen
+    @(72.0000 mm, 75.0000 mm): Pad 1 [5V_SYS] of D8 on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(108.0000 mm, 56.5700 mm): Reference field of C14
+    @(106.1500 mm, 55.9750 mm): Pad 5 [GND] of U4 on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(64.0000 mm, 62.9000 mm): Reference field of D1
+    @(62.8250 mm, 62.0000 mm): Pad 2 [GND] of R2 on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(78.0000 mm, 33.5700 mm): Reference field of R40
+    @(76.5250 mm, 32.0000 mm): Pad 1 [KLINE_VS] of C24 on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(78.0000 mm, 33.5700 mm): Reference field of R40
+    @(79.4750 mm, 32.0000 mm): Pad 2 [GND] of C24 on F.Cu
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** Ignored checks **
+    - Footprint has no courtyard defined
+    - Track endpoint not centered on via
+    - Tuning profile track geometries
+    - Footprint doesn't match symbol's footprint filters
+    - Footprint component type doesn't match footprint pads
+
+** End of Report **

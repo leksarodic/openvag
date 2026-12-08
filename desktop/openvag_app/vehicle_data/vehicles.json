@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "vehicles": [
+    {
+      "id": "vw-golf-v-1k-bkc-2005",
+      "make": "Volkswagen",
+      "model": "Golf V",
+      "year": 2005,
+      "engine": "1.9 TDI",
+      "engine_code": "BKC",
+      "power_hp": 105,
+      "platform": "PQ35",
+      "chassis": "1K",
+      "transport": "VW TP 2.0",
+      "application": "KWP2000",
+      "can_bitrate": 500000,
+      "module_file": "modules_pq35.json",
+      "measuring_file": "measuring_blocks_bkc.json",
+      "verification": "verified-platform"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "platform": "PQ35",
+  "note": "Module addresses and names are platform-level facts. Part numbers are read from the vehicle, never assumed here.",
+  "modules": [
+    {"address": 1, "name": "Engine", "aliases": ["Engine Electronics"], "functions": ["identify", "dtc", "measuring", "vin"], "verification": "verified-platform"},
+    {"address": 2, "name": "Automatic Transmission", "aliases": ["Transmission"], "functions": ["identify", "dtc"], "verification": "verified-platform"},
+    {"address": 3, "name": "ABS / ESP", "aliases": ["Brakes"], "functions": ["identify", "dtc"], "verification": "verified-platform"},
+    {"address": 8, "name": "Heating / Air Conditioning", "aliases": ["HVAC", "Climatronic"], "functions": ["identify", "dtc"], "verification": "verified-platform"},
+    {"address": 9, "name": "Central Electronics", "aliases": ["BCM"], "functions": ["identify", "dtc", "coding-read"], "verification": "verified-platform"},
+    {"address": 15, "name": "Airbag", "aliases": ["SRS"], "functions": ["identify", "dtc"], "verification": "verified-platform"},
+    {"address": 17, "name": "Instruments", "aliases": ["Instrument Cluster"], "functions": ["identify", "dtc", "vin", "measuring"], "verification": "verified-platform"},
+    {"address": 19, "name": "CAN Gateway", "aliases": ["Gateway", "J533"], "functions": ["identify", "dtc", "installation-list"], "verification": "verified-platform"},
+    {"address": 25, "name": "Immobilizer", "aliases": ["Immobiliser"], "functions": ["identify-only"], "verification": "verified-platform"},
+    {"address": 42, "name": "Driver Door", "aliases": ["Door Electronics Driver"], "functions": ["identify", "dtc"], "verification": "verified-platform"},
+    {"address": 44, "name": "Steering Assist", "aliases": ["Power Steering"], "functions": ["identify", "dtc"], "verification": "verified-platform"},
+    {"address": 46, "name": "Central Convenience", "aliases": ["Comfort System"], "functions": ["identify", "dtc"], "verification": "verified-platform"},
+    {"address": 52, "name": "Passenger Door", "aliases": ["Door Electronics Passenger"], "functions": ["identify", "dtc"], "verification": "verified-platform"},
+    {"address": 56, "name": "Radio", "aliases": ["Infotainment"], "functions": ["identify", "dtc"], "verification": "verified-platform"}
+  ]
+}

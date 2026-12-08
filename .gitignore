@@ -1,0 +1,26 @@
+# Build artefacts
+firmware/build/
+desktop/.venv/
+desktop/build/
+desktop/dist/
+**/__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+
+# KiCad autosave/backup
+hardware/kicad/*.bak
+hardware/kicad/*-backups/
+hardware/kicad/*.kicad_prl
+hardware/kicad/*.kicad_prl.lck
+hardware/kicad/fp-info-cache
+hardware/kicad/sym-lib-table.bak
+hardware/kicad/fp-lib-table.bak
+
+# ESP-IDF generated config (sdkconfig.defaults is the source)
+firmware/sdkconfig
+firmware/sdkconfig.old
+
+# OS/editor
+.vscode/
+.idea/
