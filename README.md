@@ -3,7 +3,7 @@
 Open-source diagnostic interface and software for Volkswagen Group vehicles, built around an
 ESP32-S3 adapter and a cross-platform desktop application.
 
-The first supported vehicle is a **2005 Volkswagen Golf V (1K / PQ35), 1.9 TDI BKC, 105 hp**.
+The first target vehicle is a **2005 Volkswagen Golf V (1K / PQ35), 1.9 TDI BKC, 105 hp**.
 The architecture is extensible to other PQ35/PQ46 and later MQB vehicles, but support is only
 claimed where it has been verified.
 
@@ -28,7 +28,7 @@ Simulator results are not a claim of vehicle compatibility.
 | `desktop/` | PySide6 diagnostic application |
 | `simulator/` | VAG ECU simulator and adapter emulator |
 | `docs/` | Architecture, protocols, hardware, manufacturing, testing, safety and research notes |
-| `tests/` | Cross-component integration tests |
+| `tests/` | Shared test configuration |
 | `tools/` | Development and manufacturing helper scripts |
 
 ## Quick start (software only, no hardware)
