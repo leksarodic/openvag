@@ -37,7 +37,7 @@ or any automotive EMC standard. Do not describe it as compliant until those test
 | D2 | BZX84C15 | Q1 gate-source clamp | 15 V |
 | R1/R2/R3 | 100 k / 10 k / 100 Ω | Q1 gate bias | Q1 on for normal polarity, off for reverse |
 | C1/C2 | 10 µF/50 V X7R ×2, 100 nF | Input decoupling | Close to LM5164 VIN |
-| D3 | SMCJ33A (optional second clamp) | Local clamp at buck input | Footprint provided |
+| D3 | SMCJ33A (optional second clamp) | Local clamp at buck input | Not placed in Rev A; reserved for Rev B |
 
 The TVS is sized to protect the 100 V-rated LM5164 while surviving a 24 V jump start. It does not
 by itself prove ISO 7637-2 pulse 5 immunity; the pulse energy must be tested.
@@ -170,7 +170,7 @@ quad PSRAM, so they remain available but are left unconnected to keep the design
   6. IGN (OBD 1, optional)
 - **J2**: USB-C receptacle, 16-pin, top-mount.
 - **J3**: 3-pin 2.54 mm CAN silent-mode jumper.
-- **J4**: 3-pin 2.54 mm K-line enable jumper.
+- **J4**: 2-pin 2.54 mm K-line pull-up enable jumper.
 - Test points: VBAT, 5V, 3V3, GND, CANH, CANL, KLINE, TXD, RXD, EN, PGOOD.
 - 4× M2.5 mounting holes, 2.2 mm drill, 5.0 mm pad, grounded.
 - PCB: 60 × 40 mm, 4 layers, 1.6 mm, ENIG, 1 oz outer / 0.5 oz inner.

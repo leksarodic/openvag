@@ -14,7 +14,7 @@ Each item has an owner, a way to resolve it, and the safest fallback used until 
 | 8 | TP 2.0 timing tolerance of the J533 and engine ECU | Propose T1=100 ms, T3=5 ms, block size 15; use module's negotiated values. | Capture with a CAN analyzer; adjust only with evidence. |
 | 9 | KWP2000 session byte for all PQ35 modules (`10 89`) | Use 0x89; if rejected, report NRC and do not guess. | Test each module; record accepted session. |
 | 10 | Whether the engine supports `1A 90` VIN | Try cluster first; engine fallback. | Test. |
-| 11 | USB VID/PID for production | Development uses Espressif VID 0x303A with a project PID; production should obtain its own VID/PID. | Apply for a VID/PID or use a certified open-source allocation. |
+| 11 | USB VID/PID for production | Rev A uses the ESP32-S3 USB Serial/JTAG (Espressif VID/PID) and identifies the adapter by protocol handshake. | For a custom VID/PID, move to TinyUSB descriptors or obtain an allocation; keep the protocol transport-agnostic. |
 | 12 | Enclosure fit and connector orientation | First 3D print is a fit check, not a production enclosure. | Print, assemble, adjust. |
 | 13 | Thermal behaviour at 85 °C ambient | First-order calculation only. | Bench soak test in a chamber or with a heat gun, measure LDO/buck temperatures. |
 | 14 | Load-dump/transient immunity | Protected but not validated. | ISO 7637-2 test at an accredited lab before any compliance claim. |
