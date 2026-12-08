@@ -42,7 +42,7 @@ Last updated: 2026-12-08
 | PCB layout | Implemented, DRC run, routed | `hardware/manufacturing/drc-report.txt` |
 | Manufacturing outputs | Implemented | `hardware/manufacturing/pcbway/` |
 | Enclosure CAD | Implemented, not printed | `hardware/enclosure/` |
-| Firmware build | Implemented | `firmware/build/openvag.bin` |
+| Firmware build | Implemented | `firmware/releases/openvag-0.1.0.bin` |
 | Firmware host tests | Unit tested | `firmware/test/test_main.c` |
 | CAN/TWAI | Implemented | not bench tested |
 | VW TP 2.0 | Unit + simulator tested | `firmware/test/test_main.c` |
