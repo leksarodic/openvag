@@ -85,3 +85,23 @@ def test_timeout_fault():
         c.close()
     finally:
         srv.stop()
+
+
+def test_disconnect_detection():
+    srv = SimulatorServer(port=0, faults=Faults(disconnect_after=1), send_events=False)
+    port = srv.start()
+    try:
+        events = []
+        c = AdapterClient(TcpTransport("127.0.0.1", port),
+                          on_disconnect=lambda msg: events.append(msg))
+        c.connect()
+        try:
+            c.get_info()
+        except Exception:
+            pass
+        time.sleep(0.5)
+        assert not c.connected
+        assert events
+        c.close()
+    finally:
+        srv.stop()

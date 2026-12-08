@@ -54,6 +54,14 @@ guarantees. Verify pinout, VIO variant, package and automotive qualification bef
 The TJA1051T/3 can be replaced by a TCAN1042HGV-Q1 only after checking the VIO variant and the
 silent-mode pin behaviour.
 
+## Off-board cable assembly
+
+The PCB uses a compact 6-pin JST-GH connector instead of a large PCB-mounted 16-pin OBD plug.
+The cable assembly uses a standard **16-pin male OBD-II (SAE J1962) plug** with solder cups or
+crimp terminals, plus a 6-pin JST-GH housing. This is an off-board BOM item and is not placed by
+the PCB assembly house. Recommended: a generic J1962M 16-pin male plug, 26–28 AWG wire, twisted
+pair for CANH/CANL, and a short strain-relieved cable. Pinout in `docs/assembly-guide.md`.
+
 ## Assembly notes
 
 - U4 uses a custom copy of the HVSSOP-8 footprint with a SOIC-8 3D placeholder; pads are correct.

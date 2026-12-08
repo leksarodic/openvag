@@ -57,7 +57,7 @@ Last updated: 2026-12-08
 ## Test results (2026-12-08)
 
 - Firmware host tests: **all passed** (COBS/CRC/SHA, frame, KWP, ISO-TP, UDS, K-line, TP 2.0).
-- Desktop tests: **17 passed** (frame, KWP, TP 2.0/ISO-TP segmentation, simulator scan/VIN/DTC/
+- Desktop tests: **18 passed** (frame, KWP, TP 2.0/ISO-TP segmentation, simulator scan/VIN/DTC/
   live data/timeout).
 - Firmware build: **success**, `openvag.bin` 0x39530 bytes (~234 KiB), 78% free in factory slot.
 - Schematic ERC: **2 warnings, 0 errors** (SN74LVC1T45 DIR pin type).

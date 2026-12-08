@@ -46,8 +46,8 @@ class SerialTransport(Transport):
         self._ser.timeout = timeout
         try:
             return self._ser.read(max_bytes)
-        except serial.SerialException:
-            return b""
+        except serial.SerialException as exc:
+            raise ConnectionError("serial connection lost") from exc
 
     def write(self, data: bytes) -> None:
         if self._ser is None:

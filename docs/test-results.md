@@ -15,7 +15,7 @@ two requests with continuing sequence numbers and the 26-byte measuring-block re
 
 Command: `cd desktop && python -m pytest -q`
 
-Result: **17 passed**.
+Result: **18 passed**.
 
 Covered: frame codec, KWP, report parsing, TP 2.0/ISO-TP segmentation, simulator end-to-end scan,
 VIN, DTC read/clear, live data, timeout fault.

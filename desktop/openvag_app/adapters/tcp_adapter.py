@@ -29,11 +29,14 @@ class TcpTransport(Transport):
             return b""
         self._sock.settimeout(timeout)
         try:
-            return self._sock.recv(max_bytes)
+            data = self._sock.recv(max_bytes)
+            if not data:
+                raise ConnectionError("TCP connection closed")
+            return data
         except socket.timeout:
             return b""
-        except OSError:
-            return b""
+        except OSError as exc:
+            raise ConnectionError("TCP connection closed") from exc
 
     def write(self, data: bytes) -> None:
         if self._sock is None:

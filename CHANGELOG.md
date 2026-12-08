@@ -31,7 +31,7 @@ Initial engineering release.
 - PySide6 application with adapter connection, vehicle scan, module table, VIN, DTC read/clear,
   live data graphs, recording, CSV/JSON/HTML reports, session log, emergency stop, OTA UI.
 - Python simulator with engine, ABS, cluster, central electronics and gateway; fault injection.
-- 17 automated tests.
+- 18 automated tests.
 
 ### Documentation
 
