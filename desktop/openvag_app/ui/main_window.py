@@ -80,7 +80,7 @@ class MainWindow(QMainWindow):
         self.poller: LiveDataPoller | None = None
         self.live_records: list[dict] = []
         self.live_curve_data: dict[int, tuple[list[float], list[float]]] = {}
-        self.live_t0 = time.monotonic()
+        self.live_t0 = time.time()
         self.session = SessionStore()
         self.simulator = None
         self._tasks: list[Task] = []
@@ -743,7 +743,7 @@ class MainWindow(QMainWindow):
         self.live_curve_data.clear()
         self.plot.clear()
         self.plot_curves.clear()
-        self.live_t0 = time.monotonic()
+        self.live_t0 = time.time()
         self.live_table.setRowCount(0)
         self.poller = LiveDataPoller(
             self.client, self.db, int(address), int(group), self.live_interval.value(),

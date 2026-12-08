@@ -28,14 +28,15 @@ def enc_mbar(mbar: float) -> tuple[int, int, int]:
 
 
 def enc_pct(pct: float) -> tuple[int, int, int]:
-    a = 128
-    b = int(clamp(round((pct + 1.0) * 128.0 / 100.0), 0, 255))
-    return 0x14, a, b
+    # formula 0x14: a*b/128 - 1; with a=128, b = pct + 1
+    b = int(clamp(round(pct + 1.0), 0, 255))
+    return 0x14, 128, b
 
 
 def enc_mg(mg: float) -> tuple[int, int, int]:
-    b = int(clamp(round(mg * 10.0), 0, 255))
-    return 0x31, 4, b  # 4*b/40 = b/10
+    # formula 0x31: a*b/40; use a=40 for 1 mg resolution up to 255 mg
+    b = int(clamp(round(mg), 0, 255))
+    return 0x31, 40, b
 
 
 def enc_raw(value: int) -> tuple[int, int, int]:

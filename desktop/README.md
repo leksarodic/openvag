@@ -38,7 +38,7 @@ python -m openvag_app --serial /dev/cu.usbmodem*
 python -m pytest -q
 ```
 
-Current status: 16 passed. The simulator tests cover end-to-end scan, VIN, DTC read/clear,
+Current status: 17 passed. The simulator tests cover end-to-end scan, VIN, DTC read/clear,
 live data and timeout faults.
 
 ## Safety

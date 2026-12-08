@@ -1,6 +1,16 @@
 from openvag_app.protocols import kwp
 
 
+def test_vehicle_database_hex_addresses():
+    from openvag_app.vehicle_data.loader import VehicleDatabase
+    db = VehicleDatabase()
+    assert db.module(0x01)["name"] == "Engine"
+    assert db.module(0x17)["name"] == "Instruments"
+    assert db.module(0x19)["name"] == "CAN Gateway"
+    assert db.module(0x25)["name"] == "Immobilizer"
+    assert db.module(0x42)["name"] == "Driver Door"
+
+
 def test_builders():
     assert kwp.session() == bytes([0x10, 0x89])
     assert kwp.read_dtc() == bytes([0x18, 0x02, 0xFF, 0x00])
