@@ -25,8 +25,8 @@ DTC read/clear, live data, status parsing and disconnect detection.
 
 Command: `cd firmware && idf.py build`
 
-Result: **success**, firmware 0.2.0 with Wi-Fi SoftAP + BLE. `openvag.bin` size **0x103210**
-bytes (~1.01 MiB), smallest app partition 1.25 MiB, **19% free**. No compiler errors. The build
+Result: **success**, firmware 0.2.1 with Wi-Fi SoftAP + BLE. `openvag.bin` size **0x1063d0**
+bytes (~1.07 MiB), smallest app partition 1.25 MiB, **18% free**. No compiler errors. The build
 uses the legacy TWAI driver with the deprecation warning suppressed; migration to `esp_twai` is a
 future task. The partition table was resized (factory 1.25 MiB, two 1.8125 MiB OTA slots) when the
 radio stack was added; see `docs/firmware-installation.md`.

@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.2.1 — 2026-12-10
+
+Light UI refresh; no protocol or diagnostic behaviour changes.
+
+### Changed
+
+- Project site and embedded device UI rewritten in a light, system-font design.
+- Device UI: status-first mode card, equal-height mode/CAN/STOP pills, accessible
+  Scan / Faults / Live tabs, inline empty and error states, light chart.
+- Removed the embedded Archivo font and its firmware route; the page uses the system UI font and no
+  external assets.
+- Rebuilt firmware image; host and desktop tests remain green.
+
 ## 0.2.0 — 2026-12-10
 
 Wi-Fi, mobile browser UI and BLE, plus the pre-order design-review fixes.
