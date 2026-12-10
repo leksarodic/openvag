@@ -15,20 +15,27 @@
 <header class="site-header">
   <div class="wrap header-inner">
     <a class="brand" href="./"><span class="brand-mark">OV</span>OpenVAG<small>Rev A · 0.2.1</small></a>
-    <nav class="nav" aria-label="Sections">
-      <a href="#how">How it works</a>
-      <a href="#protocol">Protocol</a>
-      <a href="#hardware">Hardware</a>
-      <a href="#software">Software</a>
-      <a href="#evidence">Evidence</a>
-      <a href="#docs">Docs</a>
-      <a class="cta" href="https://github.com/leksarodic/openvag/releases/latest" rel="noopener">Download</a>
-    </nav>
+    <div class="status">
+      <span class="pill on">Open source</span>
+      <a class="pill download" href="https://github.com/leksarodic/openvag/releases/latest" rel="noopener">Download</a>
+    </div>
   </div>
 </header>
 
+<nav class="section-nav" aria-label="Sections">
+  <div class="wrap">
+    <a href="#overview" class="active">Overview</a>
+    <a href="#how">Safety</a>
+    <a href="#protocol">Protocol</a>
+    <a href="#hardware">Hardware</a>
+    <a href="#software">Software</a>
+    <a href="#evidence">Evidence</a>
+    <a href="#docs">Docs</a>
+  </div>
+</nav>
+
 <main id="main">
-  <section class="hero">
+  <section class="hero" id="overview">
     <div class="wrap hero-grid">
       <div>
         <p class="eyebrow">Open VAG diagnostics</p>
@@ -117,7 +124,7 @@
           <img src="images/openvag-enclosure.png" alt="OpenVAG enclosure with the PCB and lid, CAD render" width="1800" height="1145">
           <figcaption>Open enclosure: PCB on four standoffs, lid, button openings, LED window and USB-C / JST cutouts. CAD render, not a photograph.</figcaption>
         </figure>
-        <div>
+        <div class="specs-card">
           <dl class="specs">
             <div><dt>Controller</dt><dd>ESP32-S3-WROOM-1-N8R2</dd></div>
             <div><dt>CAN</dt><dd>TJA1051T/3 · 500 kbit/s</dd></div>
@@ -179,6 +186,7 @@
         <div><p class="kicker">Documentation</p><h2>Read the source</h2></div>
         <p>Protocol notes, hardware files, test results and the build. Everything is public.</p>
       </div>
+      <div class="card docs-card">
       <div class="docs">
         <a class="doc" href="https://github.com/leksarodic/openvag/wiki"><span><strong>Knowledge base</strong><small>Car, CAN, TP 2.0, KWP, firmware, apps.</small></span><span>↗</span></a>
         <a class="doc" href="https://github.com/leksarodic/openvag/blob/main/docs/protocol-architecture.md"><span><strong>Protocol architecture</strong><small>Byte-level USB, TP 2.0 and KWP specification.</small></span><span>↗</span></a>
@@ -188,6 +196,7 @@
         <a class="doc" href="https://github.com/leksarodic/openvag/releases"><span><strong>Releases</strong><small>Firmware images, merged flash image, checksums.</small></span><span>↗</span></a>
         <a class="doc" href="swag/openvag-wordmark-stickers-a4.pdf"><span><strong>Stickers</strong><small>Printable A4 logo sheets and device labels.</small></span><span>↓</span></a>
         <a class="doc" href="https://github.com/leksarodic/openvag"><span><strong>Source</strong><small>KiCad, ESP-IDF, PySide6, simulator.</small></span><span>↗</span></a>
+      </div>
       </div>
       <div class="cta">
         <div><h2>Build it, test it, break it.</h2><p>Firmware, hardware and protocol notes are open. The first bench run is the next milestone.</p></div>
@@ -211,5 +220,18 @@
     </div>
   </div>
 </footer>
+<script>
+const links = [...document.querySelectorAll('.section-nav a')];
+const sections = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+if ('IntersectionObserver' in window && sections.length) {
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      links.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+    });
+  }, { rootMargin: '-35% 0px -55% 0px' });
+  sections.forEach((s) => io.observe(s));
+}
+</script>
 </body>
 </html>

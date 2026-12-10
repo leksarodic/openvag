@@ -177,3 +177,32 @@ button, input, select { font: inherit; color: inherit; }
   .cta { display: block; }
   .cta .actions { margin-top: 18px; }
 }
+
+/* ---- shared with the device UI ---- */
+.site-header { background: rgba(255, 255, 255, .95); }
+.header-inner { min-height: 60px; }
+.brand { font-size: 19px; }
+.brand-mark { width: 30px; height: 30px; border-radius: 8px; }
+.status { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.pill { display: inline-flex; align-items: center; gap: 5px; height: 32px; padding: 0 11px; border: 1px solid var(--line-2); background: #fbfcfa; border-radius: 999px; font-size: 11px; font-weight: 600; color: var(--muted); text-decoration: none; white-space: nowrap; }
+.pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex: none; }
+.pill.on { background: var(--green-soft); border-color: #b9dccb; color: var(--green); }
+.pill.download { background: var(--green); border-color: var(--green); color: #fff; padding: 0 13px; }
+.pill.download::before { display: none; }
+.pill.download:hover { background: #09583f; border-color: #09583f; color: #fff; }
+.section-nav { background: #f1f4ef; border-bottom: 1px solid var(--line); }
+.section-nav .wrap { display: flex; gap: 4px; padding: 5px 0; overflow-x: auto; scrollbar-width: none; }
+.section-nav .wrap::-webkit-scrollbar { display: none; }
+.section-nav a { display: inline-flex; align-items: center; height: 38px; padding: 0 13px; border-radius: 7px; color: var(--muted); font-size: 12px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.section-nav a:hover { color: var(--ink); }
+.section-nav a.active { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(24, 32, 28, .12); }
+.btn { min-height: 42px; border-radius: 9px; font-size: 13px; }
+.step, .stack, .evidence, .figure, .screen, .cta, .product-shot, .protocol-card { border-radius: 12px; box-shadow: 0 8px 24px rgba(24, 32, 28, .05); }
+.docs-card { padding: 4px 22px 6px; margin-top: 4px; }
+.specs-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 22px; box-shadow: 0 8px 24px rgba(24, 32, 28, .05); }
+@media (max-width: 620px) {
+  .pill { height: 30px; padding: 0 8px; font-size: 10px; }
+  .pill.rev { display: none; }
+  .pill.download { padding: 0 10px; }
+  .section-nav { position: static; }
+}
