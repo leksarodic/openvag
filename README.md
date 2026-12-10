@@ -7,6 +7,9 @@ The first target vehicle is a **2005 Volkswagen Golf V (1K / PQ35), 1.9 TDI BKC,
 The architecture is extensible to other PQ35/PQ46 and later MQB vehicles, but support is only
 claimed where it has been verified.
 
+> **Project site:** the static GitHub Pages source is `docs/index.html` (see `docs/pages.md`).
+> It is deployed by `.github/workflows/pages.yml` once Pages is enabled for the repository.
+>
 > **Independent community project.** OpenVAG is not affiliated with, endorsed by, or supported by
 > Volkswagen AG, any other Volkswagen Group brand, or Ross-Tech. "VCDS", "VAG-COM" and vehicle
 > brand names are trademarks of their respective owners and are used only for descriptive purposes.
@@ -115,6 +118,7 @@ ESD protection, test points and a hardware CAN silent-mode jumper.
 - [Desktop installation](docs/desktop-installation.md)
 - [Design review](docs/design-review.md)
 - [Emulator](docs/emulator.md)
+- [GitHub Pages site](docs/pages.md)
 - [Open questions](docs/open-questions.md)
 - [Compatibility matrix](docs/compatibility-matrix.md)
 - [Research: existing open-source projects](docs/research/open-source-review.md)

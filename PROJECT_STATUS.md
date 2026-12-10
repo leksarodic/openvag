@@ -35,7 +35,8 @@ Last updated: 2026-12-10
 - [x] Documentation set.
 - [x] Pre-order design review (DR-001..DR-006) and fixes.
 - [x] Bench bring-up tool and firmware status command.
-- [x] GitHub Actions CI for host tests, desktop tests and ESP-IDF build.
+- [x] GitHub Actions CI for host tests, desktop tests, site validation and ESP-IDF build.
+- [x] Static project site (`docs/index.html`) and Pages deployment workflow.
 
 
 ## Current implementation status
@@ -59,6 +60,7 @@ Last updated: 2026-12-10
 | Design review | Reviewed, fixes applied | `docs/design-review.md` |
 | Bench tool | Implemented, simulator tested | `tools/bench_check.py` |
 | CI | Added | `.github/workflows/ci.yml` |
+| Site | Implemented; Pages blocked by private plan | `docs/index.html` |
 | Real vehicle | **Not tested** | — |
 | Bench hardware | **Not tested** | — |
 
@@ -107,6 +109,9 @@ Full details: `docs/test-results.md`.
 | Enclosure fit | CAD generated, not printed |
 
 ## Known limitations
+
+- GitHub Pages cannot be enabled for this private repository on the current plan; the site and
+  workflow are ready. Make the repository public or use a plan that supports private Pages.
 
 - No CAN-FD (ESP32-S3 TWAI is classical CAN only).
 - Wi-Fi/BLE disabled; 3.3 V LDO budget is for wired USB.

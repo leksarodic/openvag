@@ -16,6 +16,10 @@ clang -std=c11 -Wall -Wextra -Werror \
   -o /tmp/openvag_host_tests -lm
 /tmp/openvag_host_tests
 
+echo "== docs site =="
+cd "$ROOT"
+python3 tools/check_site.py
+
 echo "== desktop tests =="
 cd "$ROOT/desktop"
 if [ -n "${OPENVAG_PYTHON:-}" ]; then PY="$OPENVAG_PYTHON"; elif [ -x .venv/bin/python ]; then PY=.venv/bin/python; else PY=python3; fi
