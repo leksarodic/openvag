@@ -13,6 +13,7 @@
 #include "ov_diag.h"
 #include "ov_storage.h"
 #include "ov_usb.h"
+#include "ov_web.h"
 
 #define LED_STAT_GPIO GPIO_NUM_38
 #define LED_CAN_GPIO GPIO_NUM_39
@@ -71,6 +72,13 @@ void app_main(void)
     ESP_ERROR_CHECK(ov_can_init());
     ESP_ERROR_CHECK(ov_diag_init());
     ESP_ERROR_CHECK(ov_usb_init());
+    if (ov_web_init() == ESP_OK) {
+        ESP_LOGI(TAG, "Wi-Fi AP: %s password %s http://192.168.4.1",
+                 ov_web_ssid(), ov_web_password());
+    } else {
+        /* Radio failure must not take away USB diagnostics. */
+        ESP_LOGW(TAG, "wireless disabled; USB remains available");
+    }
 
     if (xTaskCreate(led_task, "led", 3072, NULL, 4, NULL) != pdPASS) {
         ESP_LOGE(TAG, "LED task creation failed");

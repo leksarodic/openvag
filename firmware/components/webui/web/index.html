@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenVAG Mobile</title>
+<style>
+:root{--bg:#f5f7fa;--card:#fff;--ink:#16202a;--muted:#5d6b7a;--line:#d7e0e9;--brand:#0b6b4f;--warn:#8a4b00;--warnbg:#fff4df;--bad:#a52121;--radius:14px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;background:rgba(245,247,250,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.brand{font-weight:800;letter-spacing:-.02em;font-size:20px;display:flex;align-items:center;gap:9px}.mark{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--brand),#0a4f78);color:#fff;display:grid;place-items:center;font-size:12px}
+.pill{font-size:12px;font-weight:700;padding:5px 9px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--muted)}
+.pill.on{background:#e6f6ef;border-color:#b7dfce;color:var(--brand)}.pill.bad{background:#fdecec;border-color:#e7bcbc;color:var(--bad)}
+main{width:min(1080px,100%);margin:0 auto;padding:16px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:0 8px 30px rgba(22,32,42,.05)}
+h2{font-size:17px;margin:0 0 4px;letter-spacing:-.02em}h3{font-size:15px;margin:0 0 8px}.muted{color:var(--muted);font-size:13px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.between{justify-content:space-between}
+button{font:inherit;font-size:14px;font-weight:700;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:9px;padding:9px 12px}button.primary{background:var(--brand);border-color:var(--brand);color:#fff}button.danger{background:#fff;border-color:#e0b4b4;color:var(--bad)}button:disabled{opacity:.45}
+select,input{font:inherit;font-size:14px;padding:8px 9px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink);min-width:0}
+input{width:100%}
+.kv{display:grid;grid-template-columns:110px 1fr;gap:5px 10px;font-size:13px;margin-top:8px}.kv span:nth-child(odd){color:var(--muted)}
+.notice{margin-top:12px;padding:10px 12px;border-radius:10px;background:var(--warnbg);border:1px solid #eed3a4;color:var(--warn);font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.06em}tr.click{cursor:pointer}tr.click:hover{background:#f1f6fa}
+.tag{font-size:11px;font-weight:700;padding:2px 6px;border-radius:999px;background:#eef3f7;color:var(--muted)}.tag.ok{background:#e6f6ef;color:var(--brand)}.tag.no{background:#fdecec;color:var(--bad)}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#16202a;color:#fff;padding:10px 14px;border-radius:10px;font-size:13px;opacity:0;pointer-events:none;transition:.2s;max-width:90%}
+#toast.show{opacity:1}
+canvas{width:100%;height:170px;background:#fbfcfd;border:1px solid var(--line);border-radius:10px;margin-top:8px}
+@media(max-width:800px){.grid{grid-template-columns:1fr}header{flex-wrap:wrap}.kv{grid-template-columns:92px 1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><span class="mark">OV</span> OpenVAG</div>
+  <div class="row">
+    <span class="pill" id="modePill">—</span>
+    <span class="pill" id="canPill">CAN —</span>
+    <button id="emergencyBtn" class="danger">STOP</button>
+  </div>
+</header>
+
+<main>
+  <div class="grid">
+    <section class="card">
+      <div class="row between"><h2>Adapter</h2><span class="pill" id="linkPill">connecting</span></div>
+      <div class="kv">
+        <span>Hardware</span><span id="hw">—</span>
+        <span>Firmware</span><span id="fw">—</span>
+        <span>Serial</span><span id="serial">—</span>
+        <span>Battery</span><span id="vbat">—</span>
+        <span>Wi-Fi</span><span id="wifi">—</span>
+        <span>Address</span><span>http://192.168.4.1</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Diagnostics mode</h2>
+      <p class="muted">The adapter starts in listen-only. Active mode transmits read requests on CAN.</p>
+      <div class="row" style="margin-top:10px">
+        <button id="activeBtn" class="primary">Enable active diagnostics</button>
+        <button id="listenBtn">Listen-only</button>
+      </div>
+      <div class="notice" id="modeNotice">Listen-only: no CAN transmission.</div>
+    </section>
+
+    <section class="card" style="grid-column:1/-1">
+      <div class="row between">
+        <div><h2>Vehicle scan</h2><p class="muted">Read-only identification and fault codes. Gateway installation list is not used by the mobile view.</p></div>
+        <button id="scanBtn" class="primary">Scan vehicle</button>
+      </div>
+      <p class="muted" id="scanMeta" style="margin-top:10px">No scan yet.</p>
+      <div style="overflow:auto"><table id="modules"><thead><tr><th>Addr</th><th>Module</th><th>Status</th><th>Part</th><th>SW</th><th>DTCs</th></tr></thead><tbody></tbody></table></div>
+      <div id="moduleDetail" class="muted" style="margin-top:12px"></div>
+    </section>
+
+    <section class="card">
+      <h2>Fault codes</h2>
+      <div id="dtcList" class="muted">Run a scan to read fault codes.</div>
+      <div class="row" style="margin-top:12px">
+        <input id="clearConfirm" placeholder="Type CLEAR to clear selected module" aria-label="Type CLEAR">
+        <button id="clearBtn" class="danger">Clear</button>
+      </div>
+      <p class="muted" style="margin-top:8px">Select a module row above. To clear from the browser, hold the adapter's BOOT button while pressing Clear. Clearing is a separate, explicit operation.</p>
+    </section>
+
+    <section class="card">
+      <h2>Live data</h2>
+      <div class="row">
+        <select id="liveModule" aria-label="Live module"><option value="">Select module</option></select>
+        <select id="liveGroup" aria-label="Measuring group">
+          <option value="1">001 — Idle / injection</option>
+          <option value="3">003 — Air mass / EGR</option>
+          <option value="4">004 — Timing</option>
+          <option value="7">007 — Temperatures</option>
+          <option value="10">010 — Air / pressures</option>
+          <option value="11">011 — Turbo</option>
+          <option value="13">013 — Smooth running</option>
+        </select>
+        <button id="liveStart" class="primary">Start</button>
+        <button id="liveStop">Stop</button>
+      </div>
+      <div style="overflow:auto;margin-top:10px"><table id="liveTable"><thead><tr><th>Value</th><th>Unit</th><th>Formula</th><th>Raw</th></tr></thead><tbody></tbody></table></div>
+      <canvas id="chart" width="800" height="220" aria-label="Live data graph"></canvas>
+    </section>
+  </div>
+  <p class="muted" style="margin:18px 0 8px">OpenVAG is an independent community prototype. No ISO 7637-2, ISO 16750 or EMC compliance is claimed. Coding, adaptations, basic settings, output tests, ECU flashing and immobilizer operations are not available.</p>
+</main>
+<div id="toast"></div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+let info = null, status = null, scan = null, selectedModule = null;
+let liveTimer = null, liveHistory = [], liveSeries = [], liveUnits = [];
+
+function toast(msg, bad) {
+  const t = $('toast'); t.textContent = msg; t.style.background = bad ? '#a52121' : '#16202a';
+  t.classList.add('show'); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('show'), 3200);
+}
+async function api(path, opts = {}) {
+  const r = await fetch(path, { headers: { 'Content-Type': 'application/json' }, ...opts });
+  let j = null;
+  try { j = await r.json(); } catch (e) { /* empty */ }
+  if (!r.ok) throw new Error((j && j.error) || ('HTTP ' + r.status));
+  return j;
+}
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function statusText(st) {
+  if (!st) return;
+  $('modePill').textContent = st.mode_name === 'active' ? 'ACTIVE' : 'LISTEN-ONLY';
+  $('modePill').className = 'pill ' + (st.mode_name === 'active' ? 'on' : '');
+  $('canPill').textContent = 'CAN ' + ({0:'stopped',1:'running',2:'bus-off',3:'recovering'}[st.can_state] || st.can_state);
+  $('canPill').className = 'pill ' + (st.can_state === 2 ? 'bad' : (st.can_state === 1 ? 'on' : ''));
+  $('vbat').textContent = st.adc_valid ? (st.vbat_mv / 1000).toFixed(2) + ' V' + (st.pgood ? ' · PGOOD' : ' · PGOOD low') : 'not available';
+  $('modeNotice').textContent = st.mode_name === 'active'
+    ? 'Active: scan, live data and fault-code clear can transmit on CAN.'
+    : 'Listen-only: no CAN transmission. Enable active mode to scan.';
+  $('activeBtn').disabled = st.mode_name === 'active';
+  $('listenBtn').disabled = st.mode_name !== 'active';
+}
+async function refresh() {
+  try {
+    if (!info) {
+      info = await api('/api/info');
+      $('hw').textContent = info.hardware || '—';
+      $('fw').textContent = info.firmware || '—';
+      $('serial').textContent = info.serial || '—';
+      $('wifi').textContent = (info.wifi_ssid || '—') + (info.wifi_password ? ' / ' + info.wifi_password : '');
+    }
+    status = await api('/api/status'); statusText(status);
+    $('linkPill').textContent = 'online'; $('linkPill').className = 'pill on';
+  } catch (e) {
+    $('linkPill').textContent = 'offline'; $('linkPill').className = 'pill bad';
+  }
+}
+async function setMode(active) {
+  try {
+    if (active && !confirm('Active diagnostics transmit read-only requests on the vehicle CAN bus. Continue?')) return;
+    await api('/api/mode', { method: 'POST', body: JSON.stringify({ active }) });
+    await refresh();
+    toast(active ? 'Active diagnostics enabled' : 'Listen-only mode');
+  } catch (e) { toast(e.message, true); }
+}
+async function scanVehicle() {
+  if (!status || status.mode_name !== 'active') { toast('Enable active diagnostics first', true); return; }
+  if (!confirm('Scan the vehicle? This transmits read-only diagnostic requests. It does not clear fault codes.')) return;
+  const btn = $('scanBtn'); btn.disabled = true; btn.textContent = 'Scanning…';
+  try {
+    scan = await api('/api/scan', { method: 'GET' });
+    renderModules();
+    toast(scan.aborted ? 'Scan aborted; re-enable active diagnostics'
+                       : 'Scan complete: ' + scan.modules.length + ' modules', !!scan.aborted);
+  } catch (e) { toast(e.message, true); }
+  finally { btn.disabled = false; btn.textContent = 'Scan vehicle'; }
+}
+function renderModules() {
+  const tbody = $('modules').querySelector('tbody'); tbody.innerHTML = '';
+  let dtcTotal = 0;
+  const liveSel = $('liveModule'); liveSel.innerHTML = '<option value="">Select module</option>';
+  for (const m of scan.modules) {
+    dtcTotal += (m.dtcs || []).length;
+    const tr = document.createElement('tr'); tr.className = 'click';
+    tr.onclick = () => selectModule(m);
+    tr.innerHTML = `<td>0x${m.addr.toString(16).padStart(2,'0')}</td><td>${esc(m.name)}</td>` +
+      `<td><span class="tag ${m.status === 'ok' ? 'ok' : 'no'}">${esc(m.status)}</span></td>` +
+      `<td>${esc(m.part)}</td><td>${esc(m.sw)}</td><td>${(m.dtcs || []).length}</td>`;
+    tbody.appendChild(tr);
+    if (m.status === 'ok') {
+      const o = document.createElement('option'); o.value = m.addr; o.textContent = '0x' + m.addr.toString(16).padStart(2,'0') + ' ' + m.name; liveSel.appendChild(o);
+    }
+  }
+  $('scanMeta').textContent = `${scan.modules.length} modules · ${dtcTotal} fault code(s) · VIN ${scan.vin || 'not read'}`;
+  $('dtcList').textContent = 'Select a module to see fault codes.';
+  selectedModule = null;
+}
+function selectModule(m) {
+  selectedModule = m;
+  if (m.status === 'ok' && $('liveModule').querySelector(`option[value="${m.addr}"]`)) $('liveModule').value = m.addr;
+  const dtcs = m.dtcs || [];
+  $('moduleDetail').innerHTML = `<strong>${esc(m.name)}</strong> · ${esc(m.ident || 'no identification')}<br>` +
+    `Part ${esc(m.part || '—')} · SW ${esc(m.sw || '—')} · HW ${esc(m.hw || '—')} · Coding ${esc(m.coding || '—')}`;
+  $('dtcList').innerHTML = dtcs.length ? '<table><thead><tr><th>Code</th><th>Status</th></tr></thead><tbody>' +
+    dtcs.map(d => `<tr><td>0x${d.code.toString(16).padStart(4,'0')} (${d.code})</td><td>0x${d.status.toString(16).padStart(2,'0')}</td></tr>`).join('') +
+    '</tbody></table>' : '<span class="muted">No stored fault codes.</span>';
+}
+async function clearCodes() {
+  if (!selectedModule) { toast('Select a module row first', true); return; }
+  if ($('clearConfirm').value !== 'CLEAR') { toast('Type CLEAR to confirm', true); return; }
+  if (!confirm('Clear fault codes in ' + selectedModule.name + '? This modifies the vehicle.')) return;
+  try {
+    await api('/api/dtc/clear', { method: 'POST', body: JSON.stringify({ module: selectedModule.addr, confirm: 'CLEAR' }) });
+    $('clearConfirm').value = ''; toast('Codes cleared; scanning again'); await scanVehicle();
+  } catch (e) { toast(e.message, true); }
+}
+async function liveStart() {
+  const module = Number($('liveModule').value); const group = Number($('liveGroup').value);
+  if (!module) { toast('Select a module for live data', true); return; }
+  liveHistory = []; liveSeries = []; liveUnits = []; $('liveTable').querySelector('tbody').innerHTML = '';
+  $('liveStart').disabled = true; $('liveStop').disabled = false;
+  const tick = async () => {
+    try {
+      const j = await api(`/api/live?module=${module}&group=${group}`);
+      renderLive(j);
+    } catch (e) { toast(e.message, true); liveStop(); }
+  };
+  await tick(); liveTimer = setInterval(tick, 500);
+}
+function liveStop() {
+  if (liveTimer) clearInterval(liveTimer); liveTimer = null;
+  $('liveStart').disabled = false; $('liveStop').disabled = true;
+  api('/api/live/stop').catch(() => {});
+}
+function renderLive(j) {
+  const tbody = $('liveTable').querySelector('tbody'); tbody.innerHTML = '';
+  if (!liveSeries.length) { liveSeries = j.values.map(() => []); liveUnits = j.values.map(v => v.unit || ''); }
+  j.values.forEach((v, i) => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td>${v.value == null ? 'raw' : Number(v.value).toFixed(2)}</td><td>${esc(v.unit)}</td>` +
+      `<td>0x${v.formula.toString(16).padStart(2,'0')}</td><td>0x${v.a.toString(16)} 0x${v.b.toString(16)}</td>`;
+    tbody.appendChild(tr);
+    if (v.value != null) { liveSeries[i].push(Number(v.value)); if (liveSeries[i].length > 120) liveSeries[i].shift(); }
+  });
+  drawChart();
+}
+function drawChart() {
+  const c = $('chart'), ctx = c.getContext('2d'); const w = c.width, h = c.height;
+  ctx.clearRect(0, 0, w, h);
+  const colors = ['#0b6b4f','#0a4f78','#b26700','#7a2b7a','#4b6b00','#006b6b'];
+  const pad = 22, legendW = 170, plotW = w - pad * 2 - legendW, plotH = h - pad * 2;
+  ctx.strokeStyle = '#d7e0e9'; ctx.lineWidth = 1;
+  for (let i = 0; i <= 4; i++) { const y = pad + plotH * i / 4; ctx.beginPath(); ctx.moveTo(pad, y); ctx.lineTo(pad + plotW, y); ctx.stroke(); }
+  ctx.font = '11px sans-serif';
+  liveSeries.forEach((s, idx) => {
+    if (!s.length) return;
+    /* Each value has its own unit and range, so scale every series independently. */
+    let min = Math.min(...s), max = Math.max(...s);
+    if (min === max) { min -= 1; max += 1; }
+    const color = colors[idx % colors.length];
+    if (s.length >= 2) {
+      ctx.strokeStyle = color; ctx.lineWidth = 2; ctx.beginPath();
+      s.forEach((v, i) => {
+        const x = pad + plotW * i / (s.length - 1);
+        const y = pad + plotH * (1 - (v - min) / (max - min));
+        i ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+      });
+      ctx.stroke();
+    }
+    const ly = pad + 6 + idx * 16;
+    ctx.fillStyle = color; ctx.fillRect(pad + plotW + 12, ly - 8, 8, 8);
+    ctx.fillStyle = '#16202a';
+    ctx.fillText(s[s.length - 1].toFixed(2) + ' ' + (liveUnits[idx] || ''), pad + plotW + 26, ly);
+  });
+}
+$('activeBtn').onclick = () => setMode(true);
+$('listenBtn').onclick = () => setMode(false);
+$('scanBtn').onclick = scanVehicle;
+$('clearBtn').onclick = clearCodes;
+$('liveStart').onclick = liveStart;
+$('liveStop').onclick = liveStop;
+$('emergencyBtn').onclick = async () => {
+  if (!confirm('Emergency stop: abort diagnostics and return to listen-only?')) return;
+  try { await api('/api/emergency', { method: 'POST', body: '{}' }); liveStop(); await refresh(); toast('Emergency stop sent'); }
+  catch (e) { toast(e.message, true); }
+};
+refresh(); setInterval(refresh, 2000);
+</script>
+</body>
+</html>

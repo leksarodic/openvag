@@ -36,6 +36,8 @@ takes priority over features. Read this before connecting the adapter to a car.
 8. **Disconnect handling.** USB disconnect closes all channels and returns to listen-only.
 9. **Logging.** Every request and response is logged with timestamps, module, raw bytes and result.
    The log is local and never uploaded automatically.
+10. **Wireless cannot silently enable active mode.** The BLE control characteristic rejects
+    `active`. Active diagnostics require the Wi-Fi page (or USB), with an explicit confirmation.
 
 ## 3. Read versus write
 
@@ -84,7 +86,25 @@ vehicle- and configuration-specific. The "replay" feature does not exist.
 - A failed update must leave the previous application bootable. The partition table has two OTA
   slots; verify this on the bench before trusting it.
 
-## 7. Reporting a safety issue
+## 7. Wireless safety
+
+- The Wi-Fi access point is **local and unauthenticated beyond WPA2**. Anyone who joins it can
+  enable active diagnostics and clear fault codes. Treat the AP password as physical access to the
+  vehicle bus. Do not bridge the AP to another network, forward ports or use it in a shared space.
+- BLE is for discovery, status and emergency stop only. Active diagnostics over BLE are refused.
+- Fault-code clear over Wi-Fi requires the adapter BOOT button to be held. This is the only
+  physical-presence check; reads and active mode do not require it.
+- The Wi-Fi radio is capped at 8.5 dBm because the Rev A 3.3 V LDO cannot supply the ESP32-S3
+  full-power peak. If the adapter resets, browns out or behaves erratically with the AP enabled,
+  stop using wireless and power it from USB. Full-power Wi-Fi is a Rev B hardware change.
+- Do not leave the AP enabled with the ignition off for long periods; it drains the vehicle
+  battery. Disconnect the adapter when finished.
+- OTA over Wi-Fi is disabled. Update firmware over USB only, preferably off-vehicle.
+- The mobile page is static and served from firmware. It has no account system, so it cannot
+  distinguish users or audit who enabled active mode. The AP password is derived from the
+  broadcast SSID, so treat anyone in radio range as able to join and read data.
+
+## 8. Reporting a safety issue
 
 Do not open a public issue for a vulnerability that could cause vehicle damage or injury. Follow
 `SECURITY.md`.

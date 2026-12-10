@@ -25,9 +25,20 @@ DTC read/clear, live data, status parsing and disconnect detection.
 
 Command: `cd firmware && idf.py build`
 
-Result: **success**. `openvag.bin` size **0x3b080** bytes (~242 KiB), smallest app partition
-1 MiB, **77% free**. No compiler errors. The build uses the legacy TWAI driver with the
-deprecation warning suppressed; migration to `esp_twai` is a future task.
+Result: **success**, firmware 0.2.0 with Wi-Fi SoftAP + BLE. `openvag.bin` size **0x103210**
+bytes (~1.01 MiB), smallest app partition 1.25 MiB, **19% free**. No compiler errors. The build
+uses the legacy TWAI driver with the deprecation warning suppressed; migration to `esp_twai` is a
+future task. The partition table was resized (factory 1.25 MiB, two 1.8125 MiB OTA slots) when the
+radio stack was added; see `docs/firmware-installation.md`.
+
+## 3a. Mobile / wireless checks
+
+- Embedded page: HTML parsed and the inline JavaScript passes `node --check`.
+- HTTP/JSON API: compiled and linked into the image; **not exercised on hardware**.
+- Wi-Fi AP, BLE GATT, browser fetch, iOS Safari / Android Chrome: **not tested**. No radio has
+  been powered on a Rev A board.
+- 3.3 V rail with the AP active at the 8.5 dBm cap: **not measured**. This is a blocking bench
+  item before claiming Wi-Fi support.
 
 ## 4. Schematic ERC
 
@@ -109,6 +120,8 @@ does not claim vehicle-tested status for any function.
 - The simulator is synthetic; it cannot prove real ECU behaviour.
 - The bench tool has been run only against the simulator; it has not been run on the assembled
   Rev A board.
+- No mobile-browser run against real firmware, no Wi-Fi range/current measurement, no BLE client
+  test, no coexistence or thermal test with the radio active.
 
 ## 12. Reproduction
 

@@ -60,10 +60,14 @@ The TJA1051 minimum supply is 4.5 V, so this is acceptable; the LDO has >1.4 V h
 
 - **U4: TPS7B8233-Q1**, 3.3 V fixed, 300 mA, 40 V input, AEC-Q100.
 - Input 1 µF, output 10 µF + 100 nF.
-- Budget: ESP32-S3 active, Wi-Fi/BLE disabled, ~120 mA worst case including flash writes; CAN
+- Budget: ESP32-S3 active, radio idle, ~120 mA worst case including flash writes; CAN
   transceiver VIO ~2 mA; LEDs ~6 mA; margin >2×.
-- **Wi-Fi/BLE must remain disabled** unless the thermal and current budget is revalidated. The
-  ESP32-S3 radio peak current can exceed the LDO rating.
+- **Wi-Fi is power-limited in firmware.** U4 is rated 300 mA; ESP32-S3 Wi-Fi TX peaks at ~340 mA
+  at 21 dBm. The firmware caps TX at 8.5 dBm (`esp_wifi_set_max_tx_power(34)`) to stay below the
+  rail rating. This is an estimate, not a characterization: measure the 3.3 V rail with the AP
+  active before trusting it. If the rail sags or the adapter resets, do not use wireless and add a
+  higher-current regulator (Rev B). See `docs/wireless.md`.
+- BLE alone is well within the rail, but it shares the same radio and coexistence scheduler.
 
 ### 3.4 USB power path
 
@@ -78,15 +82,20 @@ The TJA1051 minimum supply is 4.5 V, so this is acceptable; the LDO has >1.4 V h
 
 | Load | Typical | Worst case | Notes |
 |---|---|---|---|
-| ESP32-S3 (radio off) | 45 mA @ 3.3 V | 150 mA | Active + flash write peaks |
+| ESP32-S3 (radio idle) | 45 mA @ 3.3 V | 150 mA | Active + flash write peaks |
+| ESP32-S3 Wi-Fi AP (TX capped) | 110 mA | ~240 mA (estimated) | Not characterized; bench-verify |
 | TJA1051T/3 | 5 mA | 10 mA | Dominant transceiver |
 | L9637D | 1.5 mA | 3 mA | Standby when K-line idle |
 | LEDs | 3 mA | 9 mA | 3 × ~3 mA |
 | LDO quiescent | 0.02 mA | 0.1 mA | |
-| **3.3 V total** | **~55 mA** | **~170 mA** | 0.56 W worst case |
+| **3.3 V total (radio idle)** | **~55 mA** | **~170 mA** | 0.56 W worst case |
 | **5 V total (incl. LDO)** | **~90 mA** | **~230 mA** | 1.15 W worst case |
 | Buck quiescent (no load) | ~10 µA | — | Battery drain when idle |
 | **Vehicle drain, idle** | **<1 mA** | **<2 mA** | Buck + LDO + transceiver standby; measure on bench |
+
+Wireless use adds the Wi-Fi AP row and is **outside** these totals. With the AP active, budget
+~240 mA on 3.3 V worst case, close to the 300 mA LDO rating; the LDO dissipation rises to
+(4.9 − 3.3) × 0.24 ≈ 0.38 W, still inside the HVSSOP thermal pad limit but no longer generous.
 
 At 12.6 V and 230 mA, input power is ~1.3 W; the buck is >85 % efficient. The LDO dissipates
 (4.9 − 3.3) × 0.17 = 0.27 W worst case, within the HVSSOP package with a thermal pad.
@@ -185,4 +194,5 @@ quad PSRAM, so they remain available but are left unconnected to keep the design
   vehicle ground through the adapter; this is normal for OBD adapters but means the laptop is
   referenced to vehicle ground. Documented in `docs/safety.md`.
 - No L-line.
-- No Wi-Fi/BLE antenna keepout beyond the module's own antenna; radio is disabled.
+- No Wi-Fi/BLE antenna keepout beyond the module's own antenna. The module antenna sits at the
+  board edge; check the enclosure lid does not cover it with metal or foil.

@@ -3,9 +3,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-#include "driver/gpio.h"
 #include "driver/usb_serial_jtag.h"
-#include "esp_adc/adc_oneshot.h"
 #include "esp_heap_caps.h"
 #include "esp_log.h"
 #include "esp_system.h"
@@ -19,13 +17,13 @@
 #include "ov_can.h"
 #include "ov_diag.h"
 #include "ov_device_info.h"
+#include "ov_device_status.h"
 #include "ov_frame.h"
 #include "ov_kline_fw.h"
 
 static const char *TAG = "usb";
 static QueueHandle_t s_cmd_q;
-static adc_oneshot_unit_handle_t s_adc;
-static bool s_adc_ready;
+
 static TaskHandle_t s_task;
 static ov_frame_t s_tx;
 static uint8_t s_wire[OV_FRAME_MAX_PAYLOAD + 16];
@@ -115,43 +113,13 @@ static uint16_t append_string(uint8_t *body, uint16_t pos, const char *s)
     return pos;
 }
 
-static void status_hw_init(void)
-{
-    adc_oneshot_unit_init_cfg_t init = {
-        .unit_id = ADC_UNIT_1,
-    };
-    if (adc_oneshot_new_unit(&init, &s_adc) == ESP_OK) {
-        adc_oneshot_chan_cfg_t ch = {
-            .atten = ADC_ATTEN_DB_12,
-            .bitwidth = ADC_BITWIDTH_DEFAULT,
-        };
-        s_adc_ready = adc_oneshot_config_channel(s_adc, ADC_CHANNEL_0, &ch) == ESP_OK;
-    }
-    gpio_config_t io = {
-        .pin_bit_mask = 1ULL << 7,
-        .mode = GPIO_MODE_INPUT,
-        .pull_up_en = GPIO_PULLUP_DISABLE,
-        .pull_down_en = GPIO_PULLDOWN_DISABLE,
-        .intr_type = GPIO_INTR_DISABLE,
-    };
-    gpio_config(&io);
-}
-
 static void send_status(uint16_t seq)
 {
     ov_can_stats_t stats;
     ov_can_get_stats(&stats);
-    uint32_t vbat_mv = 0;
-    bool adc_ok = false;
-    if (s_adc_ready) {
-        int raw = 0;
-        if (adc_oneshot_read(s_adc, ADC_CHANNEL_0, &raw) == ESP_OK) {
-            /* 12 dB attenuation, 12-bit. Divider is 150k/10k (16:1). Uncalibrated. */
-            vbat_mv = (uint32_t)((raw * 3100u / 4095u) * 16u);
-            adc_ok = true;
-        }
-    }
-    bool pgood = gpio_get_level(GPIO_NUM_7) != 0;
+    uint32_t vbat_mv = ov_device_status_vbat_mv();
+    bool adc_ok = ov_device_status_adc_valid();
+    bool pgood = ov_device_status_pgood();
     bool usb = usb_serial_jtag_is_connected();
 
     uint8_t body[40];
@@ -582,7 +550,17 @@ static void usb_task(void *arg)
 
         ov_frame_t *f = NULL;
         if (xQueueReceive(s_cmd_q, &f, 0) == pdTRUE) {
+            /* Abort before taking the bus lock: a mobile scan can hold it for seconds. */
+            if (f->type == OV_MSG_EMERGENCY_STOP ||
+                (f->type == OV_MSG_SET_MODE && f->len >= 1 && f->body[0] == 0)) {
+                ov_diag_abort_all();
+                if (f->type == OV_MSG_EMERGENCY_STOP) {
+                    (void)ov_can_set_mode(OV_CAN_MODE_LISTEN_ONLY);
+                }
+            }
+            ov_diag_lock();
             handle_frame(f);
+            ov_diag_unlock();
             free(f);
         }
         drain_events();
@@ -595,7 +573,7 @@ esp_err_t ov_usb_init(void)
         .tx_buffer_size = 4096,
         .rx_buffer_size = 4096,
     };
-    status_hw_init();
+    ov_device_status_init();
     esp_err_t err = usb_serial_jtag_driver_install(&cfg);
     if (err != ESP_OK && err != ESP_ERR_INVALID_STATE) {
         return err;

@@ -51,6 +51,26 @@ jobs:
       - name: Validate static Pages site
         run: python tools/check_site.py
 
+  mobile-ui:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Extract embedded mobile page script
+        run: |
+          python3 - <<'PY'
+          import pathlib, re
+          html = pathlib.Path("firmware/components/webui/web/index.html").read_text()
+          match = re.search(r"<script>(.*)</script>", html, re.S)
+          if not match:
+              raise SystemExit("inline script not found")
+          pathlib.Path("/tmp/openvag_mobile.js").write_text(match.group(1))
+          PY
+      - name: Check page script syntax
+        run: node --check /tmp/openvag_mobile.js
+
   firmware-build:
     runs-on: ubuntu-latest
     steps:

@@ -52,8 +52,22 @@ idf.py set-target esp32s3
 idf.py build
 ```
 
-Expected: `openvag.bin` generated, fits the 1 MiB factory partition. The current build is
-~234 KiB (78% free).
+Expected: `openvag.bin` generated, fits the 1.25 MiB factory partition. The current build with
+Wi-Fi + BLE is ~1.02 MiB (19% free); without the radio it was ~242 KiB.
+
+### Embedded mobile page
+
+```bash
+python3 - <<'EOF'
+import pathlib, re
+html = pathlib.Path("firmware/components/webui/web/index.html").read_text()
+pathlib.Path("/tmp/openvag_mobile.js").write_text(re.search(r"<script>(.*)</script>", html, re.S).group(1))
+EOF
+node --check /tmp/openvag_mobile.js
+```
+
+CI runs this in the `mobile-ui` job. It catches script syntax errors only; it cannot test the
+HTTP API or the browser behaviour.
 
 ## 4. Desktop tests
 
@@ -150,12 +164,27 @@ Complete every item before connecting to a vehicle. Record the results in
 - [ ] BOOT + RESET recovery with esptool.
 - [ ] Emergency stop returns to listen-only.
 
+### Wireless (Wi-Fi AP + BLE)
+
+- [ ] AP `OpenVAG-XXXX` appears within 5 s of boot; password `openvag-xxxx` joins.
+- [ ] `http://192.168.4.1` loads on iOS Safari and Android Chrome.
+- [ ] `/api/info` and `/api/status` return valid JSON; mode shows listen-only.
+- [ ] BLE device `OpenVAG` advertises; status characteristic returns the same JSON.
+- [ ] BLE write `active` is rejected; write `listen` aborts.
+- [ ] With active mode on, mobile scan returns 13 modules and the same VIN as USB.
+- [ ] Emergency stop from the phone aborts a live-data loop and drops to listen-only.
+- [ ] Clear over Wi-Fi is refused unless BOOT is held; with BOOT held it succeeds.
+- [ ] **Measure TP3 (3V3) and input current with the AP active at 1 m and 5 m.** Confirm no sag
+      below 3.2 V, no reset over 10 minutes, and check U4 temperature.
+- [ ] Repeat with a laptop connected to USB to confirm the diode-OR path and ground reference.
+
 ### Mechanical
 
 - [ ] USB-C and JST align with enclosure openings.
 - [ ] Buttons accessible, LEDs visible.
 - [ ] Antenna keepout free of copper/metal.
 - [ ] Mounting screws do not short the PCB.
+- [ ] Label the enclosure with the AP SSID/password derived from the serial.
 
 ## 8. Real-vehicle checklist (Golf V BKC)
 

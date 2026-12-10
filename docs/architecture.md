@@ -13,23 +13,25 @@ explicit user action.
 ## 2. End-to-end data path
 
 ```
-┌──────────────────────────── Desktop (macOS / Windows / Linux) ────────────────────────────┐
-│  PySide6 UI                                                                               │
-│    ├── Vehicle view, module list, DTC view, live-data graphs, reports                     │
-│    ├── DiagnosticService (safe read operations, scan orchestration)                       │
-│    ├── VehicleDatabase (versioned JSON, verification status per definition)               │
-│    ├── SessionStore (JSONL logs, CSV recordings, SQLite history)                          │
-│    └── AdapterClient (framing, sequence numbers, CRC32, timeouts)                         │
+┌──────────────── Desktop (macOS / Windows / Linux) or phone browser ────────────────────────┐
+│  PySide6 UI                                            Embedded mobile page (Wi-Fi AP)     │
+│    ├── Vehicle view, module list, DTC view, live-data graphs, reports                      │
+│    ├── DiagnosticService (safe read operations, scan orchestration)                        │
+│    ├── VehicleDatabase (versioned JSON, verification status per definition)                │
+│    ├── SessionStore (JSONL logs, CSV recordings, SQLite history)                           │
+│    └── AdapterClient (framing, sequence numbers, CRC32, timeouts)                          │
 └───────────────────────────────────────┬───────────────────────────────────────────────────┘
                                         │ USB Serial/JTAG CDC-ACM, COBS-framed binary protocol
+                                        │ or Wi-Fi AP + JSON over HTTP (mobile, local-only)
                                         │ (or TCP to the simulator)
 ┌───────────────────────────────────────┴───────────────────────────────────────────────────┐
-│                              ESP32-S3 adapter firmware                                      │
+│                              ESP32-S3 adapter firmware                                     │
 │  usb_protocol: frame parser, command dispatch, events, OTA                                 │
+│  webui: Wi-Fi SoftAP, HTTP/JSON API, embedded mobile page, BLE GATT status                 │
 │  diagnostics: operation state machine, timeouts, scan helpers                              │
 │  tp20: VW TP 2.0 channel setup, parameters, segmentation, ACKs                             │
 │  isotp: ISO 15765-2 segmentation/reassembly (future UDS vehicles)                          │
-│  kwp: KWP2000 service builder/parser (VAG session, DTC, measuring blocks)                   │
+│  kwp: KWP2000 service builder/parser (VAG session, DTC, measuring blocks)                  │
 │  uds: UDS service builder/parser (future)                                                  │
 │  can: TWAI init, filters, listen-only, bus-off recovery, raw log ring                      │
 │  kline: UART + L9637D, 5-baud init, ISO 9141/KWP framing (optional)                        │
@@ -56,6 +58,8 @@ explicit user action.
 | Vehicle database and interpretation | Desktop | Easy to update without reflashing; versioned and auditable |
 | Safety confirmations | Desktop | User-facing policy and explicit consent |
 | Passive CAN logging | Firmware ring buffer + desktop | Firmware timestamps frames; desktop stores/decodes |
+| Mobile browser UI | Firmware (`webui`) | The adapter is the AP; no app install and no cloud |
+| Wi-Fi/BLE transport | Firmware | Local-only, unauthenticated beyond WPA2; BLE cannot enable active mode |
 | OTA | Firmware | Writes OTA partition and verifies image |
 
 ## 4. Safety architecture
@@ -118,4 +122,6 @@ Full specification: `docs/protocol-architecture.md`.
 - Firmware: ESP-IDF 6.1, ESP32-S3, 8 MB flash with two OTA slots and a factory/recovery app.
 - Desktop: Python 3.11+ / PySide6, packaged with PyInstaller for Windows and macOS in a later
   release step.
+- Mobile: any current browser, joining the adapter AP at `http://192.168.4.1`.
 - No cloud dependency. Vehicle databases and logs are local files.
+- Wireless limits, API and power constraints: `docs/wireless.md`.

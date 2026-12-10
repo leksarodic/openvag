@@ -12,7 +12,11 @@
 
 static const char *TAG = "diag";
 static volatile bool s_abort;
+/* Latched by abort_all and cleared only by an explicit re-enable. A new request
+   clears s_abort for the transport, but must not resurrect a cancelled scan. */
+static volatile bool s_abort_latched;
 static SemaphoreHandle_t s_lock;
+static SemaphoreHandle_t s_bus_lock;
 
 typedef struct {
     bool used;
@@ -68,7 +72,8 @@ static int diag_recv(void *user, uint32_t wanted, uint8_t *data, uint8_t *len,
 esp_err_t ov_diag_init(void)
 {
     s_lock = xSemaphoreCreateMutex();
-    if (!s_lock) {
+    s_bus_lock = xSemaphoreCreateMutex();
+    if (!s_lock || !s_bus_lock) {
         return ESP_ERR_NO_MEM;
     }
     memset(s_sessions, 0, sizeof(s_sessions));
@@ -192,6 +197,7 @@ int ov_diag_get_ids(int handle, uint32_t *tx_id, uint32_t *rx_id)
 void ov_diag_abort_all(void)
 {
     s_abort = true;
+    s_abort_latched = true;
     for (int i = 0; i < OV_DIAG_MAX_SESSIONS; i++) {
         if (s_sessions[i].used) {
             if (s_sessions[i].proto == OV_DIAG_PROTO_TP20_KWP) {
@@ -205,4 +211,20 @@ void ov_diag_abort_all(void)
 void ov_diag_clear_abort(void)
 {
     s_abort = false;
+    s_abort_latched = false;
+}
+
+bool ov_diag_aborted(void)
+{
+    return s_abort_latched;
+}
+
+void ov_diag_lock(void)
+{
+    xSemaphoreTake(s_bus_lock, portMAX_DELAY);
+}
+
+void ov_diag_unlock(void)
+{
+    xSemaphoreGive(s_bus_lock);
 }

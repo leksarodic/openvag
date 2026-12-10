@@ -35,11 +35,16 @@ The partition table is `firmware/partitions.csv`:
 |---|---|---|---|
 | nvs | 0x9000 | 24 KiB | settings |
 | otadata | 0xF000 | 8 KiB | OTA state |
-| phy_init | 0x11000 | 4 KiB | RF calibration (radio disabled) |
-| factory | 0x20000 | 1 MiB | factory/recovery app |
-| ota_0 | 0x120000 | 2 MiB | OTA slot A |
-| ota_1 | 0x320000 | 2 MiB | OTA slot B |
-| nvs_keys | 0x520000 | 4 KiB | reserved |
+| phy_init | 0x11000 | 4 KiB | RF calibration data |
+| factory | 0x20000 | 1.25 MiB | factory/recovery app |
+| ota_0 | 0x160000 | 1.8125 MiB | OTA slot A |
+| ota_1 | 0x330000 | 1.8125 MiB | OTA slot B |
+| nvs_keys | 0x500000 | 4 KiB | reserved |
+
+The slot size grew when the Wi-Fi/BLE stack was added; the image is roughly 1.0 MiB and the
+factory slot still has about 19 % free. If you have an older partition table on the device, flash
+the new `partition-table.bin` at `0x8000` together with the application; the old `ota_0`/`ota_1`
+offsets are not compatible.
 
 ## 3. Flash over USB
 

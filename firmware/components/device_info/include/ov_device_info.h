@@ -18,6 +18,8 @@ extern "C" {
 #define OV_CAP_OTA (1u << 6)
 #define OV_CAP_CAN_FD (1u << 7) /* never set: ESP32-S3 TWAI is classical CAN only */
 #define OV_CAP_LISTEN_ONLY (1u << 8)
+#define OV_CAP_WIFI (1u << 9)  /* SoftAP + HTTP/JSON mobile UI */
+#define OV_CAP_BLE (1u << 10)  /* GATT status/emergency control, not diagnostics */
 
 typedef struct {
     char hw_rev[16];

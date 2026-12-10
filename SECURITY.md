@@ -27,7 +27,14 @@ We will acknowledge within 7 days and coordinate disclosure.
 
 ## Security model and limitations
 
-- The adapter is a local USB device. There is no network service in the firmware.
+- The adapter is a local USB device. It also starts a local Wi-Fi AP with an HTTP server and a
+  BLE GATT service. The AP is WPA2-protected with a MAC-derived password and has **no station
+  mode, no internet, no port forwarding and no OTA endpoint**. Anyone who joins the AP can enable
+  active diagnostics. The AP password is derived from the broadcast SSID, so it is **not a
+  secret**; do not use the AP near untrusted people. Fault-code clear over Wi-Fi additionally
+  requires the physical BOOT button. BLE cannot enable active mode.
+- The AP credentials are derived from the device MAC and are printed to the UART log. They are
+  not a strong secret; change them in a fork if the deployment needs that.
 - The desktop application is offline by default and stores logs locally.
 - OTA images are accepted only over the local USB link; Rev A does **not** implement signed
   images or secure boot. Do not deploy it in an untrusted environment. Production units should

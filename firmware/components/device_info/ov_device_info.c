@@ -24,7 +24,7 @@ esp_err_t ov_device_info_init(void)
                  mac[0], mac[1], mac[2], mac[3], mac[4], mac[5]);
     }
     s_info.caps = OV_CAP_CAN | OV_CAP_TP20 | OV_CAP_KWP | OV_CAP_ISOTP | OV_CAP_UDS |
-                  OV_CAP_KLINE | OV_CAP_OTA | OV_CAP_LISTEN_ONLY;
+                  OV_CAP_KLINE | OV_CAP_OTA | OV_CAP_LISTEN_ONLY | OV_CAP_WIFI | OV_CAP_BLE;
     return ESP_OK;
 }
 

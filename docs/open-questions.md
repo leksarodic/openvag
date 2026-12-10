@@ -22,7 +22,7 @@ Each item has an owner, a way to resolve it, and the safest fallback used until 
 | 16 | Windows driver behaviour for USB Serial/JTAG | The CDC interface is class-compatible; Windows 10/11 should bind usbser.sys automatically. | Test on Windows 10 and 11; provide a .inf only if needed. |
 | 17 | macOS serial device naming and permissions | `/dev/cu.usbmodem*`, no driver needed. | Test on macOS 13–15 and Apple Silicon. |
 | 18 | OTA rollback behaviour on power loss | ESP-IDF OTA rollback with two slots; verify on bench. | Cut power at 25/50/75 % of an update; confirm previous app boots. |
-| 19 | Whether the 3.3 V LDO can supply ESP32-S3 peaks with Wi-Fi disabled | Budget says yes; measure. | Bench current probe; do not enable Wi-Fi without revalidation. |
+| 19 | Whether the 3.3 V LDO can supply the Wi-Fi AP at the 8.5 dBm cap | Estimated ~240 mA worst case vs 300 mA rating; not measured. | Bench current probe and scope TP3 with a phone connected; replace U4 with a 1 A+ buck if it sags. |
 | 20 | Legal status of the chosen open-source licenses | GPL-3.0 firmware/desktop, CERN-OHL-S-2.0 hardware, CC BY-SA 4.0 docs. | Legal review before a 1.0 release. |
 
 ## Deliberate non-goals

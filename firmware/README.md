@@ -15,7 +15,8 @@ components/
   kline/                    ISO 9141 K-line framing + UART/L9637 driver
   diagnostics/              session orchestration (TP 2.0 / ISO-TP)
   usb_protocol/             COBS/CRC framing, USB Serial/JTAG server, OTA, SHA-256
-  device_info/              hardware/firmware/serial/capabilities
+  webui/                    Wi-Fi SoftAP, HTTP/JSON API, embedded mobile page, BLE GATT
+  device_info/              hardware/firmware/serial/capabilities, VBAT/PGOOD status
   storage/                  NVS settings
 test/                       host tests for the portable layers
 partitions.csv              factory + two OTA slots
@@ -30,7 +31,15 @@ idf.py set-target esp32s3
 idf.py build
 ```
 
-Output: `build/openvag.bin`. Current size ~229 KiB; the factory partition is 1 MiB.
+Output: `build/openvag.bin`. Current size ~1.01 MiB with Wi-Fi + BLE; the factory partition is
+1.25 MiB (19 % free). Prebuilt images are in `releases/`.
+
+## Wi-Fi and BLE
+
+The build enables a WPA2 SoftAP (`OpenVAG-XXXX`, `http://192.168.4.1`) with an embedded mobile
+page and a BLE status/emergency-stop service. Wi-Fi TX is capped at 8.5 dBm because the Rev A
+300 mA 3.3 V LDO is below the ESP32-S3 full-power peak. Do not raise the cap without a hardware
+change and bench evidence. BLE refuses active diagnostics. Details: `docs/wireless.md`.
 
 ## Flash
 
@@ -50,6 +59,8 @@ GPIO43/44 (TP13/TP14) at 115200.
 - No periodic messages except TP 2.0 ACKs/keep-alive while a channel is open.
 - Emergency stop aborts sessions and returns to listen-only.
 - OTA verifies size + SHA-256 and uses ESP-IDF rollback.
+- Wi-Fi AP and BLE start at boot; the CAN layer still starts listen-only. Active mode over the
+  mobile page requires an explicit confirmation. BLE cannot enable active mode.
 
 ## Tests
 
@@ -79,6 +90,7 @@ message table and error codes are in `../docs/protocol-architecture.md`.
 ## Limitations
 
 - Classical CAN only (no CAN-FD).
-- Wi-Fi/BLE disabled.
+- Wi-Fi is capped at 8.5 dBm and not bench-validated on Rev A; range is short.
+- BLE is status/emergency-stop only, not a diagnostic transport.
 - TP 2.0 timing is based on community data; validate on the car.
 - Legacy TWAI driver is used in ESP-IDF 6.1; migration to `esp_twai` is planned.

@@ -30,6 +30,9 @@ int ov_diag_close(int handle);
 int ov_diag_get_ids(int handle, uint32_t *tx_id, uint32_t *rx_id);
 void ov_diag_abort_all(void);
 void ov_diag_clear_abort(void);
+bool ov_diag_aborted(void);
+void ov_diag_lock(void);
+void ov_diag_unlock(void);
 
 #ifdef __cplusplus
 }

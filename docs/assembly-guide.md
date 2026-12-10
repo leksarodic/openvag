@@ -98,7 +98,10 @@ limited supply set to 12 V / 150 mA.
 3. Install the board on the standoffs before closing. The USB-C and JST openings are on the short
    walls.
 4. Keep the ESP32 antenna area free of metal. Do not use metallic labels or foil tape.
-5. Perform a fit check before potting or conformal coating. No potting is specified.
+5. Label the outside with the Wi-Fi SSID and password: `OpenVAG-XXXX` / `openvag-xxxx`, where
+   `XXXX` is the last four characters of the adapter serial (shown by the desktop app and the
+   mobile page). Keep the label non-metallic.
+6. Perform a fit check before potting or conformal coating. No potting is specified.
 
 ## 10. Cable assembly
 

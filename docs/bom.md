@@ -30,12 +30,14 @@ says "DigiKey / Mouser / LCSC (search MPN)" rather than inventing a stock code.
 
 | Rail | Typical | Worst case | Notes |
 |---|---|---|---|
-| 3.3 V | 55 mA | 170 mA | ESP32 radio disabled; flash-write peaks |
+| 3.3 V | 55 mA | 170 mA | ESP32 radio idle; flash-write peaks |
+| 3.3 V with Wi-Fi AP | 110 mA | ~240 mA (est.) | TX capped at 8.5 dBm; not characterized |
 | 5 V (incl. LDO) | 90 mA | 230 mA | CAN + K-line + LDO |
 | Vehicle idle | <1 mA | <2 mA | buck + LDO quiescent; measure on bench |
 
-The TPS7B8233 300 mA rating is adequate only with Wi-Fi/BLE disabled. Do not enable the radio
-without revalidating the LDO thermal budget.
+The TPS7B8233 300 mA rating is adequate with the radio idle. Firmware caps Wi-Fi TX at 8.5 dBm to
+stay below the rating, but the AP worst case is an estimate. Measure the rail with the AP active;
+if it sags, Rev B needs a 1 A+ 3.3 V buck. See `docs/wireless.md`.
 
 ## DNP options
 

@@ -16,6 +16,7 @@
     <nav aria-label="Main navigation">
       <a href="#hardware">Hardware</a>
       <a href="#software">Software</a>
+      <a href="#mobile">Mobile</a>
       <a href="#emulator">Emulator</a>
       <a href="#schematic">Schematic</a>
       <a href="#docs">Docs</a>
@@ -31,8 +32,8 @@
     <div class="eyebrow">Independent open-source project</div>
     <h1>OpenVAG</h1>
     <p class="lede">
-      An open ESP32-S3 diagnostic interface, firmware, desktop application and virtual vehicle
-      for Volkswagen Group cars. First target: <strong>2005 Golf V 1.9 TDI BKC</strong> —
+      An open ESP32-S3 diagnostic interface, firmware, desktop application, mobile browser UI and
+      virtual vehicle for Volkswagen Group cars. First target: <strong>2005 Golf V 1.9 TDI BKC</strong> —
       PQ35, CAN 500 kbit/s, VW TP 2.0 and KWP2000.
     </p>
     <div class="actions">
@@ -145,6 +146,47 @@
       <img src="images/openvag-ui-live.png" alt="OpenVAG live data graph" loading="lazy">
       <figcaption>Live engine data with raw formula bytes and verification labels.</figcaption>
     </figure>
+  </div>
+</section>
+
+<section id="mobile" class="alt">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">Mobile</div>
+        <h2>A browser UI on the adapter itself</h2>
+      </div>
+      <p>
+        The adapter can run its own Wi-Fi access point and serve a small mobile page from firmware.
+        No app store, no account, no cloud. USB remains the primary and update-capable transport.
+      </p>
+    </div>
+
+    <div class="grid two">
+      <div class="card">
+        <h3>What works in the browser</h3>
+        <ul>
+          <li>Adapter status, mode and battery voltage.</li>
+          <li>Explicit active-mode switch with confirmation.</li>
+          <li>13-module scan, identification, VIN and fault codes.</li>
+          <li>Live measuring groups with a graph.</li>
+          <li>Fault-code clear behind a typed <code>CLEAR</code> and the adapter BOOT button.</li>
+          <li>Emergency stop that aborts and returns to listen-only.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Connect</h3>
+        <div class="code">Wi-Fi: <span class="prompt">OpenVAG-XXXX</span> · password <span class="prompt">openvag-xxxx</span><br>
+Browser: <span class="prompt">http://192.168.4.1</span></div>
+        <p style="margin-top:14px">
+          The AP is WPA2 and local-only. Wi-Fi TX is capped at 8.5 dBm because the Rev A 300 mA
+          3.3 V LDO is below the ESP32-S3 full-power peak. Full-power Wi-Fi is a Rev B hardware
+          item and must be bench-verified. BLE exposes status and a safe emergency stop; it cannot
+          enable active diagnostics.
+        </p>
+        <p><a class="button" href="wireless.md">Wireless notes</a></p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -274,9 +316,10 @@
       <h3>Safety and scope</h3>
       <p>
         The adapter boots in CAN listen-only mode. Active diagnostics require an explicit user
-        action. Fault-code clearing requires typed confirmation. Coding, adaptation, basic
-        settings and output tests are disabled. ECU flashing, immobilizer/key programming and
-        security-access bypass are not implemented.
+        action in the desktop app or the mobile page. Fault-code clearing requires typed
+        confirmation. The Wi-Fi AP is local-only and WPA2-protected; BLE cannot enable active
+        mode. Coding, adaptation, basic settings and output tests are disabled. ECU flashing,
+        immobilizer/key programming and security-access bypass are not implemented.
       </p>
       <p style="margin-top:12px">
         This is an independent community project, not affiliated with Volkswagen AG or Ross-Tech.

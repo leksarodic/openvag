@@ -1,7 +1,7 @@
 # OpenVAG
 
 Open-source diagnostic interface and software for Volkswagen Group vehicles, built around an
-ESP32-S3 adapter and a cross-platform desktop application.
+ESP32-S3 adapter, a cross-platform desktop application and a local mobile browser UI.
 
 The first target vehicle is a **2005 Volkswagen Golf V (1K / PQ35), 1.9 TDI BKC, 105 hp**.
 The architecture is extensible to other PQ35/PQ46 and later MQB vehicles, but support is only
@@ -54,6 +54,21 @@ python -m simulator.vag_sim --tcp 127.0.0.1:5555
 python -m openvag_app --tcp 127.0.0.1:5555
 ```
 
+(The simulator does not emulate the Wi-Fi AP; the mobile page talks to real firmware.)
+
+### Mobile browser (on the adapter's Wi-Fi)
+
+The adapter runs its own WPA2 access point and serves a small mobile page from firmware:
+
+1. Connect the phone to `OpenVAG-XXXX` (password `openvag-xxxx`, derived from the adapter serial;
+   the last four serial characters replace `XXXX`).
+2. Open `http://192.168.4.1`.
+3. Enable active diagnostics explicitly, then scan, read fault codes or view live data.
+4. Press **STOP** to abort and return to listen-only.
+
+No app install and no cloud. Wi-Fi TX is capped at 8.5 dBm because the Rev A 300 mA LDO is below
+the ESP32-S3 full-power peak; see [docs/wireless.md](docs/wireless.md) before relying on it.
+
 ## Hardware
 
 ![OpenVAG PCB rotating 3D view](docs/images/openvag-hardware.gif)
@@ -92,7 +107,8 @@ The adapter uses an **ESP32-S3-WROOM-1-N8R2** (8 MB flash, 2 MB PSRAM), native U
 ESP32-S3 TWAI controller and a **TJA1051T/3** automotive CAN transceiver on OBD pins 6/14 at
 500 kbit/s. It deliberately does **not** fit a 120 Ω bus termination; the vehicle bus is already
 terminated. A protected automotive buck (**LM5164-Q1**) and 3.3 V LDO (**TPS7B8233-Q1**) power the
-board from OBD pin 16, with a diode-OR USB power path. An optional **L9637D** K-line interface
+board from OBD pin 16, with a diode-OR USB power path. The ESP32-S3 radio provides the mobile
+access point; firmware caps Wi-Fi TX at 8.5 dBm to respect the 300 mA LDO rating. An optional **L9637D** K-line interface
 (pin 7) is independently controllable. The PCB is a 4-layer design with ground/power planes,
 ESD protection, test points and a hardware CAN silent-mode jumper.
 
@@ -109,6 +125,7 @@ ESD protection, test points and a hardware CAN silent-mode jumper.
 - [Supported modules](docs/supported-modules.md)
 - [Diagnostic functions](docs/diagnostic-functions.md)
 - [Testing](docs/testing.md)
+- [Wireless (Wi-Fi AP + BLE)](docs/wireless.md)
 - [Safety](docs/safety.md)
 - [Troubleshooting](docs/troubleshooting.md)
 - [BOM](docs/bom.md)
@@ -118,6 +135,7 @@ ESD protection, test points and a hardware CAN silent-mode jumper.
 - [Desktop installation](docs/desktop-installation.md)
 - [Design review](docs/design-review.md)
 - [Emulator](docs/emulator.md)
+- [ADR-0009: Wi-Fi AP + BLE](docs/adr/0009-wireless.md)
 - [GitHub Pages site](docs/pages.md)
 - [Open questions](docs/open-questions.md)
 - [Compatibility matrix](docs/compatibility-matrix.md)

@@ -52,6 +52,18 @@ T3 = 5 ms, block size 15) and accepts the module's negotiated values. The gatewa
 parser validates lengths and falls back to probing. Capturing the Golf V traffic is the next
 vehicle step; see `docs/open-questions.md`.
 
+### DR-007 — 3.3 V LDO is below the ESP32-S3 Wi-Fi peak (high, accepted for Rev A)
+
+U4 is a TPS7B8233-Q1 rated 300 mA. The ESP32-S3 draws up to ~340 mA in Wi-Fi TX at 21 dBm, so
+full-power Wi-Fi is outside the rail rating. Rev A therefore caps Wi-Fi TX at 8.5 dBm in firmware
+and treats wireless as a bench-validated, short-range feature. This is a deliberate limitation,
+not a fix.
+
+Rev B should replace U4 with a 1 A+ automotive 3.3 V buck (or a higher-current LDO with adequate
+thermal headroom) and add bulk capacitance before claiming full-power Wi-Fi, long range or
+concurrent Wi-Fi + BLE throughput. Until then, a board that resets with the AP active must be
+used over USB only.
+
 ## Verification after fixes
 
 | Check | Result |
@@ -59,8 +71,8 @@ vehicle step; see `docs/open-questions.md`.
 | Schematic ERC | 2 warnings (SN74LVC1T45 DIR pin type), 0 errors |
 | PCB DRC | 0 errors, 0 unconnected, 16 silkscreen warnings |
 | Netlist/schematic match | R10.1 = 5V_SYS; Q1 = DMPH6050; D1 = SMCJ33CA |
-| Firmware build | Success |
-| Host/desktop tests | Host tests pass; 19 desktop tests pass |
+| Firmware build | Success (0.2.0 with Wi-Fi + BLE, 19 % free in factory slot) |
+| Host/desktop tests | Host tests pass; 23 desktop tests pass |
 | Bench/vehicle | Not performed |
 
 ## Remaining pre-order actions
@@ -71,3 +83,5 @@ vehicle step; see `docs/open-questions.md`.
 3. Measure Q1/D1 temperatures and input transient behaviour on the bench.
 4. Do not claim ISO 7637-2 or ISO 16750 compliance; the TVS/FET margin is engineering judgment,
    not a test result.
+5. Scope TP3 (3V3) and input current with the Wi-Fi AP active at 1 m and 5 m; confirm no sag and
+   no reset before shipping a unit configured for wireless.

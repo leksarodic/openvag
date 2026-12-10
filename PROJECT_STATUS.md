@@ -37,6 +37,9 @@ Last updated: 2026-12-10
 - [x] Bench bring-up tool and firmware status command.
 - [x] GitHub Actions CI for host tests, desktop tests, site validation and ESP-IDF build.
 - [x] Static project site (`docs/index.html`) and Pages deployment workflow.
+- [x] Wi-Fi SoftAP, embedded mobile browser UI and JSON HTTP API.
+- [x] BLE GATT status/control service (status, emergency stop; active mode refused).
+- [x] Wireless safety model, ADR-0009 and `docs/wireless.md`.
 
 
 ## Current implementation status
@@ -59,6 +62,9 @@ Last updated: 2026-12-10
 | Emulator | Implemented, unit + simulator tested | `simulator/`, `docs/emulator.md` |
 | Design review | Reviewed, fixes applied | `docs/design-review.md` |
 | Bench tool | Implemented, simulator tested | `tools/bench_check.py` |
+| Wi-Fi AP + mobile UI | Implemented, firmware builds | `firmware/components/webui/`, `docs/wireless.md` |
+| BLE status/control | Implemented, firmware builds | `firmware/components/webui/ov_ble.c` |
+| Wireless power budget | Calculated, **not bench tested**; TX capped at 8.5 dBm | `docs/hardware-overview.md` |
 | CI | Added | `.github/workflows/ci.yml` |
 | Site | Implemented; Pages blocked by private plan | `docs/index.html` |
 | Real vehicle | **Not tested** | — |
@@ -69,7 +75,8 @@ Last updated: 2026-12-10
 - Firmware host tests: **all passed** (COBS/CRC/SHA, frame, KWP, ISO-TP, UDS, K-line, TP 2.0).
 - Desktop tests: **23 passed** (frame, KWP, TP 2.0/ISO-TP segmentation, simulator scan/VIN/DTC/
   live data/timeout/status/disconnect).
-- Firmware build: **success**, `openvag.bin` 0x3b080 bytes (~242 KiB), 77% free in factory slot.
+- Firmware build: **success** with Wi-Fi + BLE, `openvag.bin` 0x103210 bytes (~1.01 MiB),
+  19% free in the 1.25 MiB factory slot (partition table resized).
 - Schematic ERC: **2 warnings, 0 errors** (SN74LVC1T45 DIR pin type).
 - PCB DRC: **0 errors, 0 unconnected, 16 silkscreen warnings** (cosmetic).
 - Routing: **0 unrouted**, 0 clearance violations on import.
@@ -83,16 +90,22 @@ Full details: `docs/test-results.md`.
 1. **Order and assemble Rev A.** Inspect first article, X-ray ESP32/USB-C, check power rails.
 2. **Bench validation:** power, reverse polarity, CAN listen-only/active/bus-off, K-line,
    USB on macOS/Windows/Linux, OTA power-cut, enclosure fit.
-3. **Real-vehicle validation on the 2005 Golf V 1.9 TDI BKC:** gateway install list, VIN,
+3. **Wireless bench validation (new, blocking for Wi-Fi claims):** measure the 3.3 V rail and
+   reset behavior with the AP active at the 8.5 dBm cap, phone at 1 m and 5 m; check thermal rise;
+   verify the mobile page scan/live/emergency-stop path on iOS Safari and Android Chrome; verify
+   BLE status and that BLE refuses `active`.
+4. **Decide the Rev B regulator:** replace the 300 mA TPS7B8233 with a 1 A+ 3.3 V automotive buck
+   and add bulk capacitance before claiming full-power Wi-Fi or long range.
+5. **Real-vehicle validation on the 2005 Golf V 1.9 TDI BKC:** gateway install list, VIN,
    module identification, DTCs, groups 001/003/004/010/011/013.
-4. **Confirm BKC-specific measuring-block names/units** against observed values.
-5. **Confirm DTC status bits and VAG-to-P-code mapping** for observed codes.
-6. **Controlled-area network / EMC / transient tests** if the design is to be used beyond a
+6. **Confirm BKC-specific measuring-block names/units** against observed values.
+7. **Confirm DTC status bits and VAG-to-P-code mapping** for observed codes.
+8. **Controlled-area network / EMC / transient tests** if the design is to be used beyond a
    personal prototype.
-7. **Fix cosmetic silkscreen warnings** before a production run.
-8. **Migrate the legacy TWAI driver** to `esp_twai` (ESP-IDF 6.1 deprecates the legacy API).
-9. **Decide on TinyUSB/custom VID/PID** for a future hardware revision.
-10. **Coding/adaptation** remains disabled until read/backup/restore and recovery are tested.
+9. **Fix cosmetic silkscreen warnings** before a production run.
+10. **Migrate the legacy TWAI driver** to `esp_twai` (ESP-IDF 6.1 deprecates the legacy API).
+11. **Decide on TinyUSB/custom VID/PID** for a future hardware revision.
+12. **Coding/adaptation** remains disabled until read/backup/restore and recovery are tested.
 
 ## Hardware verification status
 
@@ -114,7 +127,12 @@ Full details: `docs/test-results.md`.
   workflow are ready. Make the repository public or use a plan that supports private Pages.
 
 - No CAN-FD (ESP32-S3 TWAI is classical CAN only).
-- Wi-Fi/BLE disabled; 3.3 V LDO budget is for wired USB.
+- Wi-Fi is range-limited and power-capped at 8.5 dBm; the 300 mA LDO is close to the estimated
+  worst case and has not been characterized on hardware. No full-power Wi-Fi claim.
+- The mobile page has no user accounts; anyone on the AP can enable active diagnostics.
+- BLE supports status and emergency stop only; it cannot enable active mode and is not a
+  diagnostic transport.
+- OTA over Wi-Fi is not implemented; updates go over USB.
 - TP 2.0 is community-reverse-engineered; timing and install-list layout are assumptions.
 - K-line is implemented but not bench-tested; the Golf V primary path is CAN.
 - The desktop vehicle database is small and marks unverified entries; raw responses are retained.

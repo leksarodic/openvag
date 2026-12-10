@@ -25,7 +25,14 @@
 | 3V3 rail low | LDO thermal/current, short | Measure TP3; current; check U4 and decoupling |
 | Board resets when connecting OBD | Supply transient, ground bounce | Connect ground first; check TVS/fuse; bench supply current limit |
 | CAN errors only with adapter connected | Extra termination fitted | Remove R42/R43; check no 120 Ω on adapter |
-| Wi-Fi/BLE unstable | 3.3 V LDO budget, radio disabled | Do not enable radio; use wired USB |
+| AP `OpenVAG-XXXX` not visible | Radio did not start; wrong SSID | UART0 log should print the SSID/password; rescan; use the last 4 serial characters |
+| Mobile page does not load | Phone still on another network, wrong address | Disable mobile data or "private DNS"; open `http://192.168.4.1` explicitly (not HTTPS) |
+| Page shows "offline" | Left the AP, firmware hung, scan in progress | Rejoin the AP; check UART0; the page polls every 2 s |
+| Adapter resets when AP starts | 3.3 V LDO cannot supply Wi-Fi peak | Power from USB; do not use wireless until the rail is fixed (Rev B regulator) |
+| Wi-Fi range is short | TX capped at 8.5 dBm by design | Expected on Rev A; stay within a few metres; do not raise the cap without a hardware change |
+| BLE cannot enable active mode | Intentional safety rule | Use the Wi-Fi page or USB for active diagnostics |
+| Clear returns "hold the BOOT button" | Physical-presence gate on fault-code clear | Hold BOOT (SW2) on the adapter while pressing Clear, or clear over USB |
+| Mobile scan takes a long time | 13 modules, each with a 300 ms open timeout | Normal; do not refresh mid-scan; use STOP to abort |
 | Enclosure does not close | 3D print tolerance, USB/JST height | Check standoffs, connector openings, antenna clearance |
 
 ## Logs to collect

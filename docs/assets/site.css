@@ -252,6 +252,12 @@ h2 {
   font: 13px/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 .code .prompt { color: #7fd6b2; }
+p code, li code {
+  font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  background: rgba(22, 32, 42, .07);
+  border-radius: 5px;
+  padding: 1px 5px;
+}
 
 .callout {
   border-left: 4px solid var(--brand);

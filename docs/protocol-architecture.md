@@ -231,7 +231,7 @@ payload = version:u8 | type:u8 | flags:u8 | seq:u16le | length:u16le | body[leng
 | Type | Direction | Body |
 |---|---|---|
 | `0x01 HELLO` | host → device | `protocol_min:u8, protocol_max:u8, host_name_len:u8, host_name` |
-| `0x81 HELLO_ACK` | device → host | `protocol:u8, hw_rev_len, fw_ver_len, serial_len, caps:u32, ...strings` |
+| `0x81 HELLO_ACK` | device → host | `protocol:u8, hw_rev_len, fw_ver_len, serial_len, caps:u32, ...strings` (`caps` bits 9/10 mean Wi-Fi AP/BLE are compiled in) |
 | `0x02 GET_INFO` | host → device | empty |
 | `0x82 INFO` | device → host | same as HELLO_ACK + uptime, build ID |
 | `0x03 SET_MODE` | host → device | `mode:u8` (0 = listen-only, 1 = active) |
@@ -302,6 +302,33 @@ free_heap:u32, min_free_heap:u32`. Flags: bit 0 PGOOD, bit 1 USB connected, bit 
   returns to listen-only.
 - The desktop reconnects with exponential backoff (250 ms → 4 s) but never auto-transmits after a
   reconnect; the user must re-enable active mode.
+
+### 2.5 HTTP/JSON transport (mobile)
+
+The mobile page uses a separate, deliberately small API served by the firmware. It does not
+replace the USB binary protocol: the desktop still uses USB framing, and the mobile layer reuses
+the same diagnostics/KWP functions inside the firmware.
+
+| Method | Path | Notes |
+|---|---|---|
+| GET | `/api/info` | hardware, firmware 0.2.0, serial, caps, AP SSID/password |
+| GET | `/api/status` | same fields as USB `STATUS` |
+| POST | `/api/mode` | `{"active":true}` required before any diagnostic request |
+| GET | `/api/scan` | 13-module identification, VIN, DTCs; `aborted:true` if stopped |
+| GET | `/api/live?module=&group=` | one measuring group, raw bytes + decoded values |
+| GET | `/api/live/stop` | closes the cached live session |
+| POST | `/api/dtc/clear` | module + literal `CLEAR` + BOOT button held; modifies fault memory |
+| POST | `/api/emergency` | abort, close sessions, listen-only |
+
+- Active mode is never implied: `/api/scan` and `/api/live` return `409` in listen-only.
+- Fault-code clear additionally requires the physical BOOT button; a network client alone cannot
+  trigger it.
+- An emergency stop latches until the user explicitly re-enables active mode. A new diagnostic
+  request inside the same scan cannot silently clear the abort.
+- The HTTP server and JSON buffers are local; no request leaves the adapter AP.
+- BLE exposes one read-only status characteristic and one write-only control characteristic.
+  Writes may only request `listen`/`emergency`; `active` is refused.
+- Full details and caveats: `docs/wireless.md`.
 
 ## 3. Firmware update
 
