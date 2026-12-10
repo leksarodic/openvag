@@ -74,7 +74,12 @@ the ESP32-S3 full-power peak; see [docs/wireless.md](docs/wireless.md) before re
 
 ## Hardware
 
-![OpenVAG PCB rotating 3D view](docs/images/openvag-hardware.gif)
+| Fully assembled | Enclosure, open |
+|---|---|
+| ![OpenVAG in the enclosure](docs/images/openvag-assembled.png) | ![OpenVAG enclosure with the PCB](docs/images/openvag-enclosure.png) |
+
+Both images are CAD renders, not photographs: the enclosure has not been printed yet. The board
+render below is the real KiCad layout.
 
 | Top 3D render | Bottom 3D render |
 |---|---|

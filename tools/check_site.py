@@ -11,7 +11,8 @@ DOCS = ROOT / "docs"
 REQUIRED = [
     DOCS / "index.html",
     DOCS / "assets/site.css",
-    DOCS / "images/openvag-hardware.gif",
+    DOCS / "images/openvag-assembled.png",
+    DOCS / "images/openvag-enclosure.png",
     DOCS / "images/openvag-pcb-top.png",
     DOCS / "images/openvag-ui-overview.png",
     DOCS / "images/openvag-schematic-detail.png",
