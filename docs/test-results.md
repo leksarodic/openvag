@@ -1,6 +1,6 @@
 # Test Results
 
-Date: 2026-12-08. Host: macOS 27.2.1, arm64, KiCad 10.0.8, ESP-IDF 6.1.1, Python 3.13.
+Date: 2026-12-10. Host: macOS 27.2.1, arm64, KiCad 10.0.8, ESP-IDF 6.1.1, Python 3.13.
 
 ## 1. Firmware host tests
 
@@ -15,17 +15,17 @@ two requests with continuing sequence numbers and the 26-byte measuring-block re
 
 Command: `cd desktop && python -m pytest -q`
 
-Result: **18 passed**.
+Result: **19 passed**.
 
 Covered: frame codec, KWP, report parsing, TP 2.0/ISO-TP segmentation, simulator end-to-end scan,
-VIN, DTC read/clear, live data, timeout fault.
+VIN, DTC read/clear, live data, timeout fault, status parsing and disconnect detection.
 
 ## 3. Firmware build
 
 Command: `cd firmware && idf.py build`
 
-Result: **success**. `openvag.bin` size **0x39530** bytes (~234 KiB), smallest app partition
-1 MiB, **78% free**. No compiler errors. The build uses the legacy TWAI driver with the
+Result: **success**. `openvag.bin` size **0x3b080** bytes (~242 KiB), smallest app partition
+1 MiB, **77% free**. No compiler errors. The build uses the legacy TWAI driver with the
 deprecation warning suppressed; migration to `esp_twai` is a future task.
 
 ## 4. Schematic ERC
@@ -60,7 +60,20 @@ Freerouting 2.6.0, 4 layers, 2 passes + optimization:
 - 3,773 mm trace length, 144 vias (reported by the router),
 - final board connectivity: 0 unconnected.
 
-## 7. Manufacturing outputs
+## 7. Bench tool — simulator smoke test
+
+Command:
+
+```bash
+python -m simulator.vag_sim --tcp 127.0.0.1:5566 --no-events
+python tools/bench_check.py --tcp 127.0.0.1:5566 --active --can-id 0x123 --can-data 0102 --scan
+```
+
+Result: **9 checks passed**: device info, listen-only default, PGOOD, VBAT sense, CAN controller,
+heap, explicit active mode, CAN transmit result, return to listen-only. The optional scan returned
+the simulator VIN and five modules. This is a simulator result, not a hardware result.
+
+## 8. Manufacturing outputs
 
 Generated and inspected:
 
@@ -75,16 +88,16 @@ Generated and inspected:
 
 **Not yet done:** physical first-article inspection, X-ray, impedance measurement, assembly.
 
-## 8. Bench tests
+## 9. Bench tests
 
 **Not performed.** No assembled board exists yet.
 
-## 9. Real-vehicle tests
+## 10. Real-vehicle tests
 
 **Not performed.** No connection to a vehicle has been made. The compatibility matrix therefore
 does not claim vehicle-tested status for any function.
 
-## 10. Known test gaps
+## 11. Known test gaps
 
 - No logic-analyzer capture of the real TP 2.0 timing.
 - No CAN eye diagram or EMC scan.
@@ -92,8 +105,10 @@ does not claim vehicle-tested status for any function.
 - No OTA power-cut test on hardware.
 - No Windows or Linux desktop run in this session (macOS only).
 - The simulator is synthetic; it cannot prove real ECU behaviour.
+- The bench tool has been run only against the simulator; it has not been run on the assembled
+  Rev A board.
 
-## 11. Reproduction
+## 12. Reproduction
 
 All commands are in `docs/testing.md`. The generated reports are committed under
 `hardware/manufacturing/`. If you change the schematic or PCB, regenerate and update this file;

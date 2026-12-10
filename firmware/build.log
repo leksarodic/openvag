@@ -1,15 +1,15 @@
 [  0%] Built target sections_ld_in_preprocess
-[  0%] Built target custom_bundle
-[  0%] Built target blank_ota_data
-[  0%] Built target partition_table_bin
-[  0%] Built target _project_elf_src
 [  0%] Built target memory_ld_in_preprocess
+[  0%] Built target _project_elf_src
+[  0%] Built target custom_bundle
+[  0%] Built target partition_table_bin
+[  0%] Built target blank_ota_data
 [  0%] Performing build step for 'bootloader'
 [  0%] Built target __idf_esp_https_ota
 [  1%] Built target __idf_esp_http_server
-[  0%] Built target bootloader_memory_ld_in_preprocess
 [  1%] Built target bootloader_sections_ld_in_preprocess
 [  2%] Built target _project_elf_src
+[  2%] Built target bootloader_memory_ld_in_preprocess
 [  8%] Built target __idf_log
 [  1%] Built target __idf_esp_http_client
 [ 15%] Built target __idf_esp_rom
@@ -34,49 +34,49 @@
 [  6%] Built target __idf_esp_coex
 [ 57%] Built target __idf_esp_hal_wdt
 [ 59%] Built target __idf_esp_hal_timg
-[ 14%] Built target __idf_wpa_supplicant
 [ 60%] Built target __idf_micro-ecc
 [ 61%] Built target __idf_esp_bootloader_format
-[ 15%] Built target __idf_esp_netif
 [ 62%] Built target __idf_spi_flash
+[ 14%] Built target __idf_wpa_supplicant
 [ 63%] Built target __idf_esp_hal_mspi
-[ 23%] Built target __idf_lwip
+[ 15%] Built target __idf_esp_netif
 [ 65%] Built target __idf_esp_hal_clock
-[ 24%] Built target __idf_vfs
 [ 69%] Built target __idf_esp_hal_gpspi
-[ 24%] Built target __idf_esp_driver_usb_serial_jtag
 [ 71%] Built target __idf_esp_hal_dma
-[ 24%] Built target __idf_esp_phy
 [ 74%] Built target __idf_esp_hal_uart
+[ 23%] Built target __idf_lwip
 [ 76%] Built target __idf_esp_hal_pmu
-[ 25%] Built target __idf_nvs_flash
-[ 26%] Built target __idf_nvs_sec_provider
+[ 24%] Built target __idf_vfs
 [ 80%] Built target __idf_esp_hal_usb
-[ 27%] Built target __idf_esp_event
+[ 24%] Built target __idf_esp_driver_usb_serial_jtag
 [ 85%] Built target __idf_esp_hal_gpio
-[ 28%] Built target __idf_esp_driver_uart
+[ 24%] Built target __idf_esp_phy
 [ 89%] Built target __idf_hal
-[ 28%] Built target __idf_esp_psram
 [ 94%] Built target __idf_soc
-[ 28%] Built target __idf_esp_ringbuf
+[ 25%] Built target __idf_nvs_flash
 [ 96%] Built target __idf_xtensa
+[ 26%] Built target __idf_nvs_sec_provider
 [ 97%] Built target __idf_main
-[ 29%] Built target __idf_esp_timer
+[ 27%] Built target __idf_esp_event
 [ 98%] Built target bootloader.elf
-[ 29%] Built target __idf_cxx
+[ 28%] Built target __idf_esp_driver_uart
 [100%] Built target gen_bootloader_binary
-[ 30%] Built target __idf_pthread
+[ 28%] Built target __idf_esp_psram
 [100%] Built target gen_project_binary
-[ 32%] Built target __idf_esp_libc
+[ 28%] Built target __idf_esp_ringbuf
 Bootloader binary size 0x49e0 bytes. 0x3620 bytes (42%) free.
-[ 33%] Built target __idf_freertos
 [100%] Built target bootloader_check_size
+[ 29%] Built target __idf_esp_timer
 [100%] Built target app
-[ 38%] Built target __idf_esp_hw_support
-[ 38%] No install step for 'bootloader'
-[ 39%] Completed 'bootloader'
+[ 29%] Built target __idf_cxx
+[ 29%] No install step for 'bootloader'
+[ 30%] Completed 'bootloader'
+[ 31%] Built target __idf_pthread
+[ 31%] Built target bootloader
+[ 33%] Built target __idf_esp_libc
+[ 34%] Built target __idf_freertos
+[ 39%] Built target __idf_esp_hw_support
 [ 40%] Built target __idf_esp_hal_touch_sens
-[ 40%] Built target bootloader
 [ 40%] Built target __idf_esp_hal_systimer
 [ 41%] Built target __idf_esp_hal_pmu
 [ 42%] Built target __idf_esp_hal_usb
@@ -122,74 +122,63 @@ Bootloader binary size 0x49e0 bytes. 0x3620 bytes (42%) free.
 [ 79%] Built target __idf_esp_hal_dma
 [ 79%] Built target __idf_esp_stdio
 [ 79%] Built target __idf_xtensa
-[ 79%] Built target __idf_esp_driver_gptimer
+[ 79%] Built target __idf_esp_hal_twai
+[ 79%] Built target __idf_esp_hal_cam
 [ 80%] Built target __idf_esp_blockdev_util
-[ 80%] Built target __idf_uds
-[ 80%] Built target __idf_esp_hal_twai
-[ 80%] Built target __idf_esp_hal_cam
-[ 80%] Built target __idf_esp_driver_i2c
 [ 80%] Built target __idf_esp_hal_ledc
-[ 81%] Built target __idf_unity
-[ 83%] Built target __idf_console
-[ 83%] Built target __idf_esp_driver_spi
-[ 84%] Built target __idf_esp_hal_mcpwm
+[ 80%] Built target __idf_esp_driver_i2c
+[ 81%] Built target __idf_esp_hal_mcpwm
+[ 81%] Built target __idf_esp_driver_gptimer
+[ 81%] Built target __idf_esp_driver_spi
+[ 82%] Built target __idf_unity
+[ 84%] Built target __idf_console
+[ 84%] Built target __idf_esp_hal_pcnt
 [ 84%] Built target __idf_esp_hal_rmt
 [ 84%] Built target __idf_esp_hal_sd
-[ 84%] Built target __idf_esp_hal_pcnt
+[ 84%] Built target __idf_esp_driver_sdm
+[ 84%] Built target __idf_esp_driver_twai
 [ 85%] Built target __idf_esp_driver_touch_sens
 [ 85%] Built target __idf_esp_driver_tsens
-[ 85%] Built target __idf_esp_driver_sdm
-[ 85%] Built target __idf_esp_https_server
-[ 85%] Built target __idf_esp_driver_twai
-[ 85%] Built target __idf_esp_hal_lcd
-[ 85%] Built target __idf_protobuf-c
-[ 85%] Built target __idf_perfmon
-[ 86%] Built target __idf_wear_levelling
-[ 86%] Built target __idf_device_info
-[ 86%] Built target __idf_rt
+[ 85%] Built target __idf_esp_eth
+[ 86%] Built target __idf_esp_hid
+[ 86%] Built target __idf_esp_hal_lcd
+[ 86%] Built target __idf_esp_https_server
 [ 86%] Built target __idf_storage
-[ 86%] Built target __idf_isotp
-[ 86%] Built target __idf_spiffs
-[ 86%] Built target __idf_tp20
-[ 86%] Built target __idf_kwp
-[ 87%] Built target __idf_cmock
-[ 88%] Built target __idf_driver
+[ 86%] Built target __idf_perfmon
+[ 86%] Built target __idf_device_info
+[ 86%] Built target __idf_protobuf-c
+[ 86%] Built target __idf_rt
+[ 87%] Built target __idf_wear_levelling
+[ 87%] Built target __idf_tp20
+[ 87%] Built target __idf_spiffs
+[ 87%] Built target __idf_isotp
+[ 87%] Built target __idf_kwp
+[ 87%] Built target __idf_uds
+[ 88%] Built target __idf_cmock
 [ 88%] Built target __idf_esp_driver_ledc
-[ 89%] Built target __idf_esp_driver_cam
+[ 89%] Built target __idf_driver
 [ 89%] Built target __idf_esp_driver_pcnt
-[ 89%] Built target __idf_esp_eth
 [ 90%] Built target __idf_esp_driver_mcpwm
-[ 91%] Built target __idf_esp_driver_rmt
+[ 91%] Built target __idf_esp_driver_cam
 [ 92%] Built target __idf_sdmmc
-[ 93%] Built target __idf_esp_hid
+[ 93%] Built target __idf_esp_driver_rmt
+[ 93%] Built target __idf_can
+[ 93%] Built target __idf_kline
 [ 94%] Built target __idf_esp_lcd
 [ 95%] Built target __idf_protocomm
-[ 95%] Built target __idf_can
-[ 95%] Built target __idf_kline
 [ 95%] Built target __idf_esp_driver_sd_intf
 [ 95%] Built target __idf_esp_driver_sdspi
 [ 95%] Built target __idf_diagnostics
 [ 96%] Built target __idf_esp_local_ctrl
 [ 97%] Built target __idf_esp_driver_sdmmc
-[ 97%] Building C object esp-idf/usb_protocol/CMakeFiles/__idf_usb_protocol.dir/ov_usb.c.obj
+[ 97%] Built target __idf_usb_protocol
 [100%] Built target __idf_fatfs
-[100%] Linking C static library libusb_protocol.a
-[100%] Built target __idf_usb_protocol
 [100%] Built target __idf_main
-[100%] Generating esp-idf/esp_system/ld/sections.ld
-Skipping linker script generation, section names unchanged
 [100%] Built target __ldgen_output_sections.ld
-[100%] Linking CXX executable openvag.elf
 [100%] Built target openvag.elf
-[100%] Generating binary image from built executable
-esptool v5.7.0
-Creating ESP32-S3 image...
-Merged 3 ELF sections.
-Successfully created ESP32-S3 image.
-Generated /Users/aleksa/Documents/Aleksa/OpenVAG/firmware/build/openvag.bin
 [100%] Built target gen_openvag_binary
 [100%] Built target gen_project_binary
-openvag.bin binary size 0x39530 bytes. Smallest app partition is 0x100000 bytes. 0xc6ad0 bytes (78%) free.
+openvag.bin binary size 0x3b080 bytes. Smallest app partition is 0x100000 bytes. 0xc4f80 bytes (77%) free.
 [100%] Built target app_check_size
 [100%] Built target app
 Executing action: all (aliases: build)

@@ -47,8 +47,7 @@ def main() -> None:
     add_zone(board, "GND", pcbnew.In1_Cu, 0.6, 0.6, 119.4, 79.4, "GND_IN1", 0.2)
     # Split power plane on In2: 3V3 / 5V_SYS / VBAT.
     add_zone(board, "3V3", pcbnew.In2_Cu, 0.6, 0.6, 59.0, 79.4, "PWR_3V3", 0.25)
-    add_zone(board, "5V_SYS", pcbnew.In2_Cu, 60.0, 0.6, 96.0, 79.4, "PWR_5V", 0.25)
-    add_zone(board, "VBAT_PROT", pcbnew.In2_Cu, 97.0, 0.6, 119.4, 79.4, "PWR_VBAT", 0.25)
+    add_zone(board, "5V_SYS", pcbnew.In2_Cu, 60.0, 0.6, 119.4, 79.4, "PWR_5V", 0.25)
     # GND pours on the outer layers improve EMC and thermal spread.
     add_zone(board, "GND", pcbnew.F_Cu, 0.6, 0.6, 119.4, 79.4, "GND_F", 0.2)
     add_zone(board, "GND", pcbnew.B_Cu, 0.6, 0.6, 119.4, 79.4, "GND_B", 0.2)

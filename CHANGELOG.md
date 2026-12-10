@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased — Rev A pre-order review
+
+- Fixed U4 LDO enable pull-up: R10 now goes to 5V_SYS, not 3V3; PCB rerouted and DRC-clean.
+- Replaced Q1 with a -60 V AEC-Q101 P-MOSFET for margin above the TVS clamp.
+- Replaced D1 with a bidirectional SMCJ33CA to avoid reverse-battery conduction.
+- Added `GET_STATUS` with VBAT/PGOOD/CAN/heap/reset diagnostics.
+- Added `tools/bench_check.py` and GitHub Actions CI.
+- Added design review and refreshed manufacturing outputs.
+
 ## 0.1.0 — 2026-12-08
 
 Initial engineering release.
@@ -31,7 +40,7 @@ Initial engineering release.
 - PySide6 application with adapter connection, vehicle scan, module table, VIN, DTC read/clear,
   live data graphs, recording, CSV/JSON/HTML reports, session log, emergency stop, OTA UI.
 - Python simulator with engine, ABS, cluster, central electronics and gateway; fault injection.
-- 18 automated tests.
+- 19 automated tests.
 
 ### Documentation
 

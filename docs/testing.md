@@ -91,7 +91,25 @@ python -m simulator.vag_sim --tcp 127.0.0.1:5555 --disconnect-after 20
 Expected: the scan continues on a module timeout, shows a parse warning on malformed data, and
 the client reports the disconnect. No automatic retransmission storms.
 
-## 6. Hardware bench checklist
+## 6. Automated bench bring-up tool
+
+`tools/bench_check.py` connects to a real adapter or the simulator and records the adapter's own
+state:
+
+```bash
+# Simulator smoke test
+python tools/bench_check.py --tcp 127.0.0.1:5555 --active --can-id 0x123 --can-data 0102 --scan
+
+# Real adapter
+python tools/bench_check.py --serial /dev/cu.usbmodem* --active --scan --out bench-result.json
+```
+
+It checks device identity, listen-only default, PGOOD, VBAT sense, CAN controller state, heap,
+explicit active-mode entry, optional CAN transmit, return to listen-only, and an optional read-only
+scan. A CAN transmit check still requires a terminated bench bus with a second node. It writes a
+JSON report and never claims vehicle compatibility.
+
+## 7. Hardware bench checklist
 
 Complete every item before connecting to a vehicle. Record the results in
 `docs/test-results.md`.
@@ -136,7 +154,7 @@ Complete every item before connecting to a vehicle. Record the results in
 - [ ] Antenna keepout free of copper/metal.
 - [ ] Mounting screws do not short the PCB.
 
-## 7. Real-vehicle checklist (Golf V BKC)
+## 8. Real-vehicle checklist (Golf V BKC)
 
 Do this only after the bench checklist passes and with the owner's consent.
 
@@ -155,7 +173,7 @@ Do this only after the bench checklist passes and with the owner's consent.
 If a module refuses a request, record the NRC and do not guess. If TP 2.0 timing fails, capture
 the CAN trace before changing constants.
 
-## 8. Environmental tests (not performed)
+## 9. Environmental tests (not performed)
 
 - ISO 7637-2 pulses 1, 2a, 2b, 3a, 3b, 4, 5.
 - ISO 16750-2 load dump, jump start, reverse polarity, superimposed AC.

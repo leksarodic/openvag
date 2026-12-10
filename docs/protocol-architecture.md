@@ -241,6 +241,8 @@ payload = version:u8 | type:u8 | flags:u8 | seq:u16le | length:u16le | body[leng
 | `0x05 CAN_SEND` | host → device | `id:u32, flags:u8, dlc:u8, data[dlc]` |
 | `0x85 CAN_TX_RESULT` | device → host | `seq, result:u8` |
 | `0x06 CAN_FILTER` | host → device | `filter_count, filters[]` |
+| `0x07 GET_STATUS` | host → device | empty |
+| `0x87 STATUS` | device → host | uptime, mode, CAN state/bitrate/counters, VBAT mV, PGOOD/USB/ADC flags, reset reason, heap |
 | `0x86 CAN_FILTER_ACK` | device → host | count |
 | `0x10 DIAG_OPEN` | host → device | `address:u8, protocol:u8, flags:u8` |
 | `0x90 DIAG_OPEN_ACK` | device → host | `handle:u8, address, protocol, tx_id:u32, rx_id:u32` |
@@ -263,6 +265,11 @@ payload = version:u8 | type:u8 | flags:u8 | seq:u16le | length:u16le | body[leng
 
 EVENTs: CAN frame, bus state, TP 2.0 state, K-line state, log message, OTA progress. CAN frames are
 batched up to 32 per event or 10 ms, whichever comes first, to avoid USB overhead.
+
+`STATUS` body (38 bytes): `uptime_s:u32, mode:u8, can_state:u8, bitrate:u32, rx_frames:u32,
+tx_frames:u32, rx_dropped:u32, bus_off_count:u32, vbat_mv:u16, flags:u8, reset_reason:u8,
+free_heap:u32, min_free_heap:u32`. Flags: bit 0 PGOOD, bit 1 USB connected, bit 2 VBAT ADC valid.
+`vbat_mv` is an uncalibrated 16:1 divider reading, for bring-up only, not a precision measurement.
 
 ### 2.3 Error codes
 

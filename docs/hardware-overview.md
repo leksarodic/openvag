@@ -9,7 +9,7 @@ or any automotive EMC standard. Do not describe it as compliant until those test
 ## 2. Block diagram
 
 ```
- OBD pin 16 (KL30) ── F1 0.75 A PTC ── D1 SMCJ33A ── Q1 reverse-polarity P-FET ── VBAT_PROT
+ OBD pin 16 (KL30) ── F1 0.75 A PTC ── D1 SMCJ33CA ── Q1 reverse-polarity P-FET ── VBAT_PROT
                                                                                  │
                                                     ┌────────────────────────────┤
                                                     │                            │
@@ -32,12 +32,12 @@ or any automotive EMC standard. Do not describe it as compliant until those test
 | Ref | Part | Function | Notes |
 |---|---|---|---|
 | F1 | 0.75 A hold PTC, 30 V | Overcurrent / short protection | Resettable; not a substitute for a vehicle fuse |
-| D1 | SMCJ33A | Transient/load-dump clamp | 33 V standoff, 53.3 V max clamp; 1500 W peak |
-| Q1 | DMP4015SK3Q-13 | Reverse-polarity protection | AEC-Q101, -40 V, 11 mΩ |
+| D1 | SMCJ33CA | Bidirectional transient/load-dump clamp | 33 V standoff, 53.3 V max clamp; 1500 W peak |
+| Q1 | DMPH6050SK3Q-13 | Reverse-polarity protection | AEC-Q101, -60 V, 50 mΩ; margin above the TVS clamp |
 | D2 | BZX84C15 | Q1 gate-source clamp | 15 V |
 | R1/R2/R3 | 100 k / 10 k / 100 Ω | Q1 gate bias | Q1 on for normal polarity, off for reverse |
 | C1/C2 | 10 µF/50 V X7R ×2, 100 nF | Input decoupling | Close to LM5164 VIN |
-| D3 | SMCJ33A (optional second clamp) | Local clamp at buck input | Not placed in Rev A; reserved for Rev B |
+| D3 | SMCJ33CA (optional second clamp) | Local clamp at buck input | Not placed in Rev A; reserved for Rev B |
 
 The TVS is sized to protect the 100 V-rated LM5164 while surviving a 24 V jump start. It does not
 by itself prove ISO 7637-2 pulse 5 immunity; the pulse energy must be tested.

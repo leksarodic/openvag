@@ -1,5 +1,5 @@
 Drill report for openvag.kicad_pcb
-Created on 2026-12-08T12:48:50
+Created on 2026-12-10T11:54:48
 
 Copper Layer Stackup:
     =============================================================
@@ -13,13 +13,13 @@ Drill file 'openvag-PTH.drl' contains
     plated through holes:
     =============================================================
     T1  0.200mm  0.0079"  (12 holes))
-    T2  0.300mm  0.0118"  (144 holes))
+    T2  0.300mm  0.0118"  (145 holes))
     T3  0.400mm  0.0157"  (32 holes))
     T4  0.600mm  0.0236"  (4 holes)  (with 4 slots)
     T5  1.000mm  0.0394"  (5 holes))
     T6  2.200mm  0.0866"  (4 holes))
 
-    Total plated holes count 201
+    Total plated holes count 202
 
 
 Drill file 'openvag-NPTH.drl' contains

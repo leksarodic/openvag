@@ -23,6 +23,8 @@ MSG = {
     "CAN_TX_RESULT": 0x85,
     "CAN_FILTER": 0x06,
     "CAN_FILTER_ACK": 0x86,
+    "GET_STATUS": 0x07,
+    "STATUS": 0x87,
     "DIAG_OPEN": 0x10,
     "DIAG_OPEN_ACK": 0x90,
     "DIAG_CLOSE": 0x11,

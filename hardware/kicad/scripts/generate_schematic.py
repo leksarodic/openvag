@@ -23,10 +23,10 @@ C = {
     # Input protection
     "F1": ("Device:Polyfuse", "0.75A/30V", "Fuse:Fuse_1206_3216Metric",
            "0ZCK0075FF2E", "Bel Fuse", "Resettable PTC fuse, 0.75 A hold", False),
-    "D1": ("Device:D_TVS", "SMCJ33A", "Diode_SMD:D_SMC",
-           "SMCJ33A", "Littelfuse", "1500 W TVS, 33 V standoff", False),
-    "Q1": ("Transistor_FET:Q_PMOS_GDS", "DMP4015SK3Q-13", "Package_TO_SOT_SMD:TO-252-2",
-           "DMP4015SK3Q-13", "Diodes Inc.", "AEC-Q101 P-MOSFET, -40 V, 11 mOhm", False),
+    "D1": ("Device:D_TVS", "SMCJ33CA", "Diode_SMD:D_SMC",
+           "SMCJ33CA", "Littelfuse", "1500 W bidirectional TVS, 33 V standoff", False),
+    "Q1": ("Transistor_FET:Q_PMOS_GDS", "DMPH6050SK3Q-13", "Package_TO_SOT_SMD:TO-252-2",
+           "DMPH6050SK3Q-13", "Diodes Inc.", "AEC-Q101 P-MOSFET, -60 V, 50 mOhm", False),
     "D2": ("Device:D_Zener", "BZT52C15", "Diode_SMD:D_SOD-123",
            "BZT52C15-7-F", "Diodes Inc.", "15 V zener, gate clamp", False),
     "R1": ("Device:R", "100k", "Resistor_SMD:R_0603_1608Metric",
@@ -39,8 +39,8 @@ C = {
            "GRM32ER71H106KA12L", "Murata", "10 uF 50 V X7R", False),
     "C3": ("Device:C", "100nF/50V", "Capacitor_SMD:C_0603_1608Metric",
            "CL10B104KB8NNNC", "Samsung", "100 nF 50 V X7R", False),
-    "D3": ("Device:D_TVS", "SMCJ33A (DNP)", "Diode_SMD:D_SMC",
-           "SMCJ33A", "Littelfuse", "Optional second clamp, DNP", True),
+    "D3": ("Device:D_TVS", "SMCJ33CA (DNP)", "Diode_SMD:D_SMC",
+           "SMCJ33CA", "Littelfuse", "Optional second clamp, DNP", True),
 
     # 5 V buck
     "U3": ("Regulator_Switching:LM5164DDA", "LM5164QDDARQ1",
@@ -281,8 +281,8 @@ net("GND", ("C7", "2"), ("C8", "2"), ("C9", "2"), ("C10", "2"), ("C11", "2"),
 net("3V3", ("U4", "8"), ("C13", "1"), ("C14", "1"), ("U1", "2"), ("C18", "1"), ("C19", "1"),
     ("R18", "1"), ("R19", "1"), ("R8", "1"), ("R22", "1"), ("U2", "5"), ("U7", "1"), ("U8", "1"),
     ("U7", "4"), ("LED1", "2"), ("LED2", "2"), ("LED3", "2"), ("TP3", "1"), ("J3", "3"),
-    ("R10", "1"), ("C23", "1"))
-net("5V_SYS", ("C12", "1"))
+    ("C23", "1"))
+net("5V_SYS", ("C12", "1"), ("R10", "1"))
 net("GND", ("C12", "2"), ("C23", "2"))
 net("GND", ("U4", "4"), ("U4", "5"), ("U4", "6"), ("U4", "9"), ("C13", "2"), ("C14", "2"),
     ("C18", "2"), ("C19", "2"), ("C16", "2"), ("C17", "2"), ("SW1", "2"), ("SW2", "2"),

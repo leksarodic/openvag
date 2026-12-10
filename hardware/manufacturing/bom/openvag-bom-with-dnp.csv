@@ -8,7 +8,7 @@ Item,Qty,References,Value,Description,Manufacturer,MPN,Package,Footprint,Supplie
 7,1,C24,10uF/35V,K-line VS bulk,Murata,GRM32ER7YA106KA12L,1210,Capacitor_SMD:C_1210_3225Metric,DigiKey / Mouser / LCSC (search MPN),See MPN; no drop-in second source verified,
 8,1,C4,2.2nF/50V,Bootstrap 2.2 nF,Samsung,CL10B222KB8NNNC,0603,Capacitor_SMD:C_0603_1608Metric,DigiKey / Mouser / LCSC (search MPN),See MPN; no drop-in second source verified,
 9,2,C7 C8,22uF/10V,Output 22 uF 10 V,Murata,GRM32ER61A226KE20L,1210,Capacitor_SMD:C_1210_3225Metric,DigiKey / Mouser / LCSC (search MPN),See MPN; no drop-in second source verified,
-10,1,D1,SMCJ33A,"1500 W TVS, 33 V standoff",Littelfuse,SMCJ33A,SMC,Diode_SMD:D_SMC,DigiKey / Mouser / LCSC (search MPN),SMCJ33A or SMCJ33CA (bidirectional) with re-checked clamp,
+10,1,D1,SMCJ33CA,"1500 W bidirectional TVS, 33 V standoff",Littelfuse,SMCJ33CA,SMC,Diode_SMD:D_SMC,DigiKey / Mouser / LCSC (search MPN),SMCJ33A (unidirectional; not recommended with reverse-battery protection),
 11,2,D10 D11,BZT52C3V3,VBAT sense clamp,Diodes Inc.,BZT52C3V3-7-F,SOD-123,Diode_SMD:D_SOD-123,DigiKey / Mouser / LCSC (search MPN),See MPN; no drop-in second source verified,
 12,1,D2,BZT52C15,"15 V zener, gate clamp",Diodes Inc.,BZT52C15-7-F,SOD-123,Diode_SMD:D_SOD-123,DigiKey / Mouser / LCSC (search MPN),See MPN; no drop-in second source verified,
 13,1,D4,PESD2CAN,Dual CAN ESD protection,Nexperia,"PESD2CAN,215",SOT-23,Package_TO_SOT_SMD:SOT-23,DigiKey / Mouser / LCSC (search MPN),See MPN; no drop-in second source verified,
@@ -24,7 +24,7 @@ Item,Qty,References,Value,Description,Manufacturer,MPN,Package,Footprint,Supplie
 23,1,LED1,Green,Power LED,Kingbright,APT1608SGC,0603,LED_SMD:LED_0603_1608Metric,DigiKey / Mouser / LCSC (search MPN),See MPN; no drop-in second source verified,
 24,1,LED2,Blue,Status LED,Kingbright,APT1608SBC,0603,LED_SMD:LED_0603_1608Metric,DigiKey / Mouser / LCSC (search MPN),See MPN; no drop-in second source verified,
 25,1,LED3,Amber,CAN activity LED,Kingbright,APT1608SYC,0603,LED_SMD:LED_0603_1608Metric,DigiKey / Mouser / LCSC (search MPN),See MPN; no drop-in second source verified,
-26,1,Q1,DMP4015SK3Q-13,"AEC-Q101 P-MOSFET, -40 V, 11 mOhm",Diodes Inc.,DMP4015SK3Q-13,TO-252,Package_TO_SOT_SMD:TO-252-2,DigiKey / Mouser / LCSC (search MPN),See MPN; no drop-in second source verified,
+26,1,Q1,DMPH6050SK3Q-13,"AEC-Q101 P-MOSFET, -60 V, 50 mOhm",Diodes Inc.,DMPH6050SK3Q-13,TO-252,Package_TO_SOT_SMD:TO-252-2,DigiKey / Mouser / LCSC (search MPN),See MPN; no drop-in second source verified,
 27,6,R1 R10 R23 R4 R6 R8,100k,Resistor 100k 1%,Yageo,RC0603FR-07100KL,0603,Resistor_SMD:R_0603_1608Metric,DigiKey / Mouser / LCSC (search MPN),See MPN; no drop-in second source verified,
 28,3,R11 R12 R13,1k,Power LED resistor,Yageo,RC0603FR-071KL,0603,Resistor_SMD:R_0603_1608Metric,DigiKey / Mouser / LCSC (search MPN),See MPN; no drop-in second source verified,
 29,2,R14 R15,5.1k,CC1 Rd,Yageo,RC0603FR-075K1L,0603,Resistor_SMD:R_0603_1608Metric,DigiKey / Mouser / LCSC (search MPN),See MPN; no drop-in second source verified,
@@ -47,7 +47,7 @@ Item,Qty,References,Value,Description,Manufacturer,MPN,Package,Footprint,Supplie
 46,1,U6,USBLC6-2SC6,USB ESD protection,STMicroelectronics,USBLC6-2SC6,SOT-23-6,Package_TO_SOT_SMD:SOT-23-6,DigiKey / Mouser / LCSC (search MPN),See MPN; no drop-in second source verified,
 47,2,U7 U8,SN74LVC1T45DCK,K-line TX level shifter,Texas Instruments,SN74LVC1T45DCKR,SC-70-6,Package_TO_SOT_SMD:SOT-363_SC-70-6,DigiKey / Mouser / LCSC (search MPN),See MPN; no drop-in second source verified,
 48,0,C28,4.7nF (DNP),"Split termination capacitor, DNP",Samsung,CL10B472KB8NNNC,0603,Capacitor_SMD:C_0603_1608Metric,not fitted,See MPN; no drop-in second source verified,DNP
-49,0,D3,SMCJ33A (DNP),"Optional second clamp, DNP",Littelfuse,SMCJ33A,SMC,Diode_SMD:D_SMC,not fitted,SMCJ33A or SMCJ33CA (bidirectional) with re-checked clamp,DNP
+49,0,D3,SMCJ33CA (DNP),"Optional second clamp, DNP",Littelfuse,SMCJ33CA,SMC,Diode_SMD:D_SMC,not fitted,SMCJ33A (unidirectional; not recommended with reverse-battery protection),DNP
 50,0,L2,51uH CMC (DNP),"Optional common-mode choke, DNP",Wurth Elektronik,744232090,WE-SL2,Inductor_SMD:L_CommonMode_Wuerth_WE-SL2,not fitted,See MPN; no drop-in second source verified,DNP
 51,0,R42,60.4R (DNP),"Split termination, DNP bench only",Yageo,RC0603FR-0760R4L,0603,Resistor_SMD:R_0603_1608Metric,not fitted,See MPN; no drop-in second source verified,DNP
 52,0,R43,60.4R (DNP),"Split termination, DNP bench only",Yageo,RC0603FR-0760R4L,0603,Resistor_SMD:R_0603_1608Metric,not fitted,See MPN; no drop-in second source verified,DNP

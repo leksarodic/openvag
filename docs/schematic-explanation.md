@@ -7,8 +7,8 @@ drawing readable and makes the netlist easy to audit.
 
 ## 1. Input protection and reverse polarity
 
-`J1` pin 1 is OBD pin 16 (KL30). `F1` is a 0.75 A hold PTC. `D1` is an SMCJ33A transient clamp
-(33 V standoff, 53.3 V max clamp). `Q1` is a DMP4015SK3Q-13 P-MOSFET in the high side:
+`J1` pin 1 is OBD pin 16 (KL30). `F1` is a 0.75 A hold PTC. `D1` is an SMCJ33CA bidirectional transient clamp
+(33 V standoff, 53.3 V max clamp). `Q1` is a DMPH6050SK3Q-13 (-60 V) P-MOSFET in the high side:
 
 - Source to `VBAT_F`, drain to `VBAT_PROT`.
 - `R1` 100 kΩ gate-source keeps it off.

@@ -59,7 +59,7 @@ ALTERNATIVES = {
     "SM06B-GHS-TB(LF)(SN)": "JST SM06B-GHS-TB; any keyed 1.25 mm 6-pin GH",
     "0ZCK0075FF2E": "Littelfuse 0ZCJ0075AF2E or equivalent 0.75 A hold PTC",
     "SS14": "SMA 1 A 40 V Schottky (SS14, SBR1A40)",
-    "SMCJ33A": "SMCJ33A or SMCJ33CA (bidirectional) with re-checked clamp",
+    "SMCJ33CA": "SMCJ33A (unidirectional; not recommended with reverse-battery protection)",
     "TJA1051T/3,118 ": "TCAN1042HGVDRQ1",
 }
 
@@ -100,7 +100,7 @@ def main() -> None:
     cols = ["Item", "Qty", "References", "Value", "Description", "Manufacturer", "MPN",
             "Package", "Footprint", "Supplier", "Alternative", "DNP"]
     with open(out / "openvag-bom.csv", "w", newline="", encoding="utf-8") as fh:
-        writer = csv.DictWriter(fh, fieldnames=cols)
+        writer = csv.DictWriter(fh, fieldnames=cols, lineterminator="\n")
         writer.writeheader()
         for item, (key, members) in enumerate(sorted(groups.items(), key=lambda kv: kv[1][0]["reference"]), 1):
             m = members[0]
@@ -119,7 +119,7 @@ def main() -> None:
                 "DNP": "",
             })
     with open(out / "openvag-bom-with-dnp.csv", "w", newline="", encoding="utf-8") as fh:
-        writer = csv.DictWriter(fh, fieldnames=cols)
+        writer = csv.DictWriter(fh, fieldnames=cols, lineterminator="\n")
         writer.writeheader()
         item = 1
         for key, members in sorted(groups.items(), key=lambda kv: kv[1][0]["reference"]):
@@ -148,7 +148,7 @@ def main() -> None:
     cpl = MAN / "pick-and-place" / "openvag-cpl.csv"
     with open(raw, encoding="utf-8") as fh, open(cpl, "w", newline="", encoding="utf-8") as out_fh:
         reader = csv.DictReader(fh)
-        writer = csv.writer(out_fh)
+        writer = csv.writer(out_fh, lineterminator="\n")
         writer.writerow(["Designator", "Val", "Package", "Mid X", "Mid Y", "Layer", "Rotation"])
         count = 0
         for row in reader:

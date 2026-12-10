@@ -1,6 +1,6 @@
 # Project Status
 
-Last updated: 2026-12-08
+Last updated: 2026-12-10
 
 ## Verification vocabulary
 
@@ -33,6 +33,10 @@ Last updated: 2026-12-08
       transport fragmentation helpers.
 - [x] Desktop + simulator automated tests.
 - [x] Documentation set.
+- [x] Pre-order design review (DR-001..DR-006) and fixes.
+- [x] Bench bring-up tool and firmware status command.
+- [x] GitHub Actions CI for host tests, desktop tests and ESP-IDF build.
+
 
 ## Current implementation status
 
@@ -51,15 +55,18 @@ Last updated: 2026-12-08
 | UDS | Unit tested | firmware tests |
 | K-line | Implemented | not bench tested |
 | Desktop app | Implemented, simulator tested | `desktop/tests/` |
+| Design review | Reviewed, fixes applied | `docs/design-review.md` |
+| Bench tool | Implemented, simulator tested | `tools/bench_check.py` |
+| CI | Added | `.github/workflows/ci.yml` |
 | Real vehicle | **Not tested** | — |
 | Bench hardware | **Not tested** | — |
 
-## Test results (2026-12-08)
+## Test results (2026-12-10)
 
 - Firmware host tests: **all passed** (COBS/CRC/SHA, frame, KWP, ISO-TP, UDS, K-line, TP 2.0).
-- Desktop tests: **18 passed** (frame, KWP, TP 2.0/ISO-TP segmentation, simulator scan/VIN/DTC/
-  live data/timeout).
-- Firmware build: **success**, `openvag.bin` 0x39530 bytes (~234 KiB), 78% free in factory slot.
+- Desktop tests: **19 passed** (frame, KWP, TP 2.0/ISO-TP segmentation, simulator scan/VIN/DTC/
+  live data/timeout/status/disconnect).
+- Firmware build: **success**, `openvag.bin` 0x3b080 bytes (~242 KiB), 77% free in factory slot.
 - Schematic ERC: **2 warnings, 0 errors** (SN74LVC1T45 DIR pin type).
 - PCB DRC: **0 errors, 0 unconnected, 16 silkscreen warnings** (cosmetic).
 - Routing: **0 unrouted**, 0 clearance violations on import.
@@ -88,7 +95,7 @@ Full details: `docs/test-results.md`.
 
 | Item | Status |
 |---|---|
-| Datasheet pinouts checked | Yes (ESP32-S3-WROOM-1, TJA1051, LM5164, TPS7B8233, L9637D, USBLC6, DMP4015) |
+| Datasheet pinouts checked | Yes (ESP32-S3-WROOM-1, TJA1051, LM5164, TPS7B8233, L9637D, USBLC6, DMPH6050SK3Q / SMCJ33CA) |
 | Schematic ERC | 2 benign warnings |
 | PCB DRC | 0 errors, 16 silk warnings |
 | Power budget | Calculated; bench measurement required |

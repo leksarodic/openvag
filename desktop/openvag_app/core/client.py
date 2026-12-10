@@ -39,6 +39,34 @@ class DeviceInfo:
 
 
 @dataclass
+class DeviceStatus:
+    uptime_s: int = 0
+    mode: int = 0
+    can_state: int = 0
+    bitrate: int = 0
+    rx_frames: int = 0
+    tx_frames: int = 0
+    rx_dropped: int = 0
+    bus_off_count: int = 0
+    vbat_mv: int = 0
+    pgood: bool = False
+    usb_connected: bool = False
+    adc_valid: bool = False
+    reset_reason: int = 0
+    free_heap: int = 0
+    min_free_heap: int = 0
+
+    @property
+    def mode_name(self) -> str:
+        return "active" if self.mode else "listen-only"
+
+    @property
+    def can_state_name(self) -> str:
+        return {0: "stopped", 1: "running", 2: "bus-off", 3: "recovering"}.get(
+            self.can_state, f"state {self.can_state}")
+
+
+@dataclass
 class DiagSession:
     handle: int
     address: int
@@ -198,6 +226,30 @@ class AdapterClient:
         info.serial = take()
         info.build_id = take()
         return info
+
+    def get_status(self) -> DeviceStatus:
+        frame = self.request("GET_STATUS", b"", 2.0, ("STATUS",))
+        b = frame.body
+        if len(b) < 38:
+            raise AdapterError(None, "short STATUS response")
+        st = DeviceStatus()
+        st.uptime_s = struct.unpack_from("<I", b, 0)[0]
+        st.mode = b[4]
+        st.can_state = b[5]
+        st.bitrate = struct.unpack_from("<I", b, 6)[0]
+        st.rx_frames = struct.unpack_from("<I", b, 10)[0]
+        st.tx_frames = struct.unpack_from("<I", b, 14)[0]
+        st.rx_dropped = struct.unpack_from("<I", b, 18)[0]
+        st.bus_off_count = struct.unpack_from("<I", b, 22)[0]
+        st.vbat_mv = struct.unpack_from("<H", b, 26)[0]
+        flags = b[28]
+        st.pgood = bool(flags & 1)
+        st.usb_connected = bool(flags & 2)
+        st.adc_valid = bool(flags & 4)
+        st.reset_reason = b[29]
+        st.free_heap = struct.unpack_from("<I", b, 30)[0]
+        st.min_free_heap = struct.unpack_from("<I", b, 34)[0]
+        return st
 
     def set_mode(self, active: bool, timeout: float = 2.5) -> None:
         frame = self.request("SET_MODE", bytes([1 if active else 0]), timeout, ("MODE",))

@@ -85,6 +85,12 @@ class SimAdapter:
                 return [make("HELLO_ACK", info_body(), frame.seq)]
             if t == MSG["GET_INFO"]:
                 return [make("INFO", info_body(), frame.seq)]
+            if t == MSG["GET_STATUS"]:
+                body = struct.pack(
+                    "<IBBIIIIIHB", int(time.monotonic()), 1 if self.active else 0,
+                    1, self.bitrate, self.requests, 0, 0, 0, 12180, 0x07)
+                body += bytes([0]) + struct.pack("<II", 180000, 160000)
+                return [make("STATUS", body, frame.seq)]
             if t == MSG["SET_MODE"]:
                 if not b:
                     return [self._error(frame.seq, 4, "short SET_MODE")]
@@ -272,12 +278,18 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="OpenVAG VAG ECU simulator")
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=5555)
+    parser.add_argument("--tcp", metavar="HOST:PORT", default=None,
+                        help="shortcut for --host/--port")
     parser.add_argument("--mode", choices=["idle", "drive"], default="idle")
     parser.add_argument("--timeout-module", type=lambda s: int(s, 0), action="append", default=[])
     parser.add_argument("--malformed-module", type=lambda s: int(s, 0), action="append", default=[])
     parser.add_argument("--disconnect-after", type=int, default=None)
     parser.add_argument("--no-events", action="store_true")
     args = parser.parse_args()
+    if args.tcp:
+        host, _, port = args.tcp.removeprefix("tcp://").partition(":")
+        args.host = host or "127.0.0.1"
+        args.port = int(port or 5555)
     faults = Faults(
         timeout_modules=set(args.timeout_module),
         malformed_modules=set(args.malformed_module),

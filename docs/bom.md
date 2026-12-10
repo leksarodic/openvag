@@ -16,8 +16,8 @@ says "DigiKey / Mouser / LCSC (search MPN)" rather than inventing a stock code.
 | U3 | LM5164QDDARQ1 | TI | HSOP-8 | 100 V, 1 A automotive buck, 5.2 V rail |
 | U4 | TPS7B8233QDGNRQ1 | TI | HVSSOP-8 | 40 V, 300 mA, 3.3 V automotive LDO |
 | U5 | L9637D013TR | ST | SOIC-8 | ISO 9141-2 K-line transceiver |
-| Q1 | DMP4015SK3Q-13 | Diodes | TO-252 | AEC-Q101 -40 V P-MOSFET, reverse-polarity protection |
-| D1 | SMCJ33A | Littelfuse | SMC | 1500 W transient clamp |
+| Q1 | DMPH6050SK3Q-13 | Diodes | TO-252 | AEC-Q101 -60 V P-MOSFET, reverse-polarity protection |
+| D1 | SMCJ33CA | Littelfuse | SMC | 1500 W bidirectional transient clamp |
 | D4 | PESD2CAN,215 | Nexperia | SOT-23 | CAN ESD protection |
 | D6 | PESD15VL1BA,115 | Nexperia | SOD-323 | K-line ESD protection |
 | U6 | USBLC6-2SC6 | ST | SOT-23-6 | USB ESD protection |
@@ -41,7 +41,7 @@ without revalidating the LDO thermal budget.
 
 | Ref | Part | Purpose | Fit rule |
 |---|---|---|---|
-| D3 | SMCJ33A | optional second input clamp | not placed in Rev A; reserved |
+| D3 | SMCJ33CA | optional second input clamp | not placed in Rev A; reserved |
 | L2 | 744232090 (WE-SL2 51 µH) | optional CAN common-mode choke | DNP; fit only after SI test and remove R30/R31 bypasses |
 | R42 | 60.4 Ω | optional split termination | **never fit in a vehicle** |
 | R43 | 60.4 Ω | optional split termination | **never fit in a vehicle** |

@@ -35,6 +35,15 @@ def test_hello_and_info(client):
     assert info.serial == "SIM000000001"
 
 
+def test_status(client):
+    st = client.get_status()
+    assert st.mode == 0
+    assert st.mode_name == "listen-only"
+    assert st.vbat_mv == 12180
+    assert st.pgood
+    assert st.free_heap > 0
+
+
 def test_scan_and_vin(client):
     db = VehicleDatabase()
     scanner = VehicleScanner(client, db)
