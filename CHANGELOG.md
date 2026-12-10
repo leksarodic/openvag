@@ -1,15 +1,38 @@
 # Changelog
 
-## Unreleased — Rev A pre-order review
+## 0.2.0 — 2026-12-10
 
-- Fixed U4 LDO enable pull-up: R10 now goes to 5V_SYS, not 3V3; PCB rerouted and DRC-clean.
-- Replaced Q1 with a -60 V AEC-Q101 P-MOSFET for margin above the TVS clamp.
-- Replaced D1 with a bidirectional SMCJ33CA to avoid reverse-battery conduction.
-- Added `GET_STATUS` with VBAT/PGOOD/CAN/heap/reset diagnostics.
-- Added `tools/bench_check.py` and GitHub Actions CI.
-- Added design review and refreshed manufacturing outputs.
-- Rebuilt the simulator around a virtual CAN bus and real TP 2.0 client/server framing;
-  added 13 PQ35 modules, sessions, NRCs, DTC clear and fault injection.
+Wi-Fi, mobile browser UI and BLE, plus the pre-order design-review fixes.
+
+### Added
+
+- Wi-Fi SoftAP (WPA2, `OpenVAG-XXXX`), embedded mobile page and JSON API: status, explicit mode
+  switch, 13-module scan, VIN, DTC read/clear, live data and emergency stop.
+- BLE GATT status/control service. BLE cannot enable active diagnostics.
+- Physical BOOT-button gate for fault-code clear over Wi-Fi.
+- `docs/wireless.md`, ADR-0009, the wiki knowledge base and printable A4 sticker sheets.
+- VBAT/PGOOD/BOOT status moved into `device_info`; `GET_STATUS` reports them.
+- GitHub Actions CI (host, desktop, site, mobile page, firmware) and Pages deployment.
+
+### Changed
+
+- Partition table: factory 1.25 MiB, two 1.8125 MiB OTA slots; image ~1.01 MiB.
+- Wi-Fi TX capped at 8.5 dBm for the Rev A 300 mA 3.3 V LDO.
+- USB diagnostic commands and HTTP share a bus lock; emergency stop bypasses it.
+- Simulator rebuilt on a virtual CAN bus with real TP 2.0 framing and 13 modules.
+
+### Fixed
+
+- U4 LDO enable pull-up: R10 now goes to 5V_SYS, not 3V3; PCB rerouted and DRC-clean.
+- Q1 replaced with a -60 V AEC-Q101 P-MOSFET for margin above the TVS clamp.
+- D1 replaced with a bidirectional SMCJ33CA to avoid reverse-battery conduction.
+
+### Known limitations
+
+- No bench or vehicle testing; the Wi-Fi current estimate is not characterized.
+- The AP password is derived from the broadcast SSID and is not a secret.
+- Coding, adaptation, output tests, flashing, immobilizer and security access are out of scope.
+- OTA is USB-only.
 
 ## 0.1.0 — 2026-12-08
 
