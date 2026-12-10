@@ -104,6 +104,18 @@ the ESP32-S3 full-power peak; see [docs/wireless.md](docs/wireless.md) before re
 
 ![OpenVAG passive CAN monitor](docs/images/openvag-ui-can.png)
 
+## Stickers and labels
+
+Printable A4 sheets for enclosures, laptops and the OBD pigtail. Vector PDFs, print at 100 %:
+
+- [Round logo stickers](docs/swag/openvag-round-stickers-a4.pdf) — 15 × 48 mm
+- [Wordmark stickers](docs/swag/openvag-wordmark-stickers-a4.pdf) — banner + 18 small
+- [Device and Wi-Fi labels](docs/swag/openvag-device-labels-a4.pdf) — write-in serial and credentials
+
+![OpenVAG sticker sheet](docs/swag/preview-round.png)
+
+Sources, print notes and the generator: [`docs/swag/`](docs/swag/README.md).
+
 ## Hardware in one paragraph
 
 The adapter uses an **ESP32-S3-WROOM-1-N8R2** (8 MB flash, 2 MB PSRAM), native USB-C, the
