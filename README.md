@@ -115,11 +115,11 @@ render below is the real KiCad layout.
 
 Printable A4 sheets for enclosures, laptops and the OBD pigtail. Vector PDFs, print at 100 %:
 
-- [Round logo stickers](docs/swag/openvag-round-stickers-a4.pdf) — 15 × 48 mm
+- [Square logo stickers](docs/swag/openvag-square-stickers-a4.pdf) — 15 × 48 mm
 - [Wordmark stickers](docs/swag/openvag-wordmark-stickers-a4.pdf) — banner + 18 small
 - [Device and Wi-Fi labels](docs/swag/openvag-device-labels-a4.pdf) — write-in serial and credentials
 
-![OpenVAG sticker sheet](docs/swag/preview-round.png)
+![OpenVAG sticker sheet](docs/swag/preview-square.png)
 
 Sources, print notes and the generator: [`docs/swag/`](docs/swag/README.md).
 

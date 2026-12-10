@@ -7,11 +7,11 @@ Print-ready A4 sticker sheets and label templates. Everything is vector, generat
 
 | File | Contents | Cut |
 |---|---|---|
-| [`openvag-round-stickers-a4.pdf`](openvag-round-stickers-a4.pdf) | 15 × 48 mm round stickers, three designs | Round |
+| [`openvag-square-stickers-a4.pdf`](openvag-square-stickers-a4.pdf) | 15 × 48 mm square stickers, three designs | Square |
 | [`openvag-wordmark-stickers-a4.pdf`](openvag-wordmark-stickers-a4.pdf) | 1 × 186 × 56 mm banner + 18 × 60 × 30 mm stickers | Rounded rectangle |
 | [`openvag-device-labels-a4.pdf`](openvag-device-labels-a4.pdf) | 6 × 88 × 46 mm equipment labels + 12 × 60 × 23 mm Wi-Fi tags | Rounded rectangle |
 
-Previews: [round](preview-round.png) · [wordmark](preview-wordmark.png) ·
+Previews: [square](preview-square.png) · [wordmark](preview-wordmark.png) ·
 [labels](preview-labels.png)
 
 Logo sources are in [`logo/`](logo/): gradient mark, horizontal logo and a monochrome mark for
@@ -23,8 +23,8 @@ single-colour printing.
 - White matte vinyl sticker paper or polyester label sheets. Paper is fine for boxes and laptops;
   vinyl survives a toolbox or an engine bay better.
 - Print quality: 300 dpi or better. The PDFs are vector; the printer decides the final resolution.
-- Cut on the light grey lines with scissors or a craft knife. A 48 mm circle punch makes the round
-  sheet quick.
+- Cut on the light grey lines with scissors or a craft knife. The square sheet is designed for
+  straight cuts; a guillotine or ruler and knife is faster than a circle punch.
 - Optional: laminate with matte film before cutting for extra wear resistance. Do not laminate
   device labels that need pen writing.
 - The QR codes point to <https://leksarodic.github.io/openvag/>.
@@ -37,7 +37,7 @@ tags is intentional; write the last four characters of the adapter serial over i
 - Enclosure lid or bottom: one equipment label with serial and credentials.
 - Laptop, toolbox, parts drawer: wordmark sticker.
 - OBD pigtail or cable bag: Wi-Fi tag.
-- Demo table / meetup: round stickers.
+- Demo table / meetup: square stickers.
 
 ## Regenerate
 

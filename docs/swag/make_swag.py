@@ -3,7 +3,7 @@
 
 Requires reportlab and qrcode. Outputs print-ready PDFs into this directory:
 
-    openvag-round-stickers-a4.pdf
+    openvag-square-stickers-a4.pdf
     openvag-device-labels-a4.pdf
     openvag-wordmark-stickers-a4.pdf
 
@@ -99,12 +99,6 @@ def qr(c: canvas.Canvas, x: float, y: float, size: float, url: str,
                        stroke=0, fill=1)
 
 
-def cut_circle(c: canvas.Canvas, cx: float, cy: float, d: float) -> None:
-    c.setStrokeColor(LINE)
-    c.setLineWidth(0.35)
-    c.circle(cx, cy, d / 2, stroke=1, fill=0)
-
-
 def cut_rect(c: canvas.Canvas, x: float, y: float, w: float, h: float,
              r: float = 1.5) -> None:
     c.setStrokeColor(LINE)
@@ -112,30 +106,32 @@ def cut_rect(c: canvas.Canvas, x: float, y: float, w: float, h: float,
     c.roundRect(x, y, w, h, r, stroke=1, fill=0)
 
 
-def round_sticker(c: canvas.Canvas, cx: float, cy: float, d: float,
-                  variant: int) -> None:
-    cut_circle(c, cx, cy, d)
+def square_sticker(c: canvas.Canvas, cx: float, cy: float, d: float,
+                   variant: int) -> None:
+    cut_rect(c, cx - d / 2, cy - d / 2, d, d, 0)
     if variant == 0:
-        s = 21 * mm
-        mark(c, cx - s / 2, cy + 2.5 * mm, s)
-        wordmark(c, cx - 16.6 * mm, cy - 7.5 * mm, 7.2 * mm, INK)
-        tracked(c, cx, cy - 11.5 * mm, "OPEN DIAGNOSTICS", "Helvetica-Bold",
-                2.4 * mm, 0.9 * mm, MUTED, centered=True)
+        s = 18 * mm
+        mark(c, cx - s / 2, cy + 2.8 * mm, s)
+        w = c.stringWidth("OpenVAG", "Helvetica-Bold", 6.6 * mm)
+        wordmark(c, cx - w / 2, cy - 7.4 * mm, 6.6 * mm, INK)
+        tracked(c, cx, cy - 11.2 * mm, "OPEN DIAGNOSTICS", "Helvetica-Bold",
+                2.0 * mm, 0.7 * mm, MUTED, centered=True)
     elif variant == 1:
-        s = 24 * mm
+        s = 21 * mm
         mark(c, cx - s / 2, cy - s / 2, s)
     else:
-        wordmark(c, cx - 17.4 * mm, cy + 1.2 * mm, 11 * mm, INK)
-        tracked(c, cx, cy - 5.2 * mm, "OPEN DIAGNOSTICS", "Helvetica-Bold",
-                2.8 * mm, 1.2 * mm, BRAND, centered=True)
+        w = c.stringWidth("OpenVAG", "Helvetica-Bold", 8.4 * mm)
+        wordmark(c, cx - w / 2, cy + 1.0 * mm, 8.4 * mm, INK)
+        tracked(c, cx, cy - 4.8 * mm, "OPEN DIAGNOSTICS", "Helvetica-Bold",
+                2.4 * mm, 0.9 * mm, BRAND, centered=True)
         c.setStrokeColor(BRAND)
         c.setLineWidth(0.6)
-        c.line(cx - 8 * mm, cy - 8.4 * mm, cx + 8 * mm, cy - 8.4 * mm)
+        c.line(cx - 7 * mm, cy - 7.4 * mm, cx + 7 * mm, cy - 7.4 * mm)
 
 
-def sheet_round(path: Path) -> None:
+def sheet_square(path: Path) -> None:
     c = canvas.Canvas(str(path), pagesize=A4)
-    c.setTitle("OpenVAG round stickers")
+    c.setTitle("OpenVAG square stickers")
     d = 48 * mm
     gx, gy = 8 * mm, 7 * mm
     cols, rows = 3, 5
@@ -146,7 +142,7 @@ def sheet_round(path: Path) -> None:
     i = 0
     for row in range(rows):
         for col in range(cols):
-            round_sticker(c, x0 + col * (d + gx), y0 + row * (d + gy), d, i % 3)
+            square_sticker(c, x0 + col * (d + gx), y0 + row * (d + gy), d, i % 3)
             i += 1
     c.showPage()
     c.save()
@@ -302,10 +298,10 @@ def sheet_wordmark(path: Path) -> None:
 
 
 def main() -> None:
-    sheet_round(HERE / "openvag-round-stickers-a4.pdf")
+    sheet_square(HERE / "openvag-square-stickers-a4.pdf")
     sheet_labels(HERE / "openvag-device-labels-a4.pdf")
     sheet_wordmark(HERE / "openvag-wordmark-stickers-a4.pdf")
-    for name in ("openvag-round-stickers-a4.pdf", "openvag-device-labels-a4.pdf",
+    for name in ("openvag-square-stickers-a4.pdf", "openvag-device-labels-a4.pdf",
                  "openvag-wordmark-stickers-a4.pdf"):
         print(HERE / name)
 
