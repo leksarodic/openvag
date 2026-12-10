@@ -3,355 +3,213 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OpenVAG — Open-source VAG diagnostics</title>
-<meta name="description" content="Open-source ESP32-S3 VAG diagnostic interface, desktop application, firmware, emulator and KiCad hardware for the 2005 Volkswagen Golf V 1.9 TDI BKC.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b6b4f'/%3E%3Ctext x='32' y='42' font-family='Arial' font-size='26' font-weight='700' fill='white' text-anchor='middle'%3EOV%3C/text%3E%3C/svg%3E">
+<title>OpenVAG — listen first</title>
+<meta name="description" content="Open-source ESP32-S3 diagnostic adapter for the 2005 Golf V PQ35. CAN, VW TP 2.0 and KWP2000, with a desktop app and a local browser UI. Listen-only by default.">
+<meta name="theme-color" content="#f6f7f3">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230b6b4f'/><text x='16' y='22' font-family='Helvetica,Arial' font-size='13' font-weight='700' text-anchor='middle' fill='%23fff'>OV</text></svg>">
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="./"><span class="brand-mark">OV</span> OpenVAG</a>
-    <nav aria-label="Main navigation">
+    <a class="brand" href="./"><span class="brand-mark">OV</span>OpenVAG<small>Rev A · 0.2.0</small></a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#how">How it works</a>
+      <a href="#protocol">Protocol</a>
       <a href="#hardware">Hardware</a>
       <a href="#software">Software</a>
-      <a href="#mobile">Mobile</a>
-      <a href="#emulator">Emulator</a>
-      <a href="#schematic">Schematic</a>
+      <a href="#evidence">Evidence</a>
       <a href="#docs">Docs</a>
-      <a href="https://github.com/leksarodic/openvag" rel="noopener">GitHub</a>
+      <a class="cta" href="https://github.com/leksarodic/openvag/releases/latest" rel="noopener">Download</a>
     </nav>
   </div>
 </header>
 
-<main>
-
-<section class="hero">
-  <div class="wrap">
-    <div class="eyebrow">Independent open-source project</div>
-    <h1>OpenVAG</h1>
-    <p class="lede">
-      An open ESP32-S3 diagnostic interface, firmware, desktop application, mobile browser UI and
-      virtual vehicle for Volkswagen Group cars. First target: <strong>2005 Golf V 1.9 TDI BKC</strong> —
-      PQ35, CAN 500 kbit/s, VW TP 2.0 and KWP2000.
-    </p>
-    <div class="actions">
-      <a class="button primary" href="https://github.com/leksarodic/openvag" rel="noopener">View source</a>
-      <a class="button" href="https://github.com/leksarodic/openvag#readme" rel="noopener">Read the README</a>
-      <a class="button" href="https://github.com/leksarodic/openvag/releases/latest" rel="noopener">Latest firmware</a>
-      <a class="button" href="https://github.com/leksarodic/openvag/blob/main/hardware/manufacturing/schematic/openvag-schematic.pdf" rel="noopener">Schematic PDF</a>
-    </div>
-    <div class="stats" aria-label="Key specifications">
-      <span class="chip">ESP32-S3-WROOM-1</span>
-      <span class="chip">CAN 2.0A/B · 500 kbit/s</span>
-      <span class="chip">VW TP 2.0</span>
-      <span class="chip">KWP2000</span>
-      <span class="chip">4-layer KiCad PCB</span>
-      <span class="chip">USB-C</span>
-    </div>
-    <div class="notice">
-      <strong>Prototype status.</strong> The design is bench- and vehicle-untested. No ISO 7637-2,
-      ISO 16750 or EMC compliance is claimed. Read the safety and testing documents before
-      connecting to a car.
-    </div>
-  </div>
-</section>
-
-<section id="hardware" class="alt">
-  <div class="wrap">
-    <div class="section-head">
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero-grid">
       <div>
-        <div class="eyebrow">Hardware</div>
-        <h2>Protected CAN and K-line interface</h2>
-      </div>
-      <p>
-        A compact 120 × 80 mm Rev A board built around the ESP32-S3 TWAI controller, an automotive
-        CAN transceiver and an optional L9637D K-line path. No 120 Ω termination is fitted.
-      </p>
-    </div>
-
-    <div class="grid two">
-      <figure class="figure">
-        <img src="images/openvag-assembled.png" alt="OpenVAG board in the enclosure, CAD render">
-        <figcaption>Rev A in the enclosure — CAD render, not a photograph.</figcaption>
-      </figure>
-      <div class="card">
-        <h3>Board details</h3>
-        <dl class="spec-list">
-          <div><dt>Controller</dt><dd>ESP32-S3-WROOM-1-N8R2</dd></div>
-          <div><dt>CAN</dt><dd>TJA1051T/3, no termination</dd></div>
-          <div><dt>Power</dt><dd>LM5164-Q1 buck + TPS7B8233-Q1 LDO</dd></div>
-          <div><dt>K-line</dt><dd>L9637D, independently enabled</dd></div>
-          <div><dt>Protection</dt><dd>PTC, TVS, reverse P-FET, ESD</dd></div>
-          <div><dt>PCB</dt><dd>4 layers, 1.6 mm, ENIG</dd></div>
-        </dl>
-        <ul>
-          <li>OBD pins 6/14 at 500 kbit/s; K-line on pin 7.</li>
-          <li>Reverse-polarity -60 V P-FET and bidirectional TVS.</li>
-          <li>Hardware CAN silent-mode jumper plus firmware listen-only default.</li>
-          <li>Test points, status LEDs, reset/boot buttons and mounting holes.</li>
+        <p class="eyebrow">Open VAG diagnostics</p>
+        <h1>Listen <span>first.</span></h1>
+        <p class="lede">An open ESP32-S3 adapter for the 2005 Golf V. It reads CAN, TP 2.0 and KWP2000, starts silent, and never phones home.</p>
+        <div class="actions">
+          <a class="btn primary" href="https://github.com/leksarodic/openvag/wiki/VW-TP-2.0">Read the protocol</a>
+          <a class="btn" href="https://github.com/leksarodic/openvag/releases/latest">Download 0.2.0</a>
+        </div>
+        <ul class="trust">
+          <li>Listen-only by default</li>
+          <li>Open source</li>
+          <li>Local Wi-Fi, no cloud</li>
+          <li>USB-C</li>
         </ul>
       </div>
-    </div>
 
-    <div class="grid two" style="margin-top:20px">
-      <figure class="figure">
-        <img src="images/openvag-pcb-top.png" alt="Top 3D render of the OpenVAG PCB" loading="lazy">
-        <figcaption>Top-side components and routing.</figcaption>
-      </figure>
-      <figure class="figure">
-        <img src="images/openvag-pcb-bottom.png" alt="Bottom 3D render of the OpenVAG PCB" loading="lazy">
-        <figcaption>Bottom-side test pads and ground pour.</figcaption>
-      </figure>
-    </div>
-
-    <figure class="figure" style="margin-top:20px">
-      <img src="images/openvag-enclosure.png" alt="OpenVAG enclosure open with the PCB and lid">
-      <figcaption>The enclosure holds the 120 × 80 mm board, four standoffs, a lid lip, button
-      openings, an LED window and USB-C / JST cutouts.</figcaption>
-    </figure>
-  </div>
-</section>
-
-<section id="software">
-  <div class="wrap">
-    <div class="section-head">
-      <div>
-        <div class="eyebrow">Desktop application</div>
-        <h2>Scan, faults, live data and reports</h2>
-      </div>
-      <p>
-        A PySide6 application for macOS, Windows and Linux. The adapter owns TP 2.0 timing; the
-        desktop owns the vehicle database, safety confirmations and reports.
-      </p>
-    </div>
-
-    <div class="grid two">
-      <figure class="figure">
-        <img src="images/openvag-ui-overview.png" alt="OpenVAG desktop overview with module table" loading="lazy">
-        <figcaption>Full 13-module virtual vehicle scan in the desktop application.</figcaption>
-      </figure>
-      <div class="card">
-        <h3>What it does</h3>
-        <ul>
-          <li>Adapter detection, firmware/hardware/serial info and OTA updates.</li>
-          <li>Vehicle scan, VIN, module identification, gateway installation list.</li>
-          <li>Fault-code read, conservative status flags and explicit clear with typed confirmation.</li>
-          <li>Live measuring blocks, graphs, recording and CSV export.</li>
-          <li>Passive CAN monitor and local session logs.</li>
-          <li>JSON, CSV and HTML diagnostic reports.</li>
-        </ul>
-        <div class="callout">
-          Coding, adaptations, basic settings and output tests are disabled. ECU flashing,
-          immobilizer and security-access bypass are out of scope.
+      <div class="hero-visual">
+        <figure class="product-shot" style="margin:0">
+          <img src="images/openvag-assembled.png" alt="OpenVAG Rev A board in its enclosure, CAD render" width="1800" height="1145">
+          <figcaption><span>Rev A in the enclosure</span><span>CAD render</span></figcaption>
+        </figure>
+        <div class="protocol-card">
+          <div class="protocol-head">TP 2.0 / channel setup <span>0x200 → 0x201</span></div>
+          <svg viewBox="0 0 300 54" aria-hidden="true">
+            <path class="trace" d="M2 42 H26 V14 H44 V42 H70 V14 H88 V42 H114 V14 H132 V42 H158 V14 H176 V42 H202 V14 H220 V42 H246 V14 H264 V42 H298"/>
+          </svg>
+          <code>01 C0 00 10 00 03 01</code>
+          <small>The adapter sends nothing until you enable active diagnostics.</small>
         </div>
       </div>
     </div>
+  </section>
 
-    <figure class="figure" style="margin-top:20px">
-      <img src="images/openvag-ui-live.png" alt="OpenVAG live data graph" loading="lazy">
-      <figcaption>Live engine data with raw formula bytes and verification labels.</figcaption>
-    </figure>
-  </div>
-</section>
-
-<section id="mobile" class="alt">
-  <div class="wrap">
-    <div class="section-head">
-      <div>
-        <div class="eyebrow">Mobile</div>
-        <h2>A browser UI on the adapter itself</h2>
+  <section class="section" id="how">
+    <div class="wrap">
+      <div class="section-head">
+        <div><p class="kicker">Safety model</p><h2>Three steps, one rule</h2></div>
+        <p>The adapter is a bus participant only when you ask it to be. There is no hidden automatic mode.</p>
       </div>
-      <p>
-        The adapter can run its own Wi-Fi access point and serve a small mobile page from firmware.
-        No app store, no account, no cloud. USB remains the primary and update-capable transport.
-      </p>
-    </div>
-
-    <div class="grid two">
-      <div class="card">
-        <h3>What works in the browser</h3>
-        <ul>
-          <li>Adapter status, mode and battery voltage.</li>
-          <li>Explicit active-mode switch with confirmation.</li>
-          <li>13-module scan, identification, VIN and fault codes.</li>
-          <li>Live measuring groups with a graph.</li>
-          <li>Fault-code clear behind a typed <code>CLEAR</code> and the adapter BOOT button.</li>
-          <li>Emergency stop that aborts and returns to listen-only.</li>
-        </ul>
-      </div>
-      <div class="card">
-        <h3>Connect</h3>
-        <div class="code">Wi-Fi: <span class="prompt">OpenVAG-XXXX</span> · password <span class="prompt">openvag-xxxx</span><br>
-Browser: <span class="prompt">http://192.168.4.1</span></div>
-        <p style="margin-top:14px">
-          The AP is WPA2 and local-only. Wi-Fi TX is capped at 8.5 dBm because the Rev A 300 mA
-          3.3 V LDO is below the ESP32-S3 full-power peak. Full-power Wi-Fi is a Rev B hardware
-          item and must be bench-verified. BLE exposes status and a safe emergency stop; it cannot
-          enable active diagnostics.
-        </p>
-        <p><a class="button" href="wireless.md">Wireless notes</a></p>
+      <div class="steps">
+        <article class="step">
+          <span class="n">1</span>
+          <h3>Connect and listen</h3>
+          <p>Plug into OBD pins 6/14 or USB. CAN starts in listen-only: frames are received, never acknowledged.</p>
+          <span class="safe">No transmission</span>
+        </article>
+        <article class="step">
+          <span class="n">2</span>
+          <h3>Enable active mode</h3>
+          <p>Press Enable in the desktop app or browser and confirm. Only then can a diagnostic request leave the adapter.</p>
+        </article>
+        <article class="step">
+          <span class="n">3</span>
+          <h3>Scan and stop</h3>
+          <p>Read identification, VIN, fault codes and measuring blocks. STOP aborts and returns to listen-only.</p>
+        </article>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section id="emulator" class="alt">
-  <div class="wrap">
-    <div class="section-head">
-      <div>
-        <div class="eyebrow">Emulator</div>
-        <h2>A virtual PQ35 vehicle</h2>
+  <section class="section" id="protocol">
+    <div class="wrap">
+      <div class="section-head">
+        <div><p class="kicker">Protocol</p><h2>From copper to JSON</h2></div>
+        <p>Five layers, documented at byte level. No proprietary cable and no cloud in the path.</p>
       </div>
-      <p>
-        A protocol-level emulator with a virtual CAN bus, real TP 2.0 framing and 13 ECUs. It lets
-        the desktop, scan flow, DTC logic and live data be developed without a car.
-      </p>
-    </div>
-
-    <div class="grid two">
-      <div class="card">
-        <h3>Emulated path</h3>
-        <div class="code"><span class="prompt">Desktop</span> → USB frame protocol → <span class="prompt">SimAdapter</span><br>
-<span class="prompt">SimAdapter</span> → TP 2.0 client → virtual CAN → TP 2.0 servers → 13 ECUs</div>
-        <ul>
-          <li>Channel setup, parameters, segmentation, sequence numbers and ACKs.</li>
-          <li>Engine, ABS, HVAC, central electronics, airbag, cluster, gateway, immobilizer,
-              doors, steering, convenience and radio.</li>
-          <li>Session requirements, NRCs, DTC read/clear and engine measuring groups.</li>
-          <li>Timeout, malformed-response and disconnect fault injection.</li>
-        </ul>
-      </div>
-      <div class="card">
-        <h3>Run it</h3>
-        <div class="code"><span class="prompt">$</span> python -m simulator.vag_sim --tcp 127.0.0.1:5555 --mode drive<br>
-<span class="prompt">$</span> python -m openvag_app --tcp 127.0.0.1:5555</div>
-        <div class="code"><span class="prompt">$</span> python tools/bench_check.py --tcp 127.0.0.1:5555 --active --scan</div>
-        <p style="margin-top:14px">
-          The emulator is not a vehicle compatibility claim. It does not run proprietary ECU
-          firmware or provide coding/write operations.
-        </p>
+      <div class="stack">
+        <div class="stack-row"><span class="layer">L0 / OBD-II</span><div><h3>Pins 6 and 14</h3><p>Battery on pin 16, ground on 4/5, CAN-H/CAN-L on 6/14.</p></div><code>6 / 14</code></div>
+        <div class="stack-row"><span class="layer">L1 / CAN</span><div><h3>500 kbit/s, 11-bit IDs</h3><p>Classical CAN. TWAI listen-only: no ACK, no error frames, no transmission.</p></div><code>0x200 · 0x201</code></div>
+        <div class="stack-row"><span class="layer">L2 / TP 2.0</span><div><h3>Channels, not packets</h3><p>Setup, parameters, 7-byte data packets, sequence counters and ACKs. The length appears only in the first packet.</p></div><code>01 C0 00 10 00 03 01</code></div>
+        <div class="stack-row"><span class="layer">L3 / KWP2000</span><div><h3>The diagnostic language</h3><p>Session <code>10 89</code>, identification <code>1A 9B</code>, fault codes <code>18 02 FF 00</code>, measuring blocks <code>21 &lt;group&gt;</code>.</p></div><code>10 89 · 1A 9B</code></div>
+        <div class="stack-row"><span class="layer">L4 / Host</span><div><h3>USB frames or JSON</h3><p>COBS/CRC binary frames on USB; a small JSON API on the adapter's own Wi-Fi access point.</p></div><code>USB · HTTP :80</code></div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section id="schematic">
-  <div class="wrap">
-    <div class="section-head">
-      <div>
-        <div class="eyebrow">Schematic</div>
-        <h2>Power, protection and interfaces</h2>
+  <section class="section" id="hardware">
+    <div class="wrap">
+      <div class="section-head">
+        <div><p class="kicker">Hardware</p><h2>A small board with two radios</h2></div>
+        <p>120 × 80 mm, four layers. CAN transceiver, optional K-line, USB-C and an ESP32-S3.</p>
       </div>
-      <p>
-        The complete A0 schematic is available as a PDF. The detail below shows input protection,
-        the 5 V buck and the 3.3 V LDO.
-      </p>
-    </div>
-
-    <figure class="figure">
-      <img src="images/openvag-schematic-detail.png" alt="Schematic detail: input protection, 5V buck, 3.3V LDO" loading="lazy">
-      <figcaption>
-        Input protection and power conversion.
-        <a href="https://github.com/leksarodic/openvag/blob/main/hardware/manufacturing/schematic/openvag-schematic.pdf" rel="noopener">Open the full PDF</a>.
-      </figcaption>
-    </figure>
-
-    <div class="grid three" style="margin-top:20px">
-      <a class="doc-link" href="https://github.com/leksarodic/openvag/blob/main/hardware/manufacturing/schematic/openvag-schematic.pdf" rel="noopener">
-        <strong>Schematic PDF</strong><span>Full A0 sheet, net labels and component values.</span>
-      </a>
-      <a class="doc-link" href="https://github.com/leksarodic/openvag/blob/main/docs/schematic-explanation.md" rel="noopener">
-        <strong>Schematic explanation</strong><span>Design calculations, pin map and protection choices.</span>
-      </a>
-      <a class="doc-link" href="https://github.com/leksarodic/openvag/blob/main/hardware/manufacturing/openvag-pcbway-upload.zip" rel="noopener">
-        <strong>PCBWay package</strong><span>Gerbers, drill, BOM, CPL, assembly and STEP.</span>
-      </a>
-    </div>
-  </div>
-</section>
-
-<section id="docs" class="alt">
-  <div class="wrap">
-    <div class="section-head">
-      <div>
-        <div class="eyebrow">Documentation</div>
-        <h2>Engineering notes, not marketing</h2>
+      <div class="split">
+        <figure class="figure" style="margin:0">
+          <img src="images/openvag-enclosure.png" alt="OpenVAG enclosure with the PCB and lid, CAD render" width="1800" height="1145">
+          <figcaption>Open enclosure: PCB on four standoffs, lid, button openings, LED window and USB-C / JST cutouts. CAD render, not a photograph.</figcaption>
+        </figure>
+        <div>
+          <dl class="specs">
+            <div><dt>Controller</dt><dd>ESP32-S3-WROOM-1-N8R2</dd></div>
+            <div><dt>CAN</dt><dd>TJA1051T/3 · 500 kbit/s</dd></div>
+            <div><dt>Power</dt><dd>LM5164-Q1 buck + 3.3 V LDO</dd></div>
+            <div><dt>K-line</dt><dd>L9637D · optional</dd></div>
+            <div><dt>Protection</dt><dd>PTC · TVS · reverse P-FET</dd></div>
+            <div><dt>Termination</dt><dd>None fitted</dd></div>
+          </dl>
+          <p class="prose"><strong>No 120 Ω termination.</strong> The car already terminates both ends. The Rev A 300 mA LDO cannot supply full-power Wi-Fi, so TX is capped at 8.5 dBm. <a href="https://github.com/leksarodic/openvag/blob/main/docs/hardware-overview.md">Hardware notes</a></p>
+        </div>
       </div>
-      <p>
-        Every claim has a verification level. The vehicle-testing matrix is deliberately empty
-        until the Golf V session is recorded.
-      </p>
     </div>
+  </section>
 
-    <div class="grid docs">
-      <a class="doc-link" href="https://github.com/leksarodic/openvag/wiki" rel="noopener">
-        <strong>Knowledge base</strong><span>Top-to-bottom guide: car, CAN, TP 2.0, KWP, firmware, apps.</span>
-      </a>
-      <a class="doc-link" href="https://github.com/leksarodic/openvag/blob/main/docs/architecture.md" rel="noopener">
-        <strong>Architecture</strong><span>System, safety and responsibility split.</span>
-      </a>
-      <a class="doc-link" href="https://github.com/leksarodic/openvag/blob/main/docs/protocol-architecture.md" rel="noopener">
-        <strong>Protocols</strong><span>CAN, TP 2.0, KWP2000, ISO-TP, UDS, K-line.</span>
-      </a>
-      <a class="doc-link" href="https://github.com/leksarodic/openvag/blob/main/docs/design-review.md" rel="noopener">
-        <strong>Design review</strong><span>Pre-order findings and fixes.</span>
-      </a>
-      <a class="doc-link" href="https://github.com/leksarodic/openvag/blob/main/docs/testing.md" rel="noopener">
-        <strong>Testing</strong><span>Host, simulator, bench and vehicle checklists.</span>
-      </a>
-      <a class="doc-link" href="https://github.com/leksarodic/openvag/blob/main/docs/safety.md" rel="noopener">
-        <strong>Safety</strong><span>Passive default, emergency stop and write policy.</span>
-      </a>
-      <a class="doc-link" href="https://github.com/leksarodic/openvag/blob/main/docs/emulator.md" rel="noopener">
-        <strong>Emulator</strong><span>Virtual CAN, TP 2.0 and 13 ECUs.</span>
-      </a>
-      <a class="doc-link" href="https://github.com/leksarodic/openvag/blob/main/docs/pcb-manufacturing.md" rel="noopener">
-        <strong>Manufacturing</strong><span>Stackup, DRC, assembly and PCBWay order.</span>
-      </a>
-      <a class="doc-link" href="https://github.com/leksarodic/openvag/blob/main/docs/compatibility-matrix.md" rel="noopener">
-        <strong>Compatibility</strong><span>What is implemented, tested and still unverified.</span>
-      </a>
-      <a class="doc-link" href="https://github.com/leksarodic/openvag/blob/main/PROJECT_STATUS.md" rel="noopener">
-        <strong>Project status</strong><span>Current evidence, gaps and next tasks.</span>
-      </a>
-      <a class="doc-link" href="swag/openvag-wordmark-stickers-a4.pdf">
-        <strong>Stickers</strong><span>Printable A4 logo sheets and device labels.</span>
-      </a>
+  <section class="section" id="software">
+    <div class="wrap">
+      <div class="section-head">
+        <div><p class="kicker">Software</p><h2>Desktop, phone, same engine</h2></div>
+        <p>The firmware owns TP 2.0 timing. Both front ends call the same diagnostics layer.</p>
+      </div>
+      <div class="software">
+        <figure class="screen" style="margin:0">
+          <img src="images/openvag-ui-overview.png" alt="OpenVAG desktop application showing a 13-module scan" width="1300" height="860">
+          <figcaption>Desktop: scan, DTCs, live data, recordings and reports.</figcaption>
+        </figure>
+        <div class="phone-wrap">
+          <div class="phone"><img src="images/openvag-mobile-ui.png" alt="OpenVAG mobile browser UI served by the adapter" width="390" height="844"></div>
+        </div>
+      </div>
+      <div class="features">
+        <div><h3>Desktop app</h3><p>PySide6 on macOS, Windows and Linux. USB or the TCP simulator, vehicle database and OTA.</p></div>
+        <div><h3>Browser UI</h3><p>Join the adapter's Wi-Fi AP and open <code>192.168.4.1</code>. No app install, no internet.</p></div>
+        <div><h3>Simulator</h3><p>A virtual CAN bus with 13 TP 2.0 ECUs, sessions, NRCs and fault injection.</p></div>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section id="safety">
-  <div class="wrap">
-    <div class="card">
-      <h3>Safety and scope</h3>
-      <p>
-        The adapter boots in CAN listen-only mode. Active diagnostics require an explicit user
-        action in the desktop app or the mobile page. Fault-code clearing requires typed
-        confirmation. The Wi-Fi AP is local-only and WPA2-protected; BLE cannot enable active
-        mode. Coding, adaptation, basic settings and output tests are disabled. ECU flashing,
-        immobilizer/key programming and security-access bypass are not implemented.
-      </p>
-      <p style="margin-top:12px">
-        This is an independent community project, not affiliated with Volkswagen AG or Ross-Tech.
-        Firmware and desktop software are GPL-3.0-or-later; hardware is CERN-OHL-S-2.0;
-        documentation is CC BY-SA 4.0.
-      </p>
+  <section class="section" id="evidence">
+    <div class="wrap">
+      <div class="section-head">
+        <div><p class="kicker">Evidence</p><h2>What is actually tested</h2></div>
+        <p>Every claim carries a level. The empty rows are the point, not a footnote.</p>
+      </div>
+      <div class="evidence">
+        <div class="evidence-row"><span class="what">Firmware build</span><span class="status ok">Implemented</span><span class="how">ESP-IDF 6.1.1, ESP32-S3; CI green.</span></div>
+        <div class="evidence-row"><span class="what">Host protocol tests</span><span class="status ok">Unit tested</span><span class="how">TP 2.0, KWP, ISO-TP, UDS, K-line, COBS/CRC.</span></div>
+        <div class="evidence-row"><span class="what">Desktop application</span><span class="status ok">Simulator tested</span><span class="how">23 tests; 13-module virtual vehicle.</span></div>
+        <div class="evidence-row"><span class="what">Bench power and CAN</span><span class="status no">Not tested</span><span class="how">No assembled Rev A board yet.</span></div>
+        <div class="evidence-row"><span class="what">Wi-Fi current and thermal</span><span class="status no">Not tested</span><span class="how">8.5 dBm cap is an estimate.</span></div>
+        <div class="evidence-row"><span class="what">Real vehicle</span><span class="status no">Not tested</span><span class="how">No Golf V session recorded.</span></div>
+      </div>
+      <p class="note">The full matrix lives in <a href="https://github.com/leksarodic/openvag/blob/main/PROJECT_STATUS.md">PROJECT_STATUS.md</a> and <a href="https://github.com/leksarodic/openvag/blob/main/docs/test-results.md">test results</a>. Nothing is claimed beyond the recorded evidence.</p>
     </div>
-  </div>
-</section>
+  </section>
 
+  <section class="section" id="docs">
+    <div class="wrap">
+      <div class="section-head">
+        <div><p class="kicker">Documentation</p><h2>Read the source</h2></div>
+        <p>Protocol notes, hardware files, test results and the build. Everything is public.</p>
+      </div>
+      <div class="docs">
+        <a class="doc" href="https://github.com/leksarodic/openvag/wiki"><span><strong>Knowledge base</strong><small>Car, CAN, TP 2.0, KWP, firmware, apps.</small></span><span>↗</span></a>
+        <a class="doc" href="https://github.com/leksarodic/openvag/blob/main/docs/protocol-architecture.md"><span><strong>Protocol architecture</strong><small>Byte-level USB, TP 2.0 and KWP specification.</small></span><span>↗</span></a>
+        <a class="doc" href="https://github.com/leksarodic/openvag/blob/main/docs/hardware-overview.md"><span><strong>Hardware overview</strong><small>Power tree, pinout, protection and limits.</small></span><span>↗</span></a>
+        <a class="doc" href="https://github.com/leksarodic/openvag/blob/main/docs/safety.md"><span><strong>Safety</strong><small>Listen-only default, write policy, wireless risks.</small></span><span>↗</span></a>
+        <a class="doc" href="https://github.com/leksarodic/openvag/blob/main/docs/testing.md"><span><strong>Testing</strong><small>Host, simulator, bench and vehicle checklists.</small></span><span>↗</span></a>
+        <a class="doc" href="https://github.com/leksarodic/openvag/releases"><span><strong>Releases</strong><small>Firmware images, merged flash image, checksums.</small></span><span>↗</span></a>
+        <a class="doc" href="swag/openvag-wordmark-stickers-a4.pdf"><span><strong>Stickers</strong><small>Printable A4 logo sheets and device labels.</small></span><span>↓</span></a>
+        <a class="doc" href="https://github.com/leksarodic/openvag"><span><strong>Source</strong><small>KiCad, ESP-IDF, PySide6, simulator.</small></span><span>↗</span></a>
+      </div>
+      <div class="cta">
+        <div><h2>Build it, test it, break it.</h2><p>Firmware, hardware and protocol notes are open. The first bench run is the next milestone.</p></div>
+        <div class="actions" style="margin:0"><a class="btn primary" href="https://github.com/leksarodic/openvag/releases/latest">Download 0.2.0</a><a class="btn" href="https://github.com/leksarodic/openvag/wiki">Read the wiki</a></div>
+      </div>
+    </div>
+  </section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <strong>OpenVAG</strong> · independent open-source VAG diagnostics ·
-    <a href="https://github.com/leksarodic/openvag" rel="noopener">source</a> ·
-    <a href="https://github.com/leksarodic/openvag/blob/main/LICENSE" rel="noopener">licensing</a>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <div class="footer-brand">OpenVAG</div>
+      <p class="footer-note">Independent community prototype. No ISO 7637-2, ISO 16750 or EMC compliance is claimed. Coding, adaptations, output tests, ECU flashing, immobilizer and security-access bypass are out of scope. Not affiliated with Volkswagen AG or Ross-Tech.</p>
+    </div>
+    <div class="footer-links">
+      <a href="https://github.com/leksarodic/openvag">GitHub</a>
+      <a href="https://github.com/leksarodic/openvag/wiki">Wiki</a>
+      <a href="https://github.com/leksarodic/openvag/releases/latest">Release</a>
+      <a href="https://github.com/leksarodic/openvag/blob/main/LICENSE">License</a>
+    </div>
   </div>
 </footer>
-
 </body>
 </html>
