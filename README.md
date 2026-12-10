@@ -51,6 +51,30 @@ python -m simulator.vag_sim --tcp 127.0.0.1:5555
 python -m openvag_app --tcp 127.0.0.1:5555
 ```
 
+## Hardware
+
+![OpenVAG PCB rotating 3D view](docs/images/openvag-hardware.gif)
+
+| Top 3D render | Bottom 3D render |
+|---|---|
+| ![PCB top](docs/images/openvag-pcb-top.png) | ![PCB bottom](docs/images/openvag-pcb-bottom.png) |
+
+### Schematic
+
+[Open the full schematic PDF](hardware/manufacturing/schematic/openvag-schematic.pdf) ·
+[full schematic PNG](docs/images/openvag-schematic.png)
+
+![Schematic detail: input protection and 5 V buck](docs/images/openvag-schematic-detail.png)
+
+### Design and manufacturing files
+
+- KiCad project: `hardware/kicad/`
+- PCBWay upload package: `hardware/manufacturing/openvag-pcbway-upload.zip`
+- Gerbers + drill: `hardware/manufacturing/openvag-gerbers.zip`
+- 3D STEP: `hardware/manufacturing/3d/openvag.step`
+- Enclosure STEP/STL: `hardware/enclosure/`
+- BOM and CPL: `hardware/manufacturing/bom/`, `hardware/manufacturing/pick-and-place/`
+
 ## Screenshots
 
 ![OpenVAG overview](docs/images/openvag-ui-overview.png)
