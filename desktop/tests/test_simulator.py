@@ -57,6 +57,9 @@ def test_scan_and_vin(client):
     assert engine.fault_codes[0].code in (0x4623, 0x4624, 0x4625)
     gateway = next(m for m in result.modules if m.address == 0x19)
     assert gateway.status == "ok"
+    assert len(result.present_modules) >= 12
+    airbag = next(m for m in result.modules if m.address == 0x15)
+    assert airbag.name == "Airbag" and airbag.status == "ok"
 
 
 def test_live_data_and_dtc_clear(client):

@@ -8,6 +8,8 @@
 - Added `GET_STATUS` with VBAT/PGOOD/CAN/heap/reset diagnostics.
 - Added `tools/bench_check.py` and GitHub Actions CI.
 - Added design review and refreshed manufacturing outputs.
+- Rebuilt the simulator around a virtual CAN bus and real TP 2.0 client/server framing;
+  added 13 PQ35 modules, sessions, NRCs, DTC clear and fault injection.
 
 ## 0.1.0 — 2026-12-08
 
@@ -40,7 +42,7 @@ Initial engineering release.
 - PySide6 application with adapter connection, vehicle scan, module table, VIN, DTC read/clear,
   live data graphs, recording, CSV/JSON/HTML reports, session log, emergency stop, OTA UI.
 - Python simulator with engine, ABS, cluster, central electronics and gateway; fault injection.
-- 19 automated tests.
+- 23 automated tests.
 
 ### Documentation
 

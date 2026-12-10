@@ -73,7 +73,8 @@ Coverage:
 
 ## 5. Simulator scenarios
 
-Start the simulator and connect the desktop:
+The simulator is a protocol-level virtual vehicle with a virtual CAN bus, TP 2.0 servers and 13
+PQ35 modules. Start it and connect the desktop:
 
 ```bash
 python -m simulator.vag_sim --tcp 127.0.0.1:5555 --mode drive
@@ -89,7 +90,9 @@ python -m simulator.vag_sim --tcp 127.0.0.1:5555 --disconnect-after 20
 ```
 
 Expected: the scan continues on a module timeout, shows a parse warning on malformed data, and
-the client reports the disconnect. No automatic retransmission storms.
+the client reports the disconnect. No automatic retransmission storms. A normal scan reports 13
+modules including the gateway, engine, ABS, airbag, cluster, central electronics and convenience
+modules.
 
 ## 6. Automated bench bring-up tool
 

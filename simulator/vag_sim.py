@@ -20,7 +20,9 @@ from openvag_app.core.frame import (  # noqa: E402
     crc32,
     make,
 )
-from simulator.modules import SimState, default_modules  # noqa: E402
+from simulator.can_bus import CanFrame  # noqa: E402
+from simulator.tp20 import Tp20Client, Tp20Error  # noqa: E402
+from simulator.vehicle import VehicleFaults, VirtualVehicle  # noqa: E402
 
 
 @dataclass
@@ -53,9 +55,13 @@ def info_body() -> bytes:
 class SimAdapter:
     def __init__(self, faults: Faults | None = None, mode: str = "idle",
                  send_events: bool = True):
-        self.state = SimState(mode=mode)
-        self.modules = {m.address: m for m in default_modules(self.state)}
         self.faults = faults or Faults()
+        self.vehicle = VirtualVehicle(mode, VehicleFaults(
+            timeout_modules=set(self.faults.timeout_modules),
+            malformed_modules=set(self.faults.malformed_modules),
+        ))
+        self.state = self.vehicle.state
+        self.tp = Tp20Client(self.vehicle.bus, "adapter")
         self.active = False
         self.bitrate = 500000
         self.filters: list[tuple[int, int, bool]] = []
@@ -68,14 +74,15 @@ class SimAdapter:
     def _open(self, addr: int, proto: int) -> tuple[int, int, int]:
         if not self.active:
             raise ProtocolError("not active")
-        if proto not in (1, 2):
-            raise ProtocolError("bad protocol")
-        if addr not in self.modules:
+        if proto != 1:
+            raise ProtocolError("only TP 2.0/KWP2000 is emulated")
+        if addr not in self.vehicle.servers:
             raise ProtocolError("module absent")
+        tx, rx = self.tp.open_channel(addr)
         handle = self._last_handle
         self._last_handle = (self._last_handle + 1) % 4
         self.sessions[handle] = addr
-        return handle, 0x740, 0x300
+        return handle, tx, rx
 
     def handle(self, frame: Frame) -> list[Frame]:
         t = frame.type
@@ -88,7 +95,7 @@ class SimAdapter:
             if t == MSG["GET_STATUS"]:
                 body = struct.pack(
                     "<IBBIIIIIHB", int(time.monotonic()), 1 if self.active else 0,
-                    1, self.bitrate, self.requests, 0, 0, 0, 12180, 0x07)
+                    1, self.bitrate, len(self.vehicle.bus.log), 0, 0, 0, 12180, 0x07)
                 body += bytes([0]) + struct.pack("<II", 180000, 160000)
                 return [make("STATUS", body, frame.seq)]
             if t == MSG["SET_MODE"]:
@@ -96,6 +103,7 @@ class SimAdapter:
                     return [self._error(frame.seq, 4, "short SET_MODE")]
                 self.active = bool(b[0])
                 if not self.active:
+                    self.tp.close_channel(silent=True)
                     self.sessions.clear()
                 return [make("MODE", bytes([1 if self.active else 0, 0]), frame.seq)]
             if t == MSG["CAN_CONFIG"]:
@@ -103,10 +111,21 @@ class SimAdapter:
                     return [self._error(frame.seq, 4, "short CAN_CONFIG")]
                 self.bitrate = struct.unpack_from("<I", b)[0]
                 self.active = bool(b[4])
+                if not self.active:
+                    self.tp.close_channel(silent=True)
                 return [make("CAN_CONFIG_ACK", struct.pack("<I", self.bitrate) + bytes([b[4]]), frame.seq)]
             if t == MSG["CAN_SEND"]:
                 if not self.active:
                     return [self._error(frame.seq, 5, "not active")]
+                if len(b) < 6:
+                    return [self._error(frame.seq, 4, "short CAN_SEND")]
+                can_id = struct.unpack_from("<I", b)[0]
+                flags = b[4]
+                dlc = b[5]
+                if dlc > 8 or len(b) < 6 + dlc:
+                    return [self._error(frame.seq, 4, "bad CAN length")]
+                self.vehicle.bus.transmit(
+                    CanFrame(can_id, b[6:6 + dlc], bool(flags & 1)), "adapter")
                 return [make("CAN_TX_RESULT", b"\x00", frame.seq)]
             if t == MSG["CAN_FILTER"]:
                 return [make("CAN_FILTER_ACK", bytes([b[0] if b else 0]), frame.seq)]
@@ -122,6 +141,7 @@ class SimAdapter:
             if t == MSG["DIAG_CLOSE"]:
                 if b:
                     self.sessions.pop(b[0], None)
+                    self.tp.close_channel()
                 return [make("DIAG_CLOSE_ACK", bytes([b[0] if b else 0, 0]), frame.seq)]
             if t == MSG["DIAG_REQUEST"]:
                 if len(b) < 3:
@@ -130,20 +150,17 @@ class SimAdapter:
                 addr = self.sessions.get(handle)
                 if addr is None:
                     return [self._error(frame.seq, 0x0A, "unknown handle")]
-                if addr in self.faults.timeout_modules:
-                    time.sleep(self.faults.timeout_s)
+                try:
+                    resp = self.tp.request(b[3:])
+                except Tp20Error:
                     return [make("DIAG_RESPONSE", bytes([handle, 2]), frame.seq)]
-                module = self.modules[addr]
-                if addr in self.faults.malformed_modules:
-                    resp = b"\x58\xff\x00\x00"
-                else:
-                    resp = module.handle(b[3:])
                 self.requests += 1
                 return [make("DIAG_RESPONSE", bytes([handle, 0]) + resp, frame.seq)]
             if t == MSG["KLINE_INIT"]:
                 return [make("KLINE_INIT_ACK", bytes([0xFF, 0x8F, 0xE9, 2]), frame.seq)]
             if t == MSG["EMERGENCY_STOP"]:
                 self.active = False
+                self.tp.close_channel(silent=True)
                 self.sessions.clear()
                 return [make("EMERGENCY_STOP_ACK", b"\x00", frame.seq)]
             if t in (MSG["OTA_BEGIN"], MSG["OTA_DATA"], MSG["OTA_END"]):
@@ -164,12 +181,7 @@ class SimAdapter:
         if now - self.last_event < 0.2:
             return []
         self.last_event = now
-        rpm = int(self.state.rpm)
-        speed = int(self.state.speed * 100)
-        frames = [
-            (0x280, struct.pack("<HH", rpm, int(self.state.coolant * 10))),
-            (0x320, struct.pack("<HH", speed, int(self.state.pedal * 10))),
-        ]
+        frames = [(f.can_id, f.data) for f in self.vehicle.broadcast_frames(now)]
         body = bytearray([1, len(frames)])
         for can_id, data in frames:
             body += struct.pack("<I", int(now * 1000) & 0xFFFFFFFF)

@@ -55,6 +55,7 @@ Last updated: 2026-12-10
 | UDS | Unit tested | firmware tests |
 | K-line | Implemented | not bench tested |
 | Desktop app | Implemented, simulator tested | `desktop/tests/` |
+| Emulator | Implemented, unit + simulator tested | `simulator/`, `docs/emulator.md` |
 | Design review | Reviewed, fixes applied | `docs/design-review.md` |
 | Bench tool | Implemented, simulator tested | `tools/bench_check.py` |
 | CI | Added | `.github/workflows/ci.yml` |
@@ -64,7 +65,7 @@ Last updated: 2026-12-10
 ## Test results (2026-12-10)
 
 - Firmware host tests: **all passed** (COBS/CRC/SHA, frame, KWP, ISO-TP, UDS, K-line, TP 2.0).
-- Desktop tests: **19 passed** (frame, KWP, TP 2.0/ISO-TP segmentation, simulator scan/VIN/DTC/
+- Desktop tests: **23 passed** (frame, KWP, TP 2.0/ISO-TP segmentation, simulator scan/VIN/DTC/
   live data/timeout/status/disconnect).
 - Firmware build: **success**, `openvag.bin` 0x3b080 bytes (~242 KiB), 77% free in factory slot.
 - Schematic ERC: **2 warnings, 0 errors** (SN74LVC1T45 DIR pin type).

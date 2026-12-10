@@ -5,6 +5,7 @@ def test_vehicle_database_hex_addresses():
     from openvag_app.vehicle_data.loader import VehicleDatabase
     db = VehicleDatabase()
     assert db.module(0x01)["name"] == "Engine"
+    assert db.module(0x15)["name"] == "Airbag"
     assert db.module(0x17)["name"] == "Instruments"
     assert db.module(0x19)["name"] == "CAN Gateway"
     assert db.module(0x25)["name"] == "Immobilizer"

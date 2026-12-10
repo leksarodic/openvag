@@ -15,10 +15,11 @@ two requests with continuing sequence numbers and the 26-byte measuring-block re
 
 Command: `cd desktop && python -m pytest -q`
 
-Result: **19 passed**.
+Result: **23 passed**.
 
-Covered: frame codec, KWP, report parsing, TP 2.0/ISO-TP segmentation, simulator end-to-end scan,
-VIN, DTC read/clear, live data, timeout fault, status parsing and disconnect detection.
+Covered: frame codec, KWP, report parsing, TP 2.0/ISO-TP segmentation, TP 2.0 channel
+setup/multi-frame/NRC/timeout/malformed faults, simulator end-to-end scan (13 modules), VIN,
+DTC read/clear, live data, status parsing and disconnect detection.
 
 ## 3. Firmware build
 
@@ -71,7 +72,8 @@ python tools/bench_check.py --tcp 127.0.0.1:5566 --active --can-id 0x123 --can-d
 
 Result: **9 checks passed**: device info, listen-only default, PGOOD, VBAT sense, CAN controller,
 heap, explicit active mode, CAN transmit result, return to listen-only. The optional scan returned
-the simulator VIN and five modules. This is a simulator result, not a hardware result.
+the simulator VIN and **13 modules** through the virtual TP 2.0/CAN path. This is a simulator
+result, not a hardware result.
 
 ## 8. Manufacturing outputs
 

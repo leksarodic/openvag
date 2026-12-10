@@ -114,6 +114,7 @@ ESD protection, test points and a hardware CAN silent-mode jumper.
 - [Firmware installation](docs/firmware-installation.md)
 - [Desktop installation](docs/desktop-installation.md)
 - [Design review](docs/design-review.md)
+- [Emulator](docs/emulator.md)
 - [Open questions](docs/open-questions.md)
 - [Compatibility matrix](docs/compatibility-matrix.md)
 - [Research: existing open-source projects](docs/research/open-source-review.md)

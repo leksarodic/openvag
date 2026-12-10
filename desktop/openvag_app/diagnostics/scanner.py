@@ -15,6 +15,7 @@ from ..vehicle_data.loader import (
 )
 
 PART_RE = re.compile(r"^[0-9A-Z]{2,4}[\s-]?[0-9]{2,4}[\s-]?[0-9]{3}[\s-]?[0-9A-Z]{1,3}$")
+PART_RE_3 = re.compile(r"^[0-9A-Z]{2,4}[\s-]?[0-9]{2,4}[\s-]?[0-9]{3}$")
 
 
 def utc_now() -> str:
@@ -64,7 +65,8 @@ class VehicleScanner:
                         result.identification_raw = text
                         tokens = text.split()
                         for n in (4, 3, 2, 1):
-                            if len(tokens) >= n and PART_RE.match(" ".join(tokens[:n])):
+                            if len(tokens) >= n and (PART_RE.match(" ".join(tokens[:n])) or
+                                                     PART_RE_3.match(" ".join(tokens[:n]))):
                                 result.part_number = " ".join(tokens[:n])
                                 if len(tokens) > n:
                                     result.sw_version = tokens[n]

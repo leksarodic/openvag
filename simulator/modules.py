@@ -117,16 +117,22 @@ class EcuModule:
         self.dtcs = dvcs or []
         self.state = state or SimState()
         self.has_vin = vin
+        self.session = 0x01
+        self.fault_timeout = False
+        self.fault_malformed = False
 
     def long_id(self) -> bytes:
         return (f"{self.part} {self.sw} {self.name}    Coding {self.coding}").encode("ascii", "replace")
 
-    def handle(self, req: bytes) -> bytes:
+    def handle(self, req: bytes) -> bytes | None:
+        if self.fault_timeout:
+            return None
         if not req:
             return b"\x7f\x00\x13"
         sid = req[0]
         if sid == 0x10:
             sub = req[1] if len(req) > 1 else 0x89
+            self.session = sub
             return bytes([0x50, sub])
         if sid == 0x3E:
             return b"\x7e\x00"
@@ -145,16 +151,21 @@ class EcuModule:
             if opt == 0x9F:
                 return bytes([0x5A, 0x9F])  # gateway overrides
             return b"\x7f\x1a\x12"
+        if sid in (0x21, 0x18, 0x14):
+            if self.session not in (0x89, 0x86, 0x03, 0x92):
+                return bytes([0x7F, sid, 0x22])
         if sid == 0x21:
             group = req[1] if len(req) > 1 else 1
             return self.measuring_block(group)
         if sid == 0x18:
+            if self.fault_malformed:
+                return b"\x58\xff\x00\x00"
             return self.dtc_response()
         if sid == 0x14:
             self.dtcs.clear()
             return b"\x54"
-        if sid == 0x22:
-            return b"\x7f\x22\x11"
+        if sid in (0x22, 0x27, 0x2E, 0x31, 0x3B):
+            return bytes([0x7F, sid, 0x11])
         return bytes([0x7F, sid, 0x11])
 
     def measuring_block(self, group: int) -> bytes:
@@ -190,7 +201,7 @@ class Gateway(EcuModule):
     def __init__(self, modules: list[EcuModule], state: SimState):
         super().__init__(0x19, "CAN Gateway", "1K0 907 530 K", "0120", "1K0 907 530 K",
                          "000000", [(0x0100, 0x35)], state)
-        self.modules = modules
+        self.modules = modules + [self]
 
     def handle(self, req: bytes) -> bytes:
         if len(req) >= 2 and req[0] == 0x1A and req[1] == 0x9F:
@@ -227,11 +238,69 @@ class CentralElectronics(EcuModule):
                          "0000000", [(0x0200, 0x25)], state)
 
 
+class Airbag(EcuModule):
+    def __init__(self, state: SimState):
+        super().__init__(0x15, "Airbag", "1K0 909 605 F", "0300", "1K0 909 605 F",
+                         "0000000", [(0x0300, 0x35)], state)
+
+
+class Hvac(EcuModule):
+    def __init__(self, state: SimState):
+        super().__init__(0x08, "Heating / Air Conditioning", "1K0 907 044 BK", "0200",
+                         "1K0 907 044 BK", "0000000", [], state)
+
+
+class Steering(EcuModule):
+    def __init__(self, state: SimState):
+        super().__init__(0x44, "Steering Assist", "1K0 909 144 M", "0210", "1K0 909 144 M",
+                         "0000000", [], state)
+
+
+class Convenience(EcuModule):
+    def __init__(self, state: SimState):
+        super().__init__(0x46, "Central Convenience", "1K0 959 433 AR", "0110",
+                         "1K0 959 433 AR", "0000000", [(0x0400, 0x25)], state)
+
+
+class DriverDoor(EcuModule):
+    def __init__(self, state: SimState):
+        super().__init__(0x42, "Driver Door", "1K0 959 701 R", "0100", "1K0 959 701 R",
+                         "0000000", [], state)
+
+
+class PassengerDoor(EcuModule):
+    def __init__(self, state: SimState):
+        super().__init__(0x52, "Passenger Door", "1K0 959 702 R", "0100", "1K0 959 702 R",
+                         "0000000", [], state)
+
+
+class Radio(EcuModule):
+    def __init__(self, state: SimState):
+        super().__init__(0x56, "Radio", "1K0 035 186 AA", "0040", "1K0 035 186 AA",
+                         "0000000", [], state)
+
+
+class Immobilizer(EcuModule):
+    def __init__(self, state: SimState):
+        super().__init__(0x25, "Immobilizer", "1K0 953 257", "0100", "1K0 953 257",
+                         "0000000", [], state)
+
+
 def default_modules(state: SimState | None = None) -> list[EcuModule]:
     st = state or SimState()
-    engine = Engine(st)
-    abs_mod = Abs(st)
-    cluster = Cluster(st)
-    central = CentralElectronics(st)
-    gateway = Gateway([engine, abs_mod, cluster, central], st)
-    return [engine, abs_mod, cluster, central, gateway]
+    modules: list[EcuModule] = [
+        Engine(st),
+        Abs(st),
+        Hvac(st),
+        CentralElectronics(st),
+        Airbag(st),
+        Cluster(st),
+        Immobilizer(st),
+        DriverDoor(st),
+        Steering(st),
+        Convenience(st),
+        PassengerDoor(st),
+        Radio(st),
+    ]
+    gateway = Gateway(modules, st)
+    return modules + [gateway]
