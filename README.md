@@ -7,8 +7,11 @@ The first target vehicle is a **2005 Volkswagen Golf V (1K / PQ35), 1.9 TDI BKC,
 The architecture is extensible to other PQ35/PQ46 and later MQB vehicles, but support is only
 claimed where it has been verified.
 
-> **Project site:** the static GitHub Pages source is `docs/index.html` (see `docs/pages.md`).
-> It is deployed by `.github/workflows/pages.yml` once Pages is enabled for the repository.
+> **Project site:** <https://leksarodic.github.io/openvag/> (source `docs/index.html`,
+> deployed by `.github/workflows/pages.yml`).
+>
+> **Knowledge base:** <https://github.com/leksarodic/openvag/wiki> — a top-to-bottom explanation of
+> the car, CAN, TP 2.0, KWP2000, adapter, firmware, USB, wireless, desktop and simulator.
 >
 > **Independent community project.** OpenVAG is not affiliated with, endorsed by, or supported by
 > Volkswagen AG, any other Volkswagen Group brand, or Ross-Tech. "VCDS", "VAG-COM" and vehicle
@@ -117,6 +120,8 @@ ESD protection, test points and a hardware CAN silent-mode jumper.
 
 ## Documentation
 
+- [Knowledge base (wiki)](https://github.com/leksarodic/openvag/wiki) — start here for an end-to-end
+  walkthrough with byte-level traces
 - [Architecture](docs/architecture.md)
 - [Hardware overview](docs/hardware-overview.md)
 - [Schematic explanation](docs/schematic-explanation.md)

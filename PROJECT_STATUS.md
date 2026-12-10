@@ -37,6 +37,7 @@ Last updated: 2026-12-10
 - [x] Bench bring-up tool and firmware status command.
 - [x] GitHub Actions CI for host tests, desktop tests, site validation and ESP-IDF build.
 - [x] Static project site (`docs/index.html`) and Pages deployment workflow.
+- [x] Public repository, GitHub Pages site and a wiki knowledge base.
 - [x] Wi-Fi SoftAP, embedded mobile browser UI and JSON HTTP API.
 - [x] BLE GATT status/control service (status, emergency stop; active mode refused).
 - [x] Wireless safety model, ADR-0009 and `docs/wireless.md`.
@@ -66,7 +67,8 @@ Last updated: 2026-12-10
 | BLE status/control | Implemented, firmware builds | `firmware/components/webui/ov_ble.c` |
 | Wireless power budget | Calculated, **not bench tested**; TX capped at 8.5 dBm | `docs/hardware-overview.md` |
 | CI | Added | `.github/workflows/ci.yml` |
-| Site | Implemented; Pages blocked by private plan | `docs/index.html` |
+| Site | Deployed | <https://leksarodic.github.io/openvag/> |
+| Wiki | Deployed | <https://github.com/leksarodic/openvag/wiki> |
 | Real vehicle | **Not tested** | — |
 | Bench hardware | **Not tested** | — |
 
@@ -123,9 +125,7 @@ Full details: `docs/test-results.md`.
 
 ## Known limitations
 
-- GitHub Pages cannot be enabled for this private repository on the current plan; the site and
-  workflow are ready. Make the repository public or use a plan that supports private Pages.
-
+- The repository is public; wikis and Pages on private repositories would require a paid plan.
 - No CAN-FD (ESP32-S3 TWAI is classical CAN only).
 - Wi-Fi is range-limited and power-capped at 8.5 dBm; the 300 mA LDO is close to the estimated
   worst case and has not been characterized on hardware. No full-power Wi-Fi claim.
