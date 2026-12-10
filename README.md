@@ -13,6 +13,8 @@ claimed where it has been verified.
 > **Knowledge base:** <https://github.com/leksarodic/openvag/wiki> — a top-to-bottom explanation of
 > the car, CAN, TP 2.0, KWP2000, adapter, firmware, USB, wireless, desktop and simulator.
 >
+> **Releases:** <https://github.com/leksarodic/openvag/releases> — firmware images and checksums.
+>
 > **Independent community project.** OpenVAG is not affiliated with, endorsed by, or supported by
 > Volkswagen AG, any other Volkswagen Group brand, or Ross-Tech. "VCDS", "VAG-COM" and vehicle
 > brand names are trademarks of their respective owners and are used only for descriptive purposes.
@@ -137,6 +139,7 @@ ESD protection, test points and a hardware CAN silent-mode jumper.
 
 ## Documentation
 
+- [Releases and firmware images](https://github.com/leksarodic/openvag/releases)
 - [Knowledge base (wiki)](https://github.com/leksarodic/openvag/wiki) — start here for an end-to-end
   walkthrough with byte-level traces
 - [Architecture](docs/architecture.md)
